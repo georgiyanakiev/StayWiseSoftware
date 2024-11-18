@@ -1,20 +1,122 @@
-﻿
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Hotel Home Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        header {
+            background: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
 
-    
-<div>
-        Lorem Ipsum
-        "Neque porro quisquam est qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit..."
-        "There is no one who loves pain itself, who seeks after it and wants to have it, simply because it is pain..."
+        nav {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
 
+            nav a {
+                color: #fff;
+                text-decoration: none;
+                margin: 0 15px;
+                font-weight: 500;
+            }
 
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis placerat eget eros eget accumsan. Praesent gravida consectetur malesuada. Etiam eget pharetra diam. In id justo tellus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Interdum et malesuada fames ac ante ipsum primis in faucibus. Aenean pretium risus velit, nec iaculis eros gravida ut. Vestibulum quis consectetur mauris. Maecenas nunc orci, pulvinar eu volutpat a, porta id magna. Donec sollicitudin est a ex tincidunt finibus tempus at turpis. Nam in auctor magna, non tincidunt augue. Ut luctus urna et facilisis efficitur. Curabitur neque dui, congue vulputate risus id, accumsan auctor dolor. Nullam aliquam lobortis augue id interdum. Fusce cursus neque et nibh tincidunt, ut placerat dolor ultrices. Cras vel sodales arcu, ac pellentesque odio.
+                nav a:hover {
+                    text-decoration: underline;
+                }
 
-        Quisque aliquet neque quis dolor venenatis sodales ut at metus. Aenean dignissim nec mi in pretium. Nam risus ipsum, rhoncus id diam sit amet, eleifend imperdiet erat. Integer euismod tincidunt sem, luctus fringilla felis pretium non. Pellentesque sit amet erat consectetur, posuere est vel, bibendum nisi. Sed posuere lectus non dapibus ornare. Fusce aliquam risus sed porta lacinia. Proin sollicitudin non erat ut ultricies. Aenean pellentesque porttitor nibh, nec auctor enim aliquet eu. Mauris vitae dapibus ex. Proin eleifend interdum faucibus. Nullam venenatis viverra sapien, in pharetra ex rutrum at. Fusce nec blandit mi, ac accumsan libero.
+        .hero {
+            background-image: url('https://via.placeholder.com/1600x600?text=Hotel+Image');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
 
-        Etiam varius diam mi, quis imperdiet justo auctor at. Proin posuere, dui non pretium dictum, justo nulla aliquam nulla, sed mattis nulla lacus a nibh. Mauris dictum sem id magna varius, vitae gravida ipsum dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Donec cursus nisi id interdum pulvinar. Nam id lacus ut quam fringilla pulvinar eget in mi. Praesent auctor ornare erat, sit amet tempor neque feugiat et. Suspendisse porta ligula eu dolor imperdiet imperdiet. Sed at mauris non augue elementum dignissim. Aliquam bibendum velit risus, ut mattis mauris molestie eu. Ut fermentum egestas quam, sit amet tempor enim auctor et. Nullam gravida ac arcu et blandit. Duis elementum vel metus ut convallis.
+            .hero h1 {
+                font-size: 3rem;
+                margin: 0;
+            }
 
-        Aenean erat sapien, maximus non molestie at, iaculis sit amet erat. Vestibulum porta nunc vestibulum urna luctus lacinia. Proin non convallis ante, vitae efficitur dolor. Fusce feugiat blandit odio, sed rhoncus risus suscipit sit amet. Sed est libero, imperdiet ut porta ac, maximus ac quam. Proin non ultrices diam, nec vestibulum mi. Duis euismod lobortis urna at facilisis. Proin lobortis gravida enim malesuada eleifend. Nullam laoreet et lorem non varius.
+            .hero p {
+                font-size: 1.5rem;
+                margin-top: 10px;
+            }
 
-        Donec sed venenatis massa, at porta odio. Vivamus molestie, erat eget ultricies feugiat, diam justo porttitor tortor, quis facilisis ex velit eu nisi. Curabitur tincidunt, ipsum vitae dapibus consectetur, lectus erat sollicitudin diam, vitae accumsan arcu diam ut sapien. Duis et metus in leo euismod sagittis. Sed fermentum quis velit at vestibulum. Proin non rutrum turpis. Proin aliquet imperdiet urna sed tempus. Aenean quis molestie odio. Aenean rutrum pulvinar arcu, eleifend vulputate purus aliquet non. Maecenas dui ante, bibendum at porttitor a, iaculis vel nisi. Sed sit amet est convallis, bibendum ligula molestie, commodo tortor. Donec consectetur massa at velit rhoncus, vel ultricies augue volutpat. Cras viverra elementum lorem rhoncus pulvinar. Nunc scelerisque, felis non pharetra vehicula, enim ante mattis odio, ac bibendum leo felis vitae lacus.
-    </div>
+        .services {
+            display: flex;
+            justify-content: space-around;
+            padding: 50px 20px;
+            background-color: #f4f4f4;
+        }
+
+        .service {
+            text-align: center;
+            width: 30%;
+        }
+
+            .service img {
+                width: 100%;
+                height: auto;
+                border-radius: 10px;
+            }
+
+            .service h3 {
+                margin: 10px 0;
+            }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Welcome to Our Hotel</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Rooms</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Your Dream Stay Awaits</h1>
+        <p>Experience luxury and comfort at our 5-star hotel</p>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="service">
+            <img src="https://via.placeholder.com/300x200?text=Spa" alt="Spa">
+            <h3>Spa & Wellness</h3>
+            <p>Relax and rejuvenate with our premium spa services.</p>
+        </div>
+        <div class="service">
+            <img src="https://via.placeholder.com/300x200?text=Room+Service" alt="Room Service">
+            <h3>Room Service<
