@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="description" content="">
     <meta name="author" content="">
-    <title>@ViewBag.Title - ChromiumPMS</title>
+    <title>@ViewBag.Title - Chromium PMS</title>
 
     <link href="~/Areas/Dashboard/Content/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet">
     <link href="~/Areas/Dashboard/Content/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
@@ -23,7 +23,9 @@
         <!-- Sidebar -->
         <div class="bg-light border-right" id="sidebar-wrapper">
             <div class="sidebar-heading">
-                <i class="fas fa-hotel mr-1"></i>ChromiumPMS
+                <a href="~/Dashboard/Dashboard/Index" class="btn btn-primary">
+                    <i class="fas fa-hotel"></i> Chromium PMS
+                </a>
             </div>
             <div class="list-group list-group-flush">
                 <a href="@Url.Action("Index","AccommodationTypes")" class="list-group-item list-group-item-action bg-light">
@@ -34,9 +36,6 @@
                 </a>
                 <a href="@Url.Action("Index","Accommodations")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-bed mr-1"></i>Rooms
-                </a>
-                <a href="@Url.Action("Index","ReservationsPMS")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-hotel"></i>ReservationsPMS
                 </a>
                 <a href="@Url.Action("Index","Reservations")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-hotel"></i>Reservations
