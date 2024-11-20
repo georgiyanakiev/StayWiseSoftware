@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@model List<PMS.Entities.Reservation>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -61,9 +63,9 @@
             font-size: 16px;
         }
 
-        .form-control:focus {
-            border-color: #007bff;
-        }
+            .form-control:focus {
+                border-color: #007bff;
+            }
 
         .icon {
             position: absolute;
@@ -83,9 +85,9 @@
             border-radius: 5px;
         }
 
-        .btn:hover {
-            background-color: #0056b3;
-        }
+            .btn:hover {
+                background-color: #0056b3;
+            }
 
         footer {
             background: #343a40;
@@ -95,17 +97,17 @@
             margin-top: auto;
         }
 
-        footer p {
-            margin: 0;
-        }
-          .col-md-4 {
-                margin-bottom: 15px;
+            footer p {
+                margin: 0;
             }
+
+        .col-md-4 {
+            margin-bottom: 15px;
+        }
 
             .col-md-4.d-flex {
                 justify-content: flex-end;
             }
-        
     </style>
 </head>
 <body>
@@ -153,11 +155,11 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for="guest-name">Name:</label>
+                                            <label for="guest-name">Guest Name:</label>
                                             <div class="form-field">
                                                 <i class="icon fa-input-search"></i>
                                                 <input type="text" id="guest-name" name="guest-name" class="form-control"
-                                                       placeholder="Name"
+                                                       placeholder="Guest Name"
                                                        onkeypress="return /^[A-Za-z ]*$/.test(event.key)"
                                                        aria-label="Guest Name">
                                             </div>
@@ -172,34 +174,28 @@
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for="adults">Adults:</label>
+                                            <label for="Email">Email:</label>
                                             <div class="form-field">
-                                                <i class="icon icon-arrow-down3"></i>
-                                                <select name="adults" id="adults" class="form-control">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="4">4</option>
-                                                    <option value="5+">5+</option>
-                                                </select>
+                                                <i class="icon fa-input-search"></i>
+                                                <input type="text" id="Email" name="Email" class="form-control"
+                                                       placeholder="Email"
+                                                       onkeypress="return /^[A-Za-z ]*$/.test(event.key)"
+                                                       aria-label="Email">
                                             </div>
                                         </div>
                                         <div class="form-group">
-                                            <label for="children">Children:</label>
+                                            <label for="SpecialRequests">Special Requests:</label>
                                             <div class="form-field">
-                                                <i class="icon icon-arrow-down3"></i>
-                                                <select name="children" id="children" class="form-control">
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
-                                                    <option value="4">4</option>
-                                                    <option value="5+">5+</option>
-                                                </select>
+                                                <i class="icon fa-input-search"></i>
+                                                <input type="text" id="SpecialRequests" name="SpecialRequests" class="form-control"
+                                                       placeholder="Special Requests"
+                                                       onkeypress="return /^[A-Za-z ]*$/.test(event.key)"
+                                                       aria-label="SpecialRequests">
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-4 d-flex align-items-end">
-                                        <input type="submit" value="Search" class="btn btn-block">
+                                    <div class="col-md-12 d-flex align-items-end">
+                                        <input type="submit" value="Search" class="btn btn-primary">
                                     </div>
                                 </div>
                             </form>
@@ -217,8 +213,6 @@
             <span class="visually-hidden">Next</span>
         </button>
     </div>
-
-   
 
     <!-- Footer -->
     <footer id="contact">

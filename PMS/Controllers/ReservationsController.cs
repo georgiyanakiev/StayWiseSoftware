@@ -1,4 +1,5 @@
-﻿using PMS.Services;
+﻿using PMS.Entities;
+using PMS.Services;
 using PMS.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -16,16 +17,33 @@ namespace PMS.Controllers
 
         public ActionResult Index(int reservationTypeID, int? reservationPackageID)
         {
-            ReservationsViewModels model = new ReservationsViewModels();
+            var model = new ReservationsViewModels
+            {
+                ReservationType = reservationTypesService.GetReservationTypeByID(reservationTypeID),
+                ReservationPackages = reservationPackagesService.GetAllReservationPackagesByReservationType(reservationTypeID).ToList()
+            };
 
-            model.ReservationType = reservationTypesService.GetReservationTypeByID(reservationTypeID);
+            if (model.ReservationPackages == null || !model.ReservationPackages.Any())
+            {
+                return RedirectToAction("ErrorPage"); // Handle empty packages case
+            }
 
-            model.ReservationPackages = reservationPackagesService.GetAllReservationPackagesByReservationType(reservationTypeID);
+            if (model.ReservationPackages.Any())
+            {
+                model.SelectedReservationPackageID = reservationPackageID ?? model.ReservationPackages.First().ReservationPackageID;
+            }
+            else
+            {
+                // Handle the case when there are no reservation packages
+                return RedirectToAction("ErrorPage"); // Or another appropriate action
+            }
+            // Set SelectedReservationPackageID safely
+            model.SelectedReservationPackageID = reservationPackageID ?? model.ReservationPackages.First().ReservationPackageID;
 
-            model.SelectedReservationPackageID = reservationPackageID.HasValue ? reservationPackageID.Value : model.ReservationPackages.First().ID;
-
-            model.Reservations = reservationsService.GetAllReservationsByReservationPackage(model.SelectedReservationPackageID);
-
+            // Fetch reservations based on the selected package, with safe handling
+            model.Reservations = reservationsService
+                                 .GetAllReservationsByReservationPackage(model.SelectedReservationPackageID)
+                                 ?.ToList() ?? new List<Reservation>();
             return View(model);
         }
 

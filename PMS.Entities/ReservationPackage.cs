@@ -9,6 +9,8 @@ namespace PMS.Entities
 {
     public class ReservationPackage
     {
+        public int ReservationPackageID;
+
         public int ID { get; set; }
 
         public int? ReservationTypeID { get; set; }
@@ -19,5 +21,10 @@ namespace PMS.Entities
         public int ReservationNumber { get; set; }
         public decimal FeePerNight { get; set; }
         public virtual List<ReservationPackagePicture> ReservationPackagePicture { get; set; }
+
+        public object First()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

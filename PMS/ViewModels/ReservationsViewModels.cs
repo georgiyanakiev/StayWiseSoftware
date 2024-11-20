@@ -9,10 +9,10 @@ namespace PMS.ViewModels
     public class ReservationsViewModels
     {   
         public ReservationType ReservationType { get; set; }
-        public IEnumerable<Reservation> Reservations { get; set; }
+        public List<Reservation> Reservations { get; set; }
         public string SearchTerm { get; set; }
         public int ReservationPackageID { get; set; }
-        public IEnumerable<ReservationPackage> ReservationPackages { get; set; }
+        public List<ReservationPackage> ReservationPackages { get; set; }
         public Pager Pager { get; set; }
         public int SelectedReservationPackageID { get; set; }
     }

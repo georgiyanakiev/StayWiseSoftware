@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,18 +9,28 @@ namespace PMS.Entities
 {
    public class Reservation
     {
-        public int ID { get; set; }
-        public int ReservationID { get; set; }
-        public virtual Reservation Reservations { get; set; }
-        public string Name { get; set; }
-        public int ReservationNumber { get; set; }
-        public DateTime FromDate { get; set; }
-        public DateTime ToDate { get; set; }
-        public string Description { get; set; }
+        public int ReservationId { get; set; }
 
-        public List<ReservationPicture> ReservationPicture { get; set; }
+        [Required]
+        public string GuestName { get; set; }
 
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
 
+        [Required]
+        public DateTime CheckInDate { get; set; }
+
+        [Required]
+        public DateTime CheckOutDate { get; set; }
+
+        [Range(1, int.MaxValue)]
+        public int NumberOfGuests { get; set; }
+
+        [Required]
+        public string RoomType { get; set; }
+
+        public string SpecialRequests { get; set; }
 
     }
 }
