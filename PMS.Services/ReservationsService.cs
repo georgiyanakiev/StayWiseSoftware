@@ -21,7 +21,7 @@ namespace PMS.Services
         {
             var context = new PMSContext();
 
-            return context.Reservations.Where(x =>x.ReservationID == reservationPackageID).ToList();
+            return context.Reservations.Where(x =>x.ReservationId == reservationPackageID).ToList();
         }
 
         public IEnumerable<Reservation> SearchReservations(string searchTerm, int? reservationPackageID, int page, int recordSize)
@@ -32,17 +32,17 @@ namespace PMS.Services
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                reservations = reservations.Where(a => a.Name.ToLower().Contains(searchTerm.ToLower()));
+                reservations = reservations.Where(a => a.GuestName.ToLower().Contains(searchTerm.ToLower()));
             }
 
             if (reservationPackageID.HasValue && reservationPackageID.Value > 0)
             {
-                reservations = reservations.Where(a => a.ReservationID == reservationPackageID.Value);
+                reservations = reservations.Where(a => a.ReservationId == reservationPackageID.Value);
             }
 
             var skip = (page - 1) * recordSize;
 
-            return reservations.OrderBy(x => x.ReservationID).Skip(skip).Take(recordSize).ToList();
+            return reservations.OrderBy(x => x.ReservationId).Skip(skip).Take(recordSize).ToList();
         }
 
         public int SearchReservationCount(string searchTerm, int? reservationPackageID)
@@ -53,12 +53,12 @@ namespace PMS.Services
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                reservations = reservations.Where(a => a.Name.ToLower().Contains(searchTerm.ToLower()));
+                reservations = reservations.Where(a => a.GuestName.ToLower().Contains(searchTerm.ToLower()));
             }
 
             if (reservationPackageID.HasValue && reservationPackageID.Value > 0)
             {
-                reservations = reservations.Where(a => a.ReservationID == reservationPackageID.Value);
+                reservations = reservations.Where(a => a.ReservationId == reservationPackageID.Value);
             }
 
             return reservations.Count();

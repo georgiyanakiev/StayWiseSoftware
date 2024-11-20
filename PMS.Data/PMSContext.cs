@@ -21,7 +21,6 @@ namespace PMS.Data
         {
         }
 
-
         public static PMSContext Create()
         {
             return new PMSContext();
@@ -40,4 +39,6 @@ namespace PMS.Data
         public DbSet<Reservation> Reservations { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
     }
+
+
 }

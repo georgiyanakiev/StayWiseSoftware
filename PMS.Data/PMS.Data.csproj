@@ -239,6 +239,10 @@
     <Compile Include="Migrations\202411182202129_pmsdbnChngs.Designer.cs">
       <DependentUpon>202411182202129_pmsdbnChngs.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202411201229271_InitialCreate.cs" />
+    <Compile Include="Migrations\202411201229271_InitialCreate.Designer.cs">
+      <DependentUpon>202411201229271_InitialCreate.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -274,6 +278,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202411182202129_pmsdbnChngs.resx">
       <DependentUpon>202411182202129_pmsdbnChngs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411201229271_InitialCreate.resx">
+      <DependentUpon>202411201229271_InitialCreate.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
