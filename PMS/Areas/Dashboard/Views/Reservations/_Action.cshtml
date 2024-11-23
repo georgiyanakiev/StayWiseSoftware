@@ -1,17 +1,17 @@
-﻿@model PMS.Areas.Dashboard.ViewModels.AccommodationTypeActionModels
+﻿@model PMS.ViewModels.ReservationsViewModels
 
-@if(Model !=null)
+@if (Model != null)
 {
     <div class="modal-content">
         <div class="modal-header">
             <h5 class="modal-title">
-                @if (Model.ID > 0)
+                @if (Model.ReservationId > 0)
                 {
-                    <span>Edit Accommodation Type</span>
+                    <span>Edit Reservation</span>
                 }
                 else
                 {
-                    <span>Create Accommodation Type</span>
+                    <span>Create Reservation</span>
                 }
             </h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -20,49 +20,63 @@
         </div>
         <div class="modal-body">
             <form id="actionForm">
-                <input type="hidden" name="ID" value="@Model.ID"/>
-                <div class="form-group">
-                    <label>Name</label>
-                    <input class="form-control" name="Name" placeholder="Enter Name" value="@Model.Name">
-                    
-                </div>
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea class="form-control" name="Description" placeholder="Enter Accommodation Type Description">@Model.Description</textarea>
-                </div>
-                
-            </form>
-            <div class="errorDiv">
+                <input type="hidden" name="ReservationId" value="@Model.ReservationId" />
 
-            </div>
+                <div class="form-group">
+                    <label for="Name">Name</label>
+                    <input class="form-control" id="Name" name="Name" placeholder="Enter Name" value="@Model.Name" />
+                </div>
+
+                <div class="form-group">
+                    <label for="Date">Date</label>
+                    <input type="date" class="form-control" id="Date" name="Date" value="@Model.Date?.ToString(" yyyy-MM-dd")" />
+                </div>
+                <div class="form-group">
+                    <label for="ReservationTypeID">Reservation Type</label>
+                    <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
+                        <option value="">-- Select Reservation Type --</option>
+                        @foreach (var type in Model.ReservationType)
+                        {
+                            <option value="@type.ID" @(type.ID == Model.ReservationId ? "selected" : "")>@type.Name</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="Description">Description</label>
+                    <textarea class="form-control" id="Description" name="ReservationDetails" placeholder="Enter Reservation Description">@Model.ReservationDetails</textarea>
+                </div>
+            </form>
+
+            <div class="errorDiv text-danger"></div>
         </div>
         <div class="modal-footer">
-            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i>Save</button>
-            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i>Close</button>
-
+            <button id="actionButton" type="button" class="btn btn-primary">
+                <i class="fas fa-save mr-1"></i> Save
+            </button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                <i class="fas fa-times mr-1"></i> Close
+            </button>
         </div>
     </div>
 }
 
 <script>
     $("#actionButton").click(function () {
-         $.ajax({
-             url: '@Url.Action("Action","AccommodationTypes")',
-             type: "post",
-             data: $("#actionForm").serialize()
-
-         })
-             .done(function (response) {
-                 if (response.Success)
-                 {
-                     location.reload();
-                 }
-                 else
-                 {
-                     $(".errorDiv").html(response.Message);
-                 }
-            });
+        $.ajax({
+            url: '@Url.Action("Action", "Reservations")',
+            type: "POST",
+            data: $("#actionForm").serialize()
+        })
+        .done(function (response) {
+            if (response.Success) {
+                location.reload();
+            } else {
+                $(".errorDiv").html(response.Message || "An error occurred while saving.");
+            }
+        })
+        .fail(function () {
+            $(".errorDiv").html("Failed to communicate with the server. Please try again.");
+        });
     });
-
 </script>
-

@@ -1,4 +1,5 @@
-﻿using PMS.Entities;
+﻿using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
+using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
 using System;
@@ -6,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
+using static PMS.ViewModels.ReservationsViewModels;
 
 namespace PMS.Controllers
 {
@@ -19,7 +21,7 @@ namespace PMS.Controllers
         {
             var model = new ReservationsViewModels
             {
-                ReservationType = reservationTypesService.GetReservationTypeByID(reservationTypeID),
+                ReservationType = (IEnumerable<ReservationType>)reservationTypesService.GetReservationTypeByID(reservationTypeID),
                 ReservationPackages = reservationPackagesService.GetAllReservationPackagesByReservationType(reservationTypeID).ToList()
             };
 

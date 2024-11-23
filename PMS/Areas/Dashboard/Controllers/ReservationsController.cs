@@ -1,120 +1,125 @@
-﻿using System.Linq;
-using System.Net;
-using System.Web.Mvc;
-using PMS.Data;
+﻿using PMS.Areas.Dashboard.ViewModels;
 using PMS.Entities;
+using PMS.Services;
+using PMS.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web.Mvc;
 
 namespace PMS.Areas.Dashboard.Controllers
 {
     public class ReservationsController : Controller
     {
-        // GET: Dashboard/Reservations
-        private PMSContext db = new PMSContext();
+        private readonly ReservationsService _reservationsService = new ReservationsService();
+        private readonly ReservationTypesService _reservationTypesService = new ReservationTypesService();
 
-        // GET: HotelReservations
-        public ActionResult Index()
+        public ActionResult Index(string searchTerm, int? reservationTypeID, int? page)
         {
-            var reservations = db.Reservations.ToList();
-            return View(reservations);
+            int recordSize = 10; // Adjust record size per your requirement
+            page = page ?? 1;
+
+            var model = new ReservationsViewModels
+            {
+                SearchTerm = searchTerm,
+                ReservationPackageID = reservationTypeID ?? 0,
+                Reservations = (List<Reservation>)_reservationsService.SearchReservations(searchTerm, reservationTypeID, page.Value, recordSize),
+                ReservationType = _reservationTypesService.GetAllReservationTypes()
+            };
+
+            var totalRecords = _reservationsService.SearchReservationCount(searchTerm, reservationTypeID);
+            model.Pager = new Pager(totalRecords, page, recordSize);
+
+            return View(model);
         }
 
-        // GET: HotelReservations/CreateSystem.Data.Entity.Core.EntityCommandExecutionException: 'An error occurred while executing the command definition. See the inner exception for details.'
-
-        public ActionResult Create()
+        [HttpGet]
+        public ActionResult Action(int? ID)
         {
-            return View();
+            var model = new ReservationsViewModels();
+
+            if (ID.HasValue) // Editing an existing reservation
+            {
+                var reservation = _reservationsService.GetReservationByID(ID.Value);
+                if (reservation != null)
+                {
+                    model.ReservationId = reservation.ReservationId;
+                    model.ReservationType = reservation.ReservationTypeID;
+                    model.Name = reservation.GuestName;
+                    model.Date = reservation.Date;
+                    model.ReservationDetails = reservation.ReservationDetails;
+                }
+            }
+
+            model.ReservationType = _reservationTypesService.GetAllReservationTypes();
+            return PartialView("_Action", model);
         }
 
-        // POST: HotelReservations/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Create(Reservation reservation)
+        public JsonResult Action(ReservationsViewModels model)
         {
-            if (ModelState.IsValid)
+            JsonResult json = new JsonResult();
+            var result = false;
+
+            if (model.ReservationId > 0) // Editing an existing reservation
             {
-                db.Reservations.Add(reservation); // Add the reservation entity to the database
-                db.SaveChanges(); // Commit the changes to the database
-                return RedirectToAction("Index"); // Redirect to the Index action after successful save
+                var reservation = _reservationsService.GetReservationByID(model.ReservationId);
+                if (reservation != null)
+                {
+                    reservation.ReservationId = model.ReservationId;
+                    reservation.Name = model.Name;
+                    reservation.Date = model.Date;
+                    reservation.ReservationDetails = model.ReservationDetails;
+
+                    result = _reservationsService.UpdateReservation(reservation);
+                }
             }
-            return View(reservation); // If invalid, return the view with the current reservation model
+            else // Creating a new reservation
+            {
+                var reservation = new Reservation
+                {
+                    ReservationId = model.ReservationId,
+                    Name = model.Name,
+                    Date = model.Date,
+                    ReservationDetails = model.ReservationDetails
+                };
+
+                result = _reservationsService.SaveReservation(reservation);
+            }
+
+            json.Data = new { Success = result };
+            return json;
         }
 
-
-
-        // GET: HotelReservations/Details/5
-        public ActionResult Details(int? id)
+        [HttpGet]
+        public ActionResult Delete(int ID)
         {
-            if (id == null)
+            var model = new ReservationsViewModels();
+            var reservation = _reservationsService.GetReservationByID(ID);
+
+            if (reservation != null)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                model.ReservationId = reservation.ReservationId;
+                model.Name = reservation.Name;
             }
 
-            var reservation = db.Reservations.Find(id);
-            if (reservation == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(reservation);
+            return PartialView("_Delete", model);
         }
 
-        // GET: HotelReservations/Edit/5
-        public ActionResult Edit(int? id)
-        {
-            if (id == null)
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            var reservation = db.Reservations.Find(id);
-            if (reservation == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(reservation);
-        }
-
-        // POST: HotelReservations/Edit/5
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(ReservationsController reservation)
+        public JsonResult Delete(ReservationsViewModels model)
         {
-            if (ModelState.IsValid)
-            {
-                db.Entry(reservation).State = System.Data.Entity.EntityState.Modified;
-                db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-            return View(reservation);
-        }
+            JsonResult json = new JsonResult();
+            var result = false;
 
-        // GET: HotelReservations/Delete/5
-        public ActionResult Delete(int? id)
-        {
-            if (id == null)
+            var reservation = _reservationsService.GetReservationByID(model.ReservationId);
+            if (reservation != null)
             {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                result = _reservationsService.DeleteReservation(reservation);
             }
 
-            var reservation = db.Reservations.Find(id);
-            if (reservation == null)
-            {
-                return HttpNotFound();
-            }
-
-            return View(reservation);
-        }
-
-        // POST: HotelReservations/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public ActionResult DeleteConfirmed(int id)
-        {
-            var reservation = db.Reservations.Find(id);
-            db.Reservations.Remove(reservation);
-            db.SaveChanges();
-            return RedirectToAction("Index");
+            json.Data = new { Success = result };
+            return json;
         }
     }
 }

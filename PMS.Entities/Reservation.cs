@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -9,6 +10,8 @@ namespace PMS.Entities
 {
    public class Reservation
     {
+        public IEnumerable<ReservationType> ReservationTypeID;
+
         public int ReservationId { get; set; }
 
         [Required]
@@ -31,6 +34,8 @@ namespace PMS.Entities
         public string RoomType { get; set; }
 
         public string SpecialRequests { get; set; }
-
+        public DateTime Date { get; set; }
+        public string ReservationDetails { get; set; }
+        public string Name { get; set; }
     }
 }
