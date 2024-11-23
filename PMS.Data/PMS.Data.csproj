@@ -243,6 +243,10 @@
     <Compile Include="Migrations\202411201229271_InitialCreate.Designer.cs">
       <DependentUpon>202411201229271_InitialCreate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202411232322399_AddNewFieldToReservation.cs" />
+    <Compile Include="Migrations\202411232322399_AddNewFieldToReservation.Designer.cs">
+      <DependentUpon>202411232322399_AddNewFieldToReservation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -281,6 +285,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202411201229271_InitialCreate.resx">
       <DependentUpon>202411201229271_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411232322399_AddNewFieldToReservation.resx">
+      <DependentUpon>202411232322399_AddNewFieldToReservation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
