@@ -77,47 +77,51 @@ namespace PMS.Areas.Dashboard.Controllers
         {
             try
             {
-                if (ModelState.IsValid)
+                // Log ModelState errors to help diagnose validation issues
+                if (!ModelState.IsValid)
                 {
-                    // Logic for saving or updating the reservation
-                    var reservation = new Reservation
-                    {
-                        ReservationId = model.ReservationId,
-                        ReservationNumber = model.ReservationNumber,
-                        Name = model.Name,
-                        Account = model.Account,
-                        GroupName = model.GroupName,
-                        Market = model.Market,
-                        Source = model.Source,
-                        Date = model.Date,
-                        LengthofStay = model.LengthofStay,
-                        ReservationTypeID = model.RoomTypeID,
-                        SelectedPackageId = model.SelectedPackageId,
-                        ReservationDetails = model.ReservationDetails,
-                        Status = model.Status
-                    };
-
-                    if (model.ReservationId > 0)
-                    {
-                        // Update the reservation
-                        _reservationsService.UpdateReservation(reservation);
-                    }
-                    else
-                    {
-                        // Create new reservation
-                        _reservationsService.SaveReservation(reservation);
-                    }
-
-                    return Json(new { Success = true });
+                    // Output errors to help debug the form submission issues
+                    var errors = string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                    return Json(new { Success = false, Message = $"Invalid form data: {errors}" });
                 }
 
-                return Json(new { Success = false, Message = "Invalid form data." });
+                // Logic for saving or updating the reservation
+                var reservation = new Reservation
+                {
+                    ReservationId = model.ReservationId,
+                    ReservationNumber = model.ReservationNumber,
+                    Name = model.Name,
+                    Account = model.Account,
+                    GroupName = model.GroupName,
+                    Market = model.Market,
+                    Source = model.Source,
+                    Date = model.Date,
+                    LengthofStay = model.LengthofStay,
+                    ReservationTypeID = model.RoomTypeID,
+                    SelectedPackageId = model.SelectedPackageId,
+                    ReservationDetails = model.ReservationDetails,
+                    Status = model.Status
+                };
+
+                if (model.ReservationId > 0)
+                {
+                    // Update the reservation
+                    _reservationsService.UpdateReservation(reservation);
+                }
+                else
+                {
+                    // Create new reservation
+                    _reservationsService.SaveReservation(reservation);
+                }
+
+                return Json(new { Success = true });
             }
             catch (Exception ex)
             {
-                return Json(new { Success = false, Message = ex.Message });
+                return Json(new { Success = false, Message = $"Error: {ex.Message}" });
             }
         }
+
 
         [HttpGet]
         public ActionResult Delete(int ID)
