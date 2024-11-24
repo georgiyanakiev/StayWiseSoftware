@@ -1,4 +1,6 @@
-﻿using PMS.Areas.Dashboard.ViewModels;
+﻿using Microsoft.AspNetCore.Mvc;
+using PMS.Areas.Dashboard.ViewModels;
+using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
@@ -45,50 +47,76 @@ namespace PMS.Areas.Dashboard.Controllers
                 {
                     model.ReservationId = reservation.ReservationId;
                     model.ReservationType = reservation.ReservationTypeID;
-                    model.Name = reservation.GuestName;
-                    model.Date = reservation.Date;
-                    model.ReservationDetails = reservation.ReservationDetails;
+                    model.Name = reservation.Name;
+                    model.Account = reservation.Account;
+                    model.GroupName = reservation.GroupName;
+                    model.Market = reservation.Market;
+                    model.Source = reservation.Source;
+                    model.Date = reservation.FirstArrivalDate;
+                    model.LengthofStay = reservation.LengthOfStay;
+                    model.ReservationTypeID = reservation.RoomTypeID;
+                    model.SelectedPackageId = reservation.PackageId; // Ensure this is mapped from your entity
+
+                    // Fetch RoomTypes and Packages using services
+                    model.ReservationType = _reservationTypesService.GetAllReservationTypes();
+                    model.ReservationPackages = _reservationTypesService.GetAllPackages();
                 }
             }
+            else
+            {
+                // Initialize RoomTypes and Packages for new reservations
+                model.ReservationType = _reservationTypesService.GetAllReservationTypes();
+                model.ReservationPackages = _reservationTypesService.GetAllPackages();
+            }
 
-            model.ReservationType = _reservationTypesService.GetAllReservationTypes();
             return PartialView("_Action", model);
         }
 
         [HttpPost]
-        public JsonResult Action(ReservationsViewModels model)
+        public ActionResult Action(ReservationsViewModels model)
         {
-            JsonResult json = new JsonResult();
-            var result = false;
-
-            if (model.ReservationId > 0) // Editing an existing reservation
+            try
             {
-                var reservation = _reservationsService.GetReservationByID(model.ReservationId);
-                if (reservation != null)
+                if (ModelState.IsValid)
                 {
-                    reservation.ReservationId = model.ReservationId;
-                    reservation.Name = model.Name;
-                    reservation.Date = model.Date;
-                    reservation.ReservationDetails = model.ReservationDetails;
+                    // Logic for saving or updating the reservation
+                    var reservation = new Reservation
+                    {
+                        ReservationId = model.ReservationId,
+                        ReservationNumber = model.ReservationNumber,
+                        Name = model.Name,
+                        Account = model.Account,
+                        GroupName = model.GroupName,
+                        Market = model.Market,
+                        Source = model.Source,
+                        Date = model.Date,
+                        LengthofStay = model.LengthofStay,
+                        ReservationTypeID = model.RoomTypeID,
+                        SelectedPackageId = model.SelectedPackageId,
+                        ReservationDetails = model.ReservationDetails,
+                        Status = model.Status
+                    };
 
-                    result = _reservationsService.UpdateReservation(reservation);
+                    if (model.ReservationId > 0)
+                    {
+                        // Update the reservation
+                        _reservationsService.UpdateReservation(reservation);
+                    }
+                    else
+                    {
+                        // Create new reservation
+                        _reservationsService.SaveReservation(reservation);
+                    }
+
+                    return Json(new { Success = true });
                 }
+
+                return Json(new { Success = false, Message = "Invalid form data." });
             }
-            else // Creating a new reservation
+            catch (Exception ex)
             {
-                var reservation = new Reservation
-                {
-                    ReservationId = model.ReservationId,
-                    Name = model.Name,
-                    Date = model.Date,
-                    ReservationDetails = model.ReservationDetails
-                };
-
-                result = _reservationsService.SaveReservation(reservation);
+                return Json(new { Success = false, Message = ex.Message });
             }
-
-            json.Data = new { Success = result };
-            return json;
         }
 
         [HttpGet]

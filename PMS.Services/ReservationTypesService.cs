@@ -65,5 +65,15 @@ namespace PMS.Services
 
             return context.SaveChanges() > 0;
         }
+
+        public List<ReservationPackage> GetAllPackages()
+        {
+            using (var context = new PMSContext())
+            {
+                // Fetch all reservation packages from the database
+                return context.ReservationPackages.ToList();
+            }
+        }
+
     }
 }

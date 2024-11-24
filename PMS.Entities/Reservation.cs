@@ -37,5 +37,17 @@ namespace PMS.Entities
         public DateTime Date { get; set; }
         public string ReservationDetails { get; set; }
         public string Name { get; set; }
+        public string Account { get; set; }
+        public string GroupName { get; set; }
+        public string Market { get; set; }
+        public string Source { get; set; }
+        public DateTime FirstArrivalDate { get; set; }
+        public int LengthOfStay { get; set; }
+        public int LengthofStay { get; set; }
+        public int RoomTypeID { get; set; }
+        public int PackageId { get; set; }
+        public string Status { get; set; }
+        public int ReservationNumber { get; set; }
+        public int SelectedPackageId { get; set; }
     }
 }

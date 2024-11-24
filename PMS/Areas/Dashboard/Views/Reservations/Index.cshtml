@@ -4,8 +4,6 @@
     ViewBag.Title = "Index";
 }
 
-
-
 <div class="row">
     <div class="col col-lg-12">
         <h2>Reservations</h2>
@@ -18,14 +16,11 @@
         <form>
             <div class="input-group">
                 <input type="text" name="SearchTerm" class="form-control" placeholder="Search" value="@Model.SearchTerm">
-
-
                 @if (Model.ReservationType != null && Model.ReservationType.Count() > 0)
                 {
                     <select name="ReservationPackageID" class="form-control">
                         <option value="0">
                             Select Type
-
                         </option>
                         @foreach (var reservationType in Model.ReservationType)
                         {
