@@ -62,7 +62,6 @@
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="Date">First Arrival</label>
                     <input type="date" class="form-control" id="Date" name="Date" value="@Model.Date?.ToString(" yyyy-MM-dd")" required />
@@ -74,16 +73,20 @@
                     <input type="number" class="form-control" id="LengthofStay" name="LengthofStay" value="@Model.LengthofStay" />
                 </div>
 
+                <!-- Reservation Type (Room Type) Dropdown -->
                 <div class="form-group">
                     <label for="ReservationTypeID">Room Type</label>
                     <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
                         <option value="">-- Select Reservation Type --</option>
                         @foreach (var type in Model.ReservationType)
                         {
-                            <option value="@type.ID" @(type.ID == Model.ReservationId ? "selected" : "")>@type.Type</option>
+                            <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
                         }
                     </select>
+                    @Html.ValidationMessageFor(m => m.ReservationTypeID, "", new { @class = "text-danger" })
                 </div>
+
+                <!-- Room Packages Dropdown -->
                 <div class="form-group">
                     <label for="ReservationPackages">Room Packages</label>
                     <select class="form-control" id="ReservationPackages" name="SelectedPackageId">
@@ -93,7 +96,9 @@
                             <option value="@package.ID" @(package.ID == Model.SelectedPackageId ? "selected" : "")>@package.Name</option>
                         }
                     </select>
+                    @Html.ValidationMessageFor(m => m.SelectedPackageId, "", new { @class = "text-danger" })
                 </div>
+
                 <div class="form-group">
                     <label for="Description">Description</label>
                     <textarea class="form-control" id="Description" name="ReservationDetails" placeholder="Enter Reservation Description">@Model.ReservationDetails</textarea>
@@ -107,7 +112,6 @@
                         <option value="Cancelled" @(Model.Status == "Cancelled" ? "selected" : "")>Cancelled</option>
                     </select>
                 </div>
-
             </form>
 
             <div class="errorDiv text-danger"></div>
@@ -145,5 +149,4 @@
         $(".errorDiv").html("Please fill out all required fields.");
     }
 });
-
 </script>
