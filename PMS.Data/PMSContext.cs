@@ -4,6 +4,7 @@ using PMS.Entities;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Data.Entity.Core.Metadata.Edm;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -12,10 +13,22 @@ namespace PMS.Data
 {
     public class PMSContext : IdentityDbContext
     {
+        private DbSet<Reservation> reservations;
+
+        public IQueryable<Reservation> GetReservations()
+        {
+            return Reservations ?? Enumerable.Empty<Reservation>().AsQueryable();
+        }
+
+        public void SetReservations(DbSet<Reservation> value)
+        {
+            reservations = value;
+        }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             Database.SetInitializer<PMSContext>(null);
+            modelBuilder.Entity<Reservation>().ToTable("Reservations");
             base.OnModelCreating(modelBuilder);
         }
         public PMSContext() : base("PMSConnectionString")
@@ -38,8 +51,21 @@ namespace PMS.Data
         public DbSet<ReservationPackage> ReservationPackages { get; set; }
         public DbSet<ReservationPackagePicture> ReservationPackagePictures { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
+        public DbSet<RoomType> RoomTypes { get; set; }
+        public DbSet<Package> Packages { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
     }
 
+    public class RoomType
+    {
+        public int ID { get; set; }
+        public string Name { get; set; }
+    }
+
+    public class Package
+    {
+        public int ID { get; set; }
+        public string Name { get; set; }
+    }
 
 }
