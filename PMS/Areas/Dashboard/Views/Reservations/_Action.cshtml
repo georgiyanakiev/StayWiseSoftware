@@ -1,6 +1,4 @@
-﻿@model PMS.ViewModels.ReservationsViewModels
-
-@if (Model != null)
+﻿@if (Model != null)
 {
     <div class="modal-content">
         <div class="modal-header">
@@ -24,23 +22,47 @@
 
                 <div class="form-group">
                     <label for="ReservationNumber">Reservation Number</label>
-                    <input class="form-control" id="ReservationNumber" name="ReservationNumber" placeholder="Enter Reservation Number" value="@(Model.ReservationNumber == 0 ? "" : Model.ReservationNumber.ToString())" />
+                    <input class="form-control"
+                           id="ReservationNumber"
+                           name="ReservationNumber"
+                           placeholder="Enter Reservation Number"
+                           value="@(Model.ReservationNumber == 0 ? "" : Model.ReservationNumber.ToString())"
+                           required />
+                    <span asp-validation-for="ReservationNumber" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="Name">Booker</label>
-                    <input class="form-control" id="Name" name="Name" placeholder="Enter Name" value="@Model.Name" required />
+                    <input class="form-control"
+                           id="Name"
+                           name="Name"
+                           placeholder="Enter Name"
+                           value="@Model.Name"
+                           required />
                     <span asp-validation-for="Name" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="Account">Account</label>
-                    <input class="form-control" id="Account" name="Account" placeholder="Enter Account" value="@Model.Account" />
+                    <input type="text"
+                           class="form-control"
+                           id="Account"
+                           name="Account"
+                           placeholder="Enter Account"
+                           value="@Model.Account"
+                           required />
+                    <span asp-validation-for="Account" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="GroupName">Group Name</label>
-                    <input class="form-control" id="GroupName" name="GroupName" placeholder="Enter GroupName" value="@Model.GroupName" />
+                    <input class="form-control"
+                           id="GroupName"
+                           name="GroupName"
+                           placeholder="Enter Group Name"
+                           value="@Model.GroupName"
+                           required />
+                    <span asp-validation-for="GroupName" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
@@ -64,26 +86,38 @@
 
                 <div class="form-group">
                     <label for="Date">First Arrival</label>
-                    <input type="date" class="form-control" id="Date" name="Date" value="@Model.Date?.ToString(" yyyy-MM-dd")" required />
+                    <input type="date" class="form-control" id="Date" name="Date"
+                           value="@Model.Date?.ToString(" yyyy-MM-dd")" required />
                     <span asp-validation-for="Date" class="text-danger"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="LengthofStay">Length of Stay</label>
-                    <input type="number" class="form-control" id="LengthofStay" name="LengthofStay" value="@Model.LengthofStay" />
+                    <input type="number"
+                           class="form-control"
+                           id="LengthofStay"
+                           name="LengthofStay"
+                           value="@Model.LengthofStay"
+                           min="1"
+                           max="365"
+                           placeholder="Enter Length of Stay"
+                           required />
+                    <span asp-validation-for="LengthofStay" class="text-danger"></span>
                 </div>
 
-                <!-- Reservation Type (Room Type) Dropdown -->
+                <!-- Room Types Dropdown -->
                 <div class="form-group">
-                    <label for="ReservationTypeID">Room Type</label>
+                    <label for="ReservationTypeID">Room Types</label>
                     <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
-                        <option value="">-- Select Reservation Type --</option>
-                        @foreach (var type in Model.ReservationType)
+                        <option value="">-- Select Room Type --</option>
+                        @if (Model.ReservationType != null)
                         {
-                            <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
+                            foreach (var type in Model.ReservationType)
+                            {
+                                <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
+                            }
                         }
                     </select>
-                    @Html.ValidationMessageFor(m => m.ReservationTypeID, "", new { @class = "text-danger" })
                 </div>
 
                 <!-- Room Packages Dropdown -->
@@ -91,18 +125,34 @@
                     <label for="ReservationPackages">Room Packages</label>
                     <select class="form-control" id="ReservationPackages" name="SelectedPackageId">
                         <option value="">-- Select Room Package --</option>
-                        @foreach (var package in Model.ReservationPackages)
+                        @if (Model.ReservationPackages != null)
                         {
-                            <option value="@package.ID" @(package.ID == Model.SelectedPackageId ? "selected" : "")>@package.Name</option>
+                            foreach (var package in Model.ReservationPackages)
+                            {
+                                <option value="@package.ID" @(package.ID == Model.SelectedPackageId ? "selected" : "")>@package.Name</option>
+                            }
                         }
                     </select>
-                    @Html.ValidationMessageFor(m => m.SelectedPackageId, "", new { @class = "text-danger" })
+                </div>
+                <!-- Rooms Dropdown -->
+                <div class="form-group">
+                    <label for="ReservationTypeID">Rooms</label>
+                    <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
+                        <option value="">-- Select Room --</option>
+                        @if (Model.AvailableRooms != null && Model.AvailableRooms.Any())
+                        {
+                            foreach (var type in Model.AvailableRooms)
+                            {
+                                <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
+                            }
+                        }
+                        else
+                        {
+                            <option disabled>No rooms available</option>
+                        }
+                    </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="Description">Description</label>
-                    <textarea class="form-control" id="Description" name="ReservationDetails" placeholder="Enter Reservation Description">@Model.ReservationDetails</textarea>
-                </div>
 
                 <div class="form-group">
                     <label for="Status">Status</label>
