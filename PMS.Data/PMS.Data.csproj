@@ -292,6 +292,10 @@
     <Compile Include="Migrations\202411242106074_AddNewFieldToReservationNew.Designer.cs">
       <DependentUpon>202411242106074_AddNewFieldToReservationNew.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202411262136337_addednewpropertiesreservations.cs" />
+    <Compile Include="Migrations\202411262136337_addednewpropertiesreservations.Designer.cs">
+      <DependentUpon>202411262136337_addednewpropertiesreservations.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -345,6 +349,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202411242106074_AddNewFieldToReservationNew.resx">
       <DependentUpon>202411242106074_AddNewFieldToReservationNew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202411262136337_addednewpropertiesreservations.resx">
+      <DependentUpon>202411262136337_addednewpropertiesreservations.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

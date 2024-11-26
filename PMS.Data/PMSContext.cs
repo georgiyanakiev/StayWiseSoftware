@@ -59,7 +59,13 @@ namespace PMS.Data
     public class RoomType
     {
         public int ID { get; set; }
-        public string Name { get; set; }
+        public string RoomTypes { get; set; }
+    }
+
+    public class AvailableRoom
+    {
+        public int ID { get; set; }
+        public string AvailableRooms { get; set; }
     }
 
     public class Package

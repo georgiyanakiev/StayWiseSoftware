@@ -1,4 +1,5 @@
 ﻿using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
+using PMS.Data;
 using PMS.Entities;
 using PMS.ViewModels;
 using System;
@@ -12,7 +13,8 @@ namespace PMS.ViewModels
     public class ReservationsViewModels
     {
         public IEnumerable<ReservationType> ReservationType { get; set; }
-        public int SelectedPackageId { get; set; } 
+        public int SelectedPackageId { get; set; }
+        public string AvailableMarkets { get; set; }
         public List<Reservation> Reservations { get; set; }
 
         [StringLength(100, ErrorMessage = "Search term cannot exceed 100 characters.")]
@@ -59,6 +61,11 @@ namespace PMS.ViewModels
 
         [Required(ErrorMessage = "Reservation type ID is required.")]
         public int ReservationTypeID { get; set; }
+
+        [Required(ErrorMessage = "Rooms is required.")]
+        public List<RoomType> Rooms { get; set; } // Make sure this is defined
+        [Required(ErrorMessage = "AvailableRooms is required.")]
+        public List<AvailableRoom> AvailableRooms { get; set; } // Make sure this is defined
 
         [StringLength(20, ErrorMessage = "Status cannot exceed 20 characters.")]
         public string Status { get; set; }
