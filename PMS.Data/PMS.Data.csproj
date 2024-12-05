@@ -296,6 +296,10 @@
     <Compile Include="Migrations\202411262136337_addednewpropertiesreservations.Designer.cs">
       <DependentUpon>202411262136337_addednewpropertiesreservations.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202412051356054_fixissues.cs" />
+    <Compile Include="Migrations\202412051356054_fixissues.Designer.cs">
+      <DependentUpon>202412051356054_fixissues.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -352,6 +356,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202411262136337_addednewpropertiesreservations.resx">
       <DependentUpon>202411262136337_addednewpropertiesreservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412051356054_fixissues.resx">
+      <DependentUpon>202412051356054_fixissues.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
