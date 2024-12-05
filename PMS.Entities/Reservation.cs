@@ -8,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace PMS.Entities
 {
-   public class Reservation
+    public class Reservation
     {
+
         public IEnumerable<ReservationType> ReservationTypeID;
 
         public int ReservationId { get; set; }
