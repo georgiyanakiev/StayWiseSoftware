@@ -1,12 +1,8 @@
-﻿@model PMS.ViewModels.ReservationsViewModels
-
-@{
-    ViewBag.Title = "Index";
-}
+﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 
 <div class="row">
     <div class="col col-lg-12">
-        <h2>Reservations</h2>
+        <h2>Reservation</h2>
         <hr />
     </div>
 </div>
@@ -15,46 +11,42 @@
     <div class="col col-lg-12">
         <form>
             <div class="input-group">
-                <input type="text" name="SearchTerm" class="form-control" placeholder="Search" value="@Model.SearchTerm">
-                @if (Model.ReservationType != null && Model.ReservationType.Count() > 0)
+                <input type="text" name="searchterm" class="form-control" placeholder="Search." value="@Model.SearchTerm">
+
+                @if (Model.ReservationPackages != null && Model.ReservationPackages.Count() > 0)
                 {
                     <select name="ReservationPackageID" class="form-control">
                         <option value="0">
-                            Select Type
+                            Select Reservation Package
                         </option>
-                        @foreach (var reservationType in Model.ReservationType)
+                        @foreach (var reservationPackage in Model.ReservationPackages)
                         {
-                            <option value="@reservationType.ID" @(reservationType.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
-
-                                @reservationType.Name
+                            <option value="@reservationPackage.ID" @(reservationPackage.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
+                                @reservationPackage.Name
                             </option>
                         }
                     </select>
                 }
-
                 <div class="input-group-append">
-                    <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i>Search</button>
-                    <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Reservations")"><i class="fas fa-redo mr-1"></i>Reset</a>
-                    <button data-href="@Url.Action("Action", "Reservations")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus-circle mr-1"></i>Create</button>
+                    <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i> Search</button>
+                    <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Reservations")"><i class="fas fa-redo-alt mr-1"></i> Reset</a>
+                    <button data-href="@Url.Action("Action", "Reservations")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus mr-1"></i> Create</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
 
-
 <div class="row">
     <div class="col col-lg-12">
         @{
-            Html.RenderPartial("_Listing", Model);
+            Html.RenderPartial("_Listing");
         }
     </div>
 </div>
 
-
 <div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
-
     </div>
 </div>
 
@@ -64,8 +56,7 @@
             url: $(this).attr("data-href"),
         })
             .done(function (response) {
-                $("#actionModal  .modal-dialog").html(response);
+                $("#actionModal .modal-dialog").html(response);
             });
     });
-
 </script>

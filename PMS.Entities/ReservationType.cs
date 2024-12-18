@@ -4,14 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace PMS.Areas.Dashboard.ViewModels.ReservationsViewModels
+namespace PMS.Entities
 {
     public class ReservationType
     {
         public int ID { get; set; }
-        public int ReservationTypeID { get; set; }
         public string Name { get; set; }
-        public string Type { get; set; }
         public string Description { get; set; }
 
     }

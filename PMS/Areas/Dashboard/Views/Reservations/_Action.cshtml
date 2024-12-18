@@ -1,9 +1,11 @@
-﻿@if (Model != null)
+﻿@model PMS.Areas.Dashboard.ViewModels.ReservationActionModel
+
+@if (Model != null)
 {
     <div class="modal-content">
         <div class="modal-header">
             <h5 class="modal-title">
-                @if (Model.ReservationId > 0)
+                @if (Model.ID > 0)
                 {
                     <span>Edit Reservation</span>
                 }
@@ -18,185 +20,57 @@
         </div>
         <div class="modal-body">
             <form id="actionForm">
-                <input type="hidden" name="ReservationId" value="@Model.ReservationId" />
-
+                <input type="hidden" name="ID" value="@Model.ID" />
                 <div class="form-group">
-                    <label for="ReservationNumber">Reservation Number</label>
-                    <input class="form-control"
-                           id="ReservationNumber"
-                           name="ReservationNumber"
-                           placeholder="Enter Reservation Number"
-                           value="@(Model.ReservationNumber == 0 ? "" : Model.ReservationNumber.ToString())"
-                           required />
-                    <span asp-validation-for="ReservationNumber" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="Name">Booker</label>
-                    <input class="form-control"
-                           id="Name"
-                           name="Name"
-                           placeholder="Enter Name"
-                           value="@Model.Name"
-                           required />
-                    <span asp-validation-for="Name" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="Account">Account</label>
-                    <input type="text"
-                           class="form-control"
-                           id="Account"
-                           name="Account"
-                           placeholder="Enter Account"
-                           value="@Model.Account"
-                           required />
-                    <span asp-validation-for="Account" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="GroupName">Group Name</label>
-                    <input class="form-control"
-                           id="GroupName"
-                           name="GroupName"
-                           placeholder="Enter Group Name"
-                           value="@Model.GroupName"
-                           required />
-                    <span asp-validation-for="GroupName" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="Market">Market</label>
-                    <select class="form-control" id="Market" name="Market">
-                        <option value="">-- Select Market --</option>
-                        <option value="Domestic" @(Model.Market == "Domestic" ? "selected" : "")>Domestic</option>
-                        <option value="International" @(Model.Market == "International" ? "selected" : "")>International</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="Source">Source</label>
-                    <select class="form-control" id="Source" name="Source">
-                        <option value="">-- Select Source --</option>
-                        <option value="Website" @(Model.Source == "Website" ? "selected" : "")>Website</option>
-                        <option value="Agent" @(Model.Source == "Agent" ? "selected" : "")>Agent</option>
-                        <option value="Referral" @(Model.Source == "Referral" ? "selected" : "")>Referral</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="Date">First Arrival</label>
-                    <input type="date" class="form-control" id="Date" name="Date"
-                           value="@Model.Date?.ToString(" yyyy-MM-dd")" required />
-                    <span asp-validation-for="Date" class="text-danger"></span>
-                </div>
-
-                <div class="form-group">
-                    <label for="LengthofStay">Length of Stay</label>
-                    <input type="number"
-                           class="form-control"
-                           id="LengthofStay"
-                           name="LengthofStay"
-                           value="@Model.LengthofStay"
-                           min="1"
-                           max="365"
-                           placeholder="Enter Length of Stay"
-                           required />
-                    <span asp-validation-for="LengthofStay" class="text-danger"></span>
-                </div>
-
-                <!-- Room Types Dropdown -->
-                <div class="form-group">
-                    <label for="ReservationTypeID">Room Types</label>
-                    <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
-                        <option value="">-- Select Room Type --</option>
-                        @if (Model.ReservationType != null)
-                        {
-                            foreach (var type in Model.ReservationType)
-                            {
-                                <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
-                            }
-                        }
-                    </select>
-                </div>
-
-                <!-- Room Packages Dropdown -->
-                <div class="form-group">
-                    <label for="ReservationPackages">Room Packages</label>
-                    <select class="form-control" id="ReservationPackages" name="SelectedPackageId">
-                        <option value="">-- Select Room Package --</option>
+                    <label>Reservation Packages</label>
+                    <select class="form-control" name="ReservationPackageID">
                         @if (Model.ReservationPackages != null)
                         {
-                            foreach (var package in Model.ReservationPackages)
+                            foreach (var reservationPackages in Model.ReservationPackages)
                             {
-                                <option value="@package.ID" @(package.ID == Model.SelectedPackageId ? "selected" : "")>@package.Name</option>
+                                <option value="@reservationPackages.ID" @(reservationPackages.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
+                                    @reservationPackages.Name
+                                </option>
                             }
                         }
                     </select>
                 </div>
-                <!-- Rooms Dropdown -->
                 <div class="form-group">
-                    <label for="ReservationTypeID">Rooms</label>
-                    <select class="form-control" id="ReservationTypeID" name="ReservationTypeID">
-                        <option value="">-- Select Room --</option>
-                        @if (Model.AvailableRooms != null && Model.AvailableRooms.Any())
-                        {
-                            foreach (var type in Model.AvailableRooms)
-                            {
-                                <option value="@type.ID" @(type.ID == Model.ReservationTypeID ? "selected" : "")>@type.Type</option>
-                            }
-                        }
-                        else
-                        {
-                            <option disabled>No rooms available</option>
-                        }
-                    </select>
+                    <label>Name</label>
+                    <input class="form-control" name="Name" placeholder="Enter Reservation Name." value="@Model.Name">
                 </div>
-
-
                 <div class="form-group">
-                    <label for="Status">Status</label>
-                    <select class="form-control" id="Status" name="Status">
-                        <option value="Confirmed" @(Model.Status == "Confirmed" ? "selected" : "")>Confirmed</option>
-                        <option value="Pending" @(Model.Status == "Pending" ? "selected" : "")>Pending</option>
-                        <option value="Cancelled" @(Model.Status == "Cancelled" ? "selected" : "")>Cancelled</option>
-                    </select>
+                    <label>Description</label>
+                    <textarea class="form-control" name="Description" placeholder="Enter Reservation Description.">@Model.Description</textarea>
                 </div>
             </form>
 
-            <div class="errorDiv text-danger"></div>
+            <div class="errorDiv">
+
+            </div>
         </div>
         <div class="modal-footer">
-            <button id="actionButton" type="button" class="btn btn-primary">
-                <i class="fas fa-save mr-1"></i> Save
-            </button>
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">
-                <i class="fas fa-times mr-1"></i> Close
-            </button>
+            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
         </div>
     </div>
 }
 
 <script>
-  $("#actionButton").click(function () {
-    if ($("#actionForm")[0].checkValidity()) {  // Check if the form is valid
-        $.ajax({
-            url: '@Url.Action("Action", "Reservations")',
-            type: "POST",
-            data: $("#actionForm").serialize()
-        })
-          .done(function (response) {
-              if (response.Success) {
-                  location.reload(); // Reload only if successful
-              } else {
-                  $(".errorDiv").html(response.Message || "An error occurred while saving.");
-              }
-          })
-          .fail(function () {
-              $(".errorDiv").html("Failed to communicate with the server. Please try again.");
-          });
-    } else {
-        $(".errorDiv").html("Please fill out all required fields.");
-    }
-});
+	$("#actionButton").click(function () {
+		$.ajax({
+			url: '@Url.Action("Action", "Reservations")',
+			type: "post",
+			data: $("#actionForm").serialize()
+		})
+		.done(function (response) {
+			if(response.Success)
+			{
+				location.reload();
+			}
+			else {
+				$(".errorDiv").html(response.Message);
+			}
+		});
+	});
 </script>

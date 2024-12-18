@@ -304,6 +304,14 @@
     <Compile Include="Migrations\202412131551005_newscheamfix.Designer.cs">
       <DependentUpon>202412131551005_newscheamfix.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202412182134329_addednewreservationsschema.cs" />
+    <Compile Include="Migrations\202412182134329_addednewreservationsschema.Designer.cs">
+      <DependentUpon>202412182134329_addednewreservationsschema.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202412182157253_addednewreservationsschemafix.cs" />
+    <Compile Include="Migrations\202412182157253_addednewreservationsschemafix.Designer.cs">
+      <DependentUpon>202412182157253_addednewreservationsschemafix.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -366,6 +374,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202412131551005_newscheamfix.resx">
       <DependentUpon>202412131551005_newscheamfix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412182134329_addednewreservationsschema.resx">
+      <DependentUpon>202412182134329_addednewreservationsschema.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412182157253_addednewreservationsschemafix.resx">
+      <DependentUpon>202412182157253_addednewreservationsschemafix.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
