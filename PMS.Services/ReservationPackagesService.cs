@@ -1,5 +1,4 @@
-﻿using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
-using PMS.Data;
+﻿using PMS.Data;
 using PMS.Entities;
 using System;
 using System.Collections.Generic;
@@ -11,7 +10,7 @@ namespace PMS.Services
 {
     public class ReservationPackagesService
     {
-        
+
         public IEnumerable<ReservationPackage> GetAllReservationPackages()
         {
             var context = new PMSContext();
@@ -22,7 +21,7 @@ namespace PMS.Services
         {
             var context = new PMSContext();
 
-            return context.ReservationPackages.Where(x=>x.ReservationTypeID == reservationTypeID).ToList();
+            return context.ReservationPackages.Where(x => x.ReservationTypeID == reservationTypeID).ToList();
         }
         public IEnumerable<ReservationPackage> SearchReservationPackagesCount(string searchTerm, int? reservationTypeID, int page, int recordSize)
         {
@@ -47,22 +46,22 @@ namespace PMS.Services
 
             return reservationPackages.OrderBy(x => x.ReservationTypeID).Skip(skip).Take(recordSize).ToList();
         }
-         public int SearchReservationPackagesCount(string searchTerm, int? reservationTypeID)
+        public int SearchReservationPackagesCount(string searchTerm, int? reservationTypeID)
         {
             var context = new PMSContext();
 
             var reservationPackages = context.ReservationPackages.AsQueryable();
 
-            if  (!string.IsNullOrEmpty(searchTerm))
+            if (!string.IsNullOrEmpty(searchTerm))
             {
                 reservationPackages = reservationPackages.Where(a => a.Name.ToLower().Contains(searchTerm.ToLower()));
             }
-            if  (reservationTypeID.HasValue && reservationTypeID.Value > 0)
+            if (reservationTypeID.HasValue && reservationTypeID.Value > 0)
             {
                 reservationPackages = reservationPackages.Where(a => a.ReservationTypeID == reservationTypeID.Value);
             }
 
-           
+
 
             return context.ReservationPackages.Count();
         }

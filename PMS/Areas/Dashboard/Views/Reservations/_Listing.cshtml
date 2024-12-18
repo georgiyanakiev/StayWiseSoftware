@@ -1,41 +1,87 @@
-﻿@model PMS.ViewModels.ReservationsViewModels
+﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 
 @if (Model != null && Model.Reservations != null && Model.Reservations.Count() > 0)
 {
-    <table class="table table-hover table-striped">
+    <table class="table table-striped">
         <thead>
             <tr>
-                <th scope="col">GuestName</th>
-                <th scope="col">CheckInDate</th>
-                <th scope="col">CheckOutDate</th>
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
+                <th scope="col">Reservation Package</th>
+                <th scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>
-            @foreach (var reservations in Model.Reservations)
+
+            @foreach (var reservation in Model.Reservations)
             {
-            <tr>
-                <td>
-                    @reservations.GuestName
-                </td>
-                <td>
-                    @reservations.CheckInDate
-                </td>
-                <td>
-                    @reservations.CheckOutDate
-                </td>
-                <td>
-                    <button data-href="@Url.Action("Action", "Reservations", new { ID = reservations.ReservationId })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-edit mr-1"></i>Edit</button>
-                    <button data-href="@Url.Action("Delete", "Reservations", new { ID = reservations.ReservationId })" type="button" class="data-btn btn btn-danger" data-toggle="modal" data-target="#actionModal"><i class="far fa-trash-alt mr-1"></i>Delete</button>
-                </td>
-            </tr>
+                <tr>
+                    <td>
+                        @reservation.Name
+                    </td>
+                    <td>
+                        @reservation.Description
+                    </td>
+                    <td>
+                        @if (reservation.ReservationPackage != null)
+                        {
+                            @reservation.ReservationPackage.Name
+                        }
+                    </td>
+                    <td>
+                        <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
+                        <button data-href="@Url.Action("Delete", "Reservation", new { ID = reservation.ID })" type="button" class="data-btn btn btn-danger" data-toggle="modal" data-target="#actionModal"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                    </td>
+                </tr>
             }
         </tbody>
     </table>
+
+    if (Model.Pager.EndPage > 1)
+    {
+        <nav>
+            <ul class="pagination">
+                @if (Model.Pager.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID }))">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                }
+
+                @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
+                {
+                    <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = page, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">@page</a>
+                    </li>
+                }
+
+                @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
 }
 else
 {
-
     <div class="alert alert-warning" role="alert">
-        Sorry! No Reserverations found.
+        Sorry! No records exist.
     </div>
 }

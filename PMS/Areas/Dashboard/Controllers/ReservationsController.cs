@@ -1,35 +1,34 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using PMS.Areas.Dashboard.ViewModels;
-using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
+﻿using PMS.Areas.Dashboard.ViewModels;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 
 namespace PMS.Areas.Dashboard.Controllers
 {
     public class ReservationsController : Controller
     {
-        private readonly ReservationsService _reservationsService = new ReservationsService();
-        private readonly ReservationTypesService _reservationTypesService = new ReservationTypesService();
+        ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
+        ReservationsService reservationsService = new ReservationsService();
 
-        public ActionResult Index(string searchTerm, int? reservationTypeID, int? page)
+        public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
-            int recordSize = 10; // Adjust record size per your requirement
+            int recordSize = 5;
             page = page ?? 1;
 
-            var model = new ReservationsViewModels
-            {
-                SearchTerm = searchTerm,
-                ReservationPackageID = reservationTypeID ?? 0,
-                Reservations = (List<Reservation>)_reservationsService.SearchReservations(searchTerm, reservationTypeID, page.Value, recordSize),
-                ReservationType = _reservationTypesService.GetAllReservationTypes()
-            };
+            ReservationViewModels model = new ReservationViewModels();
 
-            var totalRecords = _reservationsService.SearchReservationCount(searchTerm, reservationTypeID);
+            model.SearchTerm = searchTerm;
+            model.ReservationPackageID = reservationPackageID;
+            model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
+
+            model.Reservations = reservationsService.SearchReservations(searchTerm, reservationPackageID, page.Value, recordSize);
+            var totalRecords = reservationsService.SearchReservationsCount(searchTerm, reservationPackageID);
+
             model.Pager = new Pager(totalRecords, page, recordSize);
 
             return View(model);
@@ -38,119 +37,95 @@ namespace PMS.Areas.Dashboard.Controllers
         [HttpGet]
         public ActionResult Action(int? ID)
         {
-            var model = new ReservationsViewModels();
+            ReservationActionModel model = new ReservationActionModel();
 
-            if (ID.HasValue) // Editing an existing reservation
+            if (ID.HasValue)
             {
-                var reservation = _reservationsService.GetReservationByID(ID.Value);
-                if (reservation != null)
-                {
-                    model.ReservationId = reservation.ReservationId;
-                    model.ReservationType = reservation.ReservationTypeID;
-                    model.Name = reservation.Name;
-                    model.Account = reservation.Account;
-                    model.GroupName = reservation.GroupName;
-                    model.Market = reservation.Market;
-                    model.Source = reservation.Source;
-                    model.Date = reservation.FirstArrivalDate;
-                    model.LengthofStay = reservation.LengthOfStay;
-                    model.ReservationTypeID = reservation.RoomTypeID;
-                    model.SelectedPackageId = reservation.PackageId; // Ensure this is mapped from your entity
+                var reservation = reservationsService.GetReservationByID(ID.Value);
 
-                    // Fetch RoomTypes and Packages using services
-                    model.ReservationType = _reservationTypesService.GetAllReservationTypes();
-                    model.ReservationPackages = _reservationTypesService.GetAllPackages();
-                }
+                model.ID = reservation.ID;
+                model.ReservationPackageID = reservation.ReservationPackageID;
+                model.Name = reservation.Name;
+                model.Description = reservation.Description;
             }
-            else
-            {
-                // Initialize RoomTypes and Packages for new reservations
-                model.ReservationType = _reservationTypesService.GetAllReservationTypes();
-                model.ReservationPackages = _reservationTypesService.GetAllPackages();
-            }
+
+            model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
 
             return PartialView("_Action", model);
         }
 
         [HttpPost]
-        public ActionResult Action(ReservationsViewModels model)
+        public JsonResult Action(ReservationActionModel model)
         {
-            try
+            JsonResult json = new JsonResult();
+
+            var result = false;
+
+            if (model.ID > 0)
             {
-                // Log ModelState errors to help diagnose validation issues
-                if (!ModelState.IsValid)
-                {
-                    // Output errors to help debug the form submission issues
-                    var errors = string.Join(", ", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
-                    return Json(new { Success = false, Message = $"Invalid form data: {errors}" });
-                }
+                var reservation = reservationsService.GetReservationByID(model.ID);
 
-                // Logic for saving or updating the reservation
-                var reservation = new Reservation
-                {
-                    ReservationId = model.ReservationId,
-                    ReservationNumber = model.ReservationNumber,
-                    Name = model.Name,
-                    Account = model.Account,
-                    GroupName = model.GroupName,
-                    Market = model.Market,
-                    Source = model.Source,
-                    Date = model.Date,
-                    LengthofStay = model.LengthofStay,
-                    ReservationTypeID = model.RoomTypeID,
-                    SelectedPackageId = model.SelectedPackageId,
-                    ReservationDetails = model.ReservationDetails,
-                    Status = model.Status
-                };
+                reservation.ReservationPackageID = model.ReservationPackageID;
+                reservation.Name = model.Name;
+                reservation.Description = model.Description;
 
-                if (model.ReservationId > 0)
-                {
-                    // Update the reservation
-                    _reservationsService.UpdateReservation(reservation);
-                }
-                else
-                {
-                    // Create new reservation
-                    _reservationsService.SaveReservation(reservation);
-                }
-
-                return Json(new { Success = true });
+                result = reservationsService.UpdateReservation(reservation);
             }
-            catch (Exception ex)
+            else
             {
-                return Json(new { Success = false, Message = $"Error: {ex.Message}" });
+                Reservation reservation = new Reservation();
+
+                reservation.ReservationPackageID = model.ReservationPackageID;
+                reservation.Name = model.Name;
+                reservation.Description = model.Description;
+
+                result = reservationsService.SaveReservation(reservation);
             }
+
+            if (result)
+            {
+                json.Data = new { Success = true };
+            }
+            else
+            {
+                json.Data = new { Success = false, Message = "Unable to perform action on Reservations." };
+            }
+
+            return json;
         }
-
 
         [HttpGet]
         public ActionResult Delete(int ID)
         {
-            var model = new ReservationsViewModels();
-            var reservation = _reservationsService.GetReservationByID(ID);
+            ReservationActionModel model = new ReservationActionModel();
 
-            if (reservation != null)
-            {
-                model.ReservationId = reservation.ReservationId;
-                model.Name = reservation.Name;
-            }
+            var reservation = reservationsService.GetReservationByID(ID);
+
+            model.ID = reservation.ID;
 
             return PartialView("_Delete", model);
         }
 
         [HttpPost]
-        public JsonResult Delete(ReservationsViewModels model)
+        public JsonResult Delete(ReservationActionModel model)
         {
             JsonResult json = new JsonResult();
+
             var result = false;
 
-            var reservation = _reservationsService.GetReservationByID(model.ReservationId);
-            if (reservation != null)
+            var reservation = reservationsService.GetReservationByID(model.ID);
+
+            result = reservationsService.DeleteReservation(reservation);
+
+            if (result)
             {
-                result = _reservationsService.DeleteReservation(reservation);
+                json.Data = new { Success = true };
+            }
+            else
+            {
+                json.Data = new { Success = false, Message = "Unable to perform action on Reservations." };
             }
 
-            json.Data = new { Success = result };
             return json;
         }
     }

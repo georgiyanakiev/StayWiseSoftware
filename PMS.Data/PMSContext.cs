@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNet.Identity.EntityFramework;
-using PMS.Areas.Dashboard.ViewModels.ReservationsViewModels;
 using PMS.Entities;
 using System;
 using System.Collections.Generic;
