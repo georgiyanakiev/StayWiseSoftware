@@ -315,6 +315,12 @@
     <Compile Include="Areas\Dashboard\Controllers\AccommodationPackagesController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationsController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationTypesController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\CSLController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\ReportsController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\ShopController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\AdministrationController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\AccountingManagerController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\AcademyController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\TasksController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\HouseAccountsController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\EventsController.cs" />
@@ -2189,6 +2195,12 @@
     <Content Include="Areas\Dashboard\Views\HouseAccounts\Index.cshtml" />
     <Content Include="Areas\Dashboard\Views\Events\Index.cshtml" />
     <Content Include="Areas\Dashboard\Views\ChannelManager\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Shop\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Reports\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Administration\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\AccountingManager\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Academy\Index.cshtml" />
+    <Content Include="Areas\Dashboard\Views\CSL\Index.cshtml" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
@@ -2502,7 +2514,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
