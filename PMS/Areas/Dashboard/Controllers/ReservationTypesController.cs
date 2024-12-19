@@ -107,7 +107,7 @@ namespace PMS.Areas.Dashboard.Controllers
             }
             else
             {
-                json.Data = new { Success = false, Meesage = "Unable to perform action on Accommodation Types" };
+                json.Data = new { Success = false, Meesage = "Unable to perform action on Reservation Types" };
             }
             return json;
         }
