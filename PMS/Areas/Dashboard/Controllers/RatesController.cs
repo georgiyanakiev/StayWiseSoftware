@@ -8,7 +8,7 @@ namespace PMS.Areas.Dashboard.Controllers
 {
     public class RatesController : Controller
     {
-        // GET: Dashboard/CRM
+        // GET: Dashboard/Rates
         public ActionResult Index()
         {
             return View();
