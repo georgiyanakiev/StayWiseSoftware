@@ -1,7 +1,117 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>Events</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
 
+    <div class="container">
+        <h1 class="text-center mb-4">Event Management</h1>
+
+        <!-- Form to Add New Event -->
+        <div class="mb-4">
+            <h3>Add New Event</h3>
+            <form id="eventForm">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" class="form-control" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Event Date</label>
+                    <input type="date" class="form-control" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Event Description</label>
+                    <textarea class="form-control" id="eventDescription" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Event</button>
+            </form>
+        </div>
+
+        <!-- Events List -->
+        <h3>Events List</h3>
+        <div class="row" id="eventsList"></div>
+    </div>
+
+    <script>
+        let events = []; // Array to store events
+        let editIndex = -1; // To track the index of the event being edited
+
+        // Function to render events
+        function renderEvents() {
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = ''; // Clear the current list
+            events.forEach((event, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">${event.title}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Date: ${event.date}</h6>
+                            <p class="card-text">${event.description}</p>
+                            <button class="btn btn-warning" onclick="editEvent(${index})">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteEvent(${index})">Delete</button>
+                        </div>
+                    </div>
+                `;
+                eventsList.appendChild(col);
+            });
+        }
+
+        // Function to handle form submission
+        document.getElementById('eventForm').onsubmit = function (event) {
+            event.preventDefault(); // Prevent form submission
+
+            const title = document.getElementById('eventTitle').value;
+            const date = document.getElementById('eventDate').value;
+            const description = document.getElementById('eventDescription').value;
+
+            if (editIndex === -1) {
+                // Create new event
+                events.push({ title, date, description });
+            } else {
+                // Update existing event
+                events[editIndex] = { title, date, description };
+                editIndex = -1; // Reset edit index
+            }
+
+            // Clear form fields
+            document.getElementById('eventForm').reset();
+            renderEvents(); // Re-render the events list
+        };
+
+        // Function to edit an event
+        function editEvent(index) {
+            editIndex = index;
+            const event = events[index];
+            document.getElementById('eventTitle').value = event.title;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventDescription').value = event.description;
+        }
+
+        // Function to delete an event
+        function deleteEvent(index) {
+            events.splice(index, 1); // Remove the event from the array
+            renderEvents(); // Re-render the events list
+        }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

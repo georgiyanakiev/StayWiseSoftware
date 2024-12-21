@@ -1,6 +1,119 @@
-﻿@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel Manager</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>ChannelManager</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center mb-4">Channel Manager</h1>
+
+        <!-- Form to Add New Channel -->
+        <div class="mb-4">
+            <h3>Add New Channel</h3>
+            <form id="channelForm">
+                <div class="form-group">
+                    <label for="channelName">Channel Name</label>
+                    <input type="text" class="form-control" id="channelName" required>
+                </div>
+                <div class="form-group">
+                    <label for="channelType">Channel Type</label>
+                    <input type="text" class="form-control" id="channelType" required>
+                </div>
+                <div class="form-group">
+                    <label for="channelDescription">Channel Description</label>
+                    <textarea class="form-control" id="channelDescription" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Channel</button>
+            </form>
+        </div>
+
+        <!-- Channels List -->
+        <h3>Channels List</h3>
+        <div class="row" id="channelsList"></div>
+    </div>
+
+    <script>
+    let channels = []; // Array to store channels
+    let editIndex = -1; // To track the index of the channel being edited
+
+    // Function to render channels
+    function renderChannels() {
+        const channelsList = document.getElementById('channelsList');
+        channelsList.innerHTML = ''; // Clear the current list
+        channels.forEach((channel, index) => {
+            const col = document.createElement('div');
+            col.className = 'col-md-4';
+            col.innerHTML = `
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">${channel.name}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Type: ${channel.type}</h6>
+                        <p class="card-text">${channel.description}</p>
+                        <button class="btn btn-warning" onclick="editChannel(${index})">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteChannel(${index})">Delete</button>
+                    </div>
+                </div>
+            `;
+            channelsList.appendChild(col);
+        });
+    }
+
+    // Function to handle form submission
+    document.getElementById('channelForm').onsubmit = function (event) {
+        event.preventDefault(); // Prevent form submission
+
+        const name = document.getElementById('channelName').value;
+        const type = document.getElementById('channelType').value;
+        const description = document.getElementById('channelDescription').value;
+
+        if (editIndex === -1) {
+            // Create new channel
+            channels.push({ name, type, description });
+        } else {
+            // Update existing channel
+            channels[editIndex] = { name, type, description };
+            editIndex = -1; // Reset edit index
+        }
+
+        // Clear form fields
+        document.getElementById('channelForm').reset();
+        renderChannels(); // Re-render the channels list
+    };
+
+    // Function to edit a channel
+    function editChannel(index) {
+        editIndex = index;
+        const channel = channels[index];
+        document.getElementById('channelName').value = channel.name;
+        document.getElementById('channelType').value = channel.type;
+        document.getElementById('channelDescription').value = channel.description;
+    }
+
+    // Function to delete a channel
+    function deleteChannel(index) {
+        channels.splice(index, 1); // Remove the channel from the array
+        renderChannels(); // Re-render the channels list
+    }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+
 

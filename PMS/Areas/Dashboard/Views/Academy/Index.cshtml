@@ -1,7 +1,105 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>Academy</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+            .card h5 {
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center mb-4">Academy Dashboard</h1>
+
+        <div class="row">
+            <!-- Course Management Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Course Management</h5>
+                        <p class="card-text">Create and manage courses offered.</p>
+                        <a href="course_management.html" class="btn btn-primary">Manage Courses</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Management Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Student Management</h5>
+                        <p class="card-text">Enroll and manage students.</p>
+                        <a href="student_management.html" class="btn btn-primary">Manage Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructor Management Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Instructor Management</h5>
+                        <p class="card-text">Manage instructors and their schedules.</p>
+                        <a href="instructor_management.html" class="btn btn-primary">Manage Instructors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Enrollment Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Enrollment</h5>
+                        <p class="card-text">Manage student enrollments in courses.</p>
+                        <a href="enrollment_management.html" class="btn btn-primary">Manage Enrollment</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Reports</h5>
+                        <p class="card-text">Generate and view reports on performance.</p>
+                        <a href="reports.html" class="btn btn-primary">View Reports</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Feedback Management</h5>
+                        <p class="card-text">Collect and manage student feedback.</p>
+                        <a href="feedback_management.html" class="btn btn-primary">Manage Feedback</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
+
 

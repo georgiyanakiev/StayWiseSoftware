@@ -1,7 +1,142 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shop with CRUD</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>Shop</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
 
+            .card img {
+                height: 200px;
+                object-fit: cover;
+            }
+
+        #productForm {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center mb-4">Online Shop with CRUD</h1>
+
+        <!-- Product Form for Adding/Updating Products -->
+        <div id="productForm" class="mb-4">
+            <h4>Add / Update Product</h4>
+            <form id="form" onsubmit="handleSubmit(event)" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <input type="text" id="productDescription" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Price</label>
+                    <input type="number" id="productPrice" class="form-control" required step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="productImage">Upload Image</label>
+                    <input type="file" id="productImage" class="form-control-file" required accept="image/*">
+                </div>
+                <button type="submit" class="btn btn-primary">Add Product</button>
+                <input type="hidden" id="updateIndex">
+            </form>
+        </div>
+
+        <div class="row" id="productList">
+            <!-- Product Cards will be populated here -->
+        </div>
+    </div>
+
+    <script>
+        let products = []; // Array to store product objects
+
+        function renderProducts() {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = ''; // Clear previous product cards
+
+            products.forEach((product, index) => {
+                const productCard = `
+                    <div class="col-md-4">
+                        <div class="card">
+                            <img src="${product.image}" class="card-img-top" alt="${product.name}">
+                            <div class="card-body">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text">${product.description}</p>
+                                <p class="card-text"><strong>$${product.price.toFixed(2)}</strong></p>
+                                <button class="btn btn-primary" onclick="addToCart('${product.name}', ${product.price})">Add to Cart</button>
+                                <button class="btn btn-warning" onclick="editProduct(${index})">Edit</button>
+                                <button class="btn btn-danger" onclick="deleteProduct(${index})">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.innerHTML += productCard;
+            });
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault(); // Prevent form submission
+            const name = document.getElementById('productName').value;
+            const description = document.getElementById('productDescription').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const imageFile = document.getElementById('productImage').files[0]; // Get the uploaded file
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                    const imageDataUrl = reader.result; // Get the data URL of the image
+                    const updateIndex = document.getElementById('updateIndex').value;
+
+                    if (updateIndex) {
+                        // Update existing product
+                        products[updateIndex] = { name, description, price, image: imageDataUrl };
+                        document.getElementById('updateIndex').value = ''; // Clear hidden input
+                    } else {
+                        // Add new product
+                        products.push({ name, description, price, image: imageDataUrl });
+                    }
+
+                    // Clear form fields
+                    document.getElementById('form').reset();
+                    renderProducts(); // Re-render product cards
+                };
+                reader.readAsDataURL(imageFile); // Read the image as data URL
+            }
+        }
+
+        function editProduct(index) {
+            const product = products[index];
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('updateIndex').value = index; // Set index to hidden input
+        }
+
+        function deleteProduct(index) {
+            products.splice(index, 1); // Remove product from array
+            renderProducts(); // Re-render product cards
+        }
+
+        function addToCart(item, price) {
+            alert(`${item} has been added to your cart for $${price.toFixed(2)}!`);
+        }
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

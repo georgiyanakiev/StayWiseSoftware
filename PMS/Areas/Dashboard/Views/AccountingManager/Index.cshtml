@@ -1,7 +1,102 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Manager Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>Accounting Manager</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
 
+            .card h5 {
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center mb-4">Accounting Manager Dashboard</h1>
+
+        <div class="row">
+            <!-- Invoice Management Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Invoice Management</h5>
+                        <p class="card-text">Create and manage customer invoices.</p>
+                        <a href="invoice_management.html" class="btn btn-primary">Manage Invoices</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense Tracking Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Expense Tracking</h5>
+                        <p class="card-text">Track and categorize business expenses.</p>
+                        <a href="expense_tracking.html" class="btn btn-primary">Track Expenses</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Reports Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Financial Reports</h5>
+                        <p class="card-text">View and generate financial reports.</p>
+                        <a href="financial_reports.html" class="btn btn-primary">View Reports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Payment Processing Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Payment Processing</h5>
+                        <p class="card-text">Process and manage payments to vendors.</p>
+                        <a href="payment_processing.html" class="btn btn-primary">Process Payments</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Management Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Budget Management</h5>
+                        <p class="card-text">Create and monitor budgets.</p>
+                        <a href="budget_management.html" class="btn btn-primary">Manage Budgets</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit and Compliance Card -->
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Audit & Compliance</h5>
+                        <p class="card-text">Ensure compliance and conduct audits.</p>
+                        <a href="audit_compliance.html" class="btn btn-primary">View Audits</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
