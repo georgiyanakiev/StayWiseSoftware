@@ -1,7 +1,159 @@
-﻿
-@{
-    ViewBag.Title = "Index";
-}
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Reports</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
 
-<h2>Reports</h2>
+        .card {
+            margin: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 40vh;
+            width: 40vw;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="text-center mb-4">Hotel Reports</h1>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Check-Ins Complete</h5>
+                        <p id="checkIns" class="card-text">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Check-Outs Complete</h5>
+                        <p id="checkOuts" class="card-text">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Available Rooms</h5>
+                        <p id="availableRooms" class="card-text">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Ready Rooms</h5>
+                        <p id="readyRooms" class="card-text">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Occupancy</h5>
+                        <p id="occupancy" class="card-text">0%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">Average Room Rate</h5>
+                        <p id="avgRoomRate" class="card-text">$0.00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h3 class="text-center">Current Date</h3>
+                <p id="currentDate" class="text-center"></p>
+            </div>
+            <div class="col-md-6">
+                <h3 class="text-center">Noticeboard</h3>
+                <p id="noticeboard" class="text-center">No updates available.</p>
+            </div>
+        </div>
+
+        <h3 class="text-center mt-4">Occupancy Distribution</h3>
+        <div class="chart-container">
+            <canvas id="occupancyChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+    // Sample data for demonstration purposes
+    const data = {
+        checkIns: 120,
+        checkOuts: 90,
+        availableRooms: 30,
+        readyRooms: 20,
+        totalRooms: 200,
+        avgRoomRate: 150,
+        noticeboard: "Welcome to our hotel! Enjoy your stay.",
+    };
+
+    // Update DOM elements with data
+    document.getElementById('checkIns').textContent = data.checkIns;
+    document.getElementById('checkOuts').textContent = data.checkOuts;
+    document.getElementById('availableRooms').textContent = data.availableRooms;
+    document.getElementById('readyRooms').textContent = data.readyRooms;
+    const occupancyRate = ((data.checkIns / data.totalRooms) * 100).toFixed(2);
+    document.getElementById('occupancy').textContent = `${occupancyRate}%`;
+    document.getElementById('avgRoomRate').textContent = `$${data.avgRoomRate.toFixed(2)}`;
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+    document.getElementById('noticeboard').textContent = data.noticeboard;
+
+    // Create Donut Chart for Occupancy Distribution
+    const ctx = document.getElementById('occupancyChart').getContext('2d');
+    const occupancyChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Occupied Rooms', 'Available Rooms'],
+            datasets: [{
+                data: [data.checkIns, data.availableRooms],
+                backgroundColor: ['#36A2EB', '#FF6384'],
+                hoverBackgroundColor: ['#36A2EB', '#FF6384']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Occupancy Distribution'
+                }
+            }
+        }
+    });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
 
