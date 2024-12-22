@@ -47,6 +47,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.ReservationPackageID = reservation.ReservationPackageID;
                 model.Name = reservation.Name;
                 model.Description = reservation.Description;
+                model.CheckInDate = reservation.CheckInDate;
+                model.CheckOutDate = reservation.CheckOutDate;
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
@@ -68,6 +70,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.ReservationPackageID = model.ReservationPackageID;
                 reservation.Name = model.Name;
                 reservation.Description = model.Description;
+                reservation.CheckInDate = model.CheckInDate;
+                reservation.CheckOutDate = model.CheckOutDate;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -78,6 +82,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.ReservationPackageID = model.ReservationPackageID;
                 reservation.Name = model.Name;
                 reservation.Description = model.Description;
+                reservation.CheckInDate = model.CheckInDate;
+                reservation.CheckOutDate = model.CheckOutDate;
 
                 result = reservationsService.SaveReservation(reservation);
             }

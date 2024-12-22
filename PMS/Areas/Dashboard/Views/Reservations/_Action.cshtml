@@ -43,6 +43,17 @@
                     <label>Description</label>
                     <textarea class="form-control" name="Description" placeholder="Enter Reservation Description.">@Model.Description</textarea>
                 </div>
+                <div class="form-group">
+                    <label for="CheckInDate">Check-In Date</label>
+                    <input type="date" class="form-control" name="CheckInDate" id="CheckInDate"
+                           value="@Model.CheckInDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-In Date" />
+                </div>       
+                <div class="form-group">
+                    <label for="CheckOutDate">Check-Out Date</label>
+                    <input type="date" class="form-control" name="CheckOutDate" id="CheckOutDate"
+                           value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
+                </div>
+
             </form>
 
             <div class="errorDiv">

@@ -7,6 +7,8 @@
             <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
+                <th scope="col">CheckInDate</th>
+                <th scope="col">CheckOutDate</th>
                 <th scope="col">Reservation Package</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -23,6 +25,12 @@
                         @reservation.Description
                     </td>
                     <td>
+                        @reservation.CheckInDate
+                    </td>
+                    <td>
+                        @reservation.CheckOutDate
+                    </td>
+                    <td>
                         @if (reservation.ReservationPackage != null)
                         {
                             @reservation.ReservationPackage.Name
@@ -30,7 +38,7 @@
                     </td>
                     <td>
                         <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
-                        <button data-href="@Url.Action("Delete", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-danger" data-toggle="modal" data-target="#actionModal"><i class="fas fa-trash-alt mr-1"></i> Delete</button>
+                        <button data-href="@Url.Action("Delete", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-danger" data-toggle="modal" data-target="#actionModal"><i class="fas fa-trash-alt mr-1"></i> Check-Out</button>
                     </td>
                 </tr>
             }
