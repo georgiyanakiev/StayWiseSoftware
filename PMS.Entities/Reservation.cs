@@ -14,11 +14,14 @@ namespace PMS.Entities
         public string Name { get; set; }
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
+        public string ReservationNumber { get; set; }
+        public int RoomNumber { get; set; }
+        public string Account { get; set; }
+        public int LengthOfStay { get; set; }
+        public string Source { get; set; }
+        public string ReservationStatus { get; set; }
         public string Description { get; set; }
 
-        public List<ReservationPicture> ReservationPicture { get; set; }
-
-
-
+        public List<ReservationPicture> ReservationPicture { get; set; }    
     }
 }

@@ -47,13 +47,36 @@
                     <label for="CheckInDate">Check-In Date</label>
                     <input type="date" class="form-control" name="CheckInDate" id="CheckInDate"
                            value="@Model.CheckInDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-In Date" />
-                </div>       
+                </div>
                 <div class="form-group">
                     <label for="CheckOutDate">Check-Out Date</label>
                     <input type="date" class="form-control" name="CheckOutDate" id="CheckOutDate"
                            value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
                 </div>
-
+                <div class="form-group">
+                    <label>ReservationNumber</label>
+                    <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
+                </div>
+                <div class="form-group">
+                    <label>RoomNumber</label>
+                    <textarea class="form-control" name="RoomNumber" placeholder="Enter Room Number.">@Model.RoomNumber</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Account</label>
+                    <input class="form-control" name="Account" placeholder="Enter Account." value="@Model.Account">
+                </div>
+                <div class="form-group">
+                    <label>LengthOfStay</label>
+                    <textarea class="form-control" name="LengthOfStay" placeholder="Enter LengthOfStay.">@Model.LengthOfStay</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Source</label>
+                    <input class="form-control" name="Source" placeholder="Enter Source." value="@Model.Source">
+                </div>
+                <div class="form-group">
+                    <label>ReservationStatus</label>
+                    <textarea class="form-control" name="ReservationStatus" placeholder="Enter Reservation Status.">@Model.ReservationStatus</textarea>
+                </div>
             </form>
 
             <div class="errorDiv">

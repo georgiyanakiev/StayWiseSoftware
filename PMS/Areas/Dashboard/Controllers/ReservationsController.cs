@@ -45,6 +45,12 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 model.ID = reservation.ID;
                 model.ReservationPackageID = reservation.ReservationPackageID;
+                model.ReservationNumber = reservation.ReservationNumber;
+                model.RoomNumber = reservation.RoomNumber;
+                model.Account = reservation.Account;
+                model.LengthOfStay = reservation.LengthOfStay;
+                model.Source = reservation.Source;
+                model.ReservationStatus = reservation.ReservationStatus;
                 model.Name = reservation.Name;
                 model.Description = reservation.Description;
                 model.CheckInDate = reservation.CheckInDate;
@@ -72,6 +78,12 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Description = model.Description;
                 reservation.CheckInDate = model.CheckInDate;
                 reservation.CheckOutDate = model.CheckOutDate;
+                reservation.ReservationNumber = model.ReservationNumber;
+                reservation.RoomNumber = model.RoomNumber;
+                reservation.Account = model.Account;
+                reservation.LengthOfStay = model.LengthOfStay;
+                reservation.Source = model.Source;
+                reservation.ReservationStatus = model.ReservationStatus;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -84,6 +96,12 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Description = model.Description;
                 reservation.CheckInDate = model.CheckInDate;
                 reservation.CheckOutDate = model.CheckOutDate;
+                reservation.ReservationNumber = model.ReservationNumber;
+                reservation.RoomNumber = model.RoomNumber;
+                reservation.Account = model.Account;
+                reservation.LengthOfStay = model.LengthOfStay;
+                reservation.Source = model.Source;
+                reservation.ReservationStatus = model.ReservationStatus;
 
                 result = reservationsService.SaveReservation(reservation);
             }

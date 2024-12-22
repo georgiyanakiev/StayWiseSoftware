@@ -33,5 +33,11 @@ namespace PMS.Areas.Dashboard.ViewModels
         public IEnumerable<ReservationPackage> ReservationPackages { get; set; }
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
+        public string ReservationNumber { get; set; }
+        public int RoomNumber { get; set; }
+        public string Account { get; set; }
+        public int LengthOfStay { get; set; }
+        public string Source { get; set; }
+        public string ReservationStatus { get; set; }
     }
 }
