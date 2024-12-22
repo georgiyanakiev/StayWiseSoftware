@@ -7,8 +7,14 @@
             <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
-                <th scope="col">CheckInDate</th>
-                <th scope="col">CheckOutDate</th>
+                <th scope="col">Check-In Date</th>
+                <th scope="col">Check-Out Date</th>
+                <th scope="col">Reservation Number</th>
+                <th scope="col">Room Number</th>
+                <th scope="col">Account</th>
+                <th scope="col">Length Of Stay</th>
+                <th scope="col">Source</th>
+                <th scope="col">Reservation Status</th>
                 <th scope="col">Reservation Package</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -29,6 +35,24 @@
                     </td>
                     <td>
                         @reservation.CheckOutDate
+                    </td>
+                    <td>
+                        @reservation.ReservationNumber
+                    </td>
+                    <td>
+                        @reservation.RoomNumber
+                    </td>
+                    <td>
+                        @reservation.Account
+                    </td>
+                    <td>
+                        @reservation.LengthOfStay
+                    </td>
+                    <td>
+                        @reservation.Source
+                    </td>
+                    <td>
+                        @reservation.ReservationStatus
                     </td>
                     <td>
                         @if (reservation.ReservationPackage != null)
