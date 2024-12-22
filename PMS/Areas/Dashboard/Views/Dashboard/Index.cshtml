@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -51,8 +52,7 @@
             padding: 10px 0;
             margin-top: auto;
         }
-
-            footer p {
+        footer p {
                 margin: 0;
             }
     </style>
@@ -107,7 +107,24 @@
                         <div class="col-md-4">
                             <div class="dashboard-card">
                                 <h5>Occupancy</h5>
-                                <p>N/A</p>
+                                @if (Model != null && Model.Reservations != null)
+                                {
+                                    // Count current active reservations (you can modify the condition as needed)
+                                    var currentOccupancyCount = Model.Reservations.Count(r => r.CheckInDate <= DateTime.Now && r.CheckOutDate >= DateTime.Now);
+
+                                    if (currentOccupancyCount > 0)
+                                    {
+                                        <p>Current Occupancy: @currentOccupancyCount</p>
+                                    }
+                                    else
+                                    {
+                                        <p>No current occupancy!</p> // Fallback message if no active reservations
+                                    }
+                                }
+                                else
+                                {
+                                    <p>Model or Reservations are null!</p>// Display if the model or reservations are null
+                                }
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -125,17 +142,50 @@
                         <div class="col-md-4">
                             <div class="dashboard-card">
                                 <h5>Bookings</h5>
-                                <p>N/A</p>
+                                @if (Model != null && Model.Reservations != null)
+                                {
+                                    if (Model.Reservations.Any())
+                                    {
+                                        <p>Number of Reservations: @(Model.Reservations.Count())</p>
+                                    }
+                                    else
+                                    {
+                                        <p>No Reservations available!</p>
+                                    }
+                                }
+                                else
+                                {
+                                        <p>Model or Reservations are null!</p>
+                                }
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Current Date</h5>
-                                <p>N/A</p>
+                                <h5>Current Date and Time</h5>
+                                <p id="current-date-time"></p> <!-- Initially blank -->
                             </div>
                         </div>
                     </div>
                 </div>
+                <script>
+                    // Function to get and format the current date and time
+                    function updateDateTime() {
+                        const now = new Date();
+
+                        // Format the date and time as YYYY-MM-DD HH:MM:SS
+                        const formattedDateTime = `${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
+
+                        // Set the formatted date and time in the card
+                        document.getElementById("current-date-time").textContent = formattedDateTime;
+                    }
+
+                    // Immediately update the content on page load
+                    document.addEventListener("DOMContentLoaded", updateDateTime);
+
+                    // Optional: Update every second for real-time display
+                    setInterval(updateDateTime, 1000);
+                </script>
+
                 <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Previous</span>

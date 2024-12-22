@@ -12,6 +12,8 @@ namespace PMS.Entities
         public int ReservationPackageID { get; set; }
         public virtual ReservationPackage ReservationPackage { get; set; }
         public string Name { get; set; }
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
         public string Description { get; set; }
 
         public List<ReservationPicture> ReservationPicture { get; set; }
