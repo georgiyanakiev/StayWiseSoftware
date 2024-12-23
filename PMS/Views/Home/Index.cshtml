@@ -63,294 +63,234 @@
     </div>
 </aside>
 <div id="colorlib-reservation">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 search-wrap">
-                    <form method="post" class="colorlib-form">
-                        <div class="row">
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="date">Check-in:</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-calendar2"></i>
-                                        <input type="date" id="date" class="form-control date" placeholder="Check-in date">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="number">Reservation Number:</label>
-                                    <div class="form-field">
-                                        <i class="icon fa-input-search"></i>
-                                        <input type="text" onkeypress="return /[0-9]/i.test(event.key)" id="search" pattern="\d*" class="form-control search" placeholder="Reservation Number:">
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="text">Name:</label>
-                                    <div class="form-field">
-                                        <i class="icon fa-input-search"></i>
-                                        <input type="search" onkeypress="return /[A-Z]/i.test(event.key)" id="search" class="form-control search" placeholder="Name:">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label for="date">Check-out:</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-calendar2"></i>
-                                        <input type="date" id="date" class="form-control date" placeholder="Check-out date">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="adults">Adults</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-arrow-down3"></i>
-                                        <select name="people" id="people" class="form-control">
-                                            <option value="#">1</option>
-                                            <option value="#">2</option>
-                                            <option value="#">3</option>
-                                            <option value="#">4</option>
-                                            <option value="#">5+</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <div class="form-group">
-                                    <label for="children">Children</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-arrow-down3"></i>
-                                        <select name="people" id="people" class="form-control">
-                                            <option value="#">1</option>
-                                            <option value="#">2</option>
-                                            <option value="#">3</option>
-                                            <option value="#">4</option>
-                                            <option value="#">5+</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-2">
-                                <input type="submit" name="submit" id="submit" value="Search" class="btn btn-info btn-block">
-                            </div>
-                            <div class="col-md-7">
-                                <input type="submit" name="submit" id="submit" value="Check In" class="btn btn-success btn-block">
-                            </div>
-                            <div class="col-md-7">
-                                <input type="submit" name="submit" id="submit" value="Check Out" class="btn btn-danger btn-block">
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="colorlib-services">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3 animate-box text-center">
-                    <div class="services">
-                        <span class="icon">
-                            <i class="flaticon-reception"></i>
-                        </span>
-                        <h3>24/7 Front Desk</h3>
-                        <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies</p>
-                    </div>
-                </div>
-                <div class="col-md-3 animate-box text-center">
-                    <div class="services">
-                        <span class="icon">
-                            <i class="flaticon-herbs"></i>
-                        </span>
-                        <h3>Spa Suites</h3>
-                        <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies</p>
-                    </div>
-                </div>
-                <div class="col-md-3 animate-box text-center">
-                    <div class="services">
-                        <span class="icon">
-                            <i class="flaticon-car"></i>
-                        </span>
-                        <h3>Transfer Services</h3>
-                        <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies</p>
-                    </div>
-                </div>
-                <div class="col-md-3 animate-box text-center">
-                    <div class="services">
-                        <span class="icon">
-                            <i class="flaticon-cheers"></i>
-                        </span>
-                        <h3>Restaurant &amp; Bar</h3>
-                        <p>Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <style>
-        .owl-carousel .owl-item img {
-            -webkit-backface-visibility: hidden;
-        }
-    </style>
-
-    @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Count() > 0)
-    {
-        var i = 0;
-
-        <div id="colorlib-rooms" class="colorlib-light-grey">
-            @foreach (var accommodationType in Model.AccommodationTypes)
-            {
-                <div class="container accommodationTypesRow" data-id="@accommodationType.ID" style="@(i != 0 ? "display:none" : string.Empty)">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 search-wrap">
+                <form method="post" class="colorlib-form">
                     <div class="row">
-                        <div class="col-md-6 col-md-offset-3 text-center colorlib-heading animate-box">
-                            <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                            <h2>Accommodations</h2>
-                            <p>Select Accommodation Type</p>
-                            <p>
-                                @foreach (var xAccommodationType in Model.AccommodationTypes)
-                                {
-                                    <button class="btn btn-sm changeAccommodationType" data-id="@xAccommodationType.ID">
-                                        @xAccommodationType.Name
-                                    </button>
-                                }
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-12 animate-box">
-                            <div class="owl-carousel owl-carousel2">
-
-                                @foreach (var accommodationPackage in Model.AccommodationPackages.Where(x => x.AccommodationTypeID == accommodationType.ID))
-                                {
-                                    var thumbnailPicture = accommodationPackage.AccommodationPackagePicture != null ? accommodationPackage.AccommodationPackagePicture.FirstOrDefault() : null;
-                                    var thumbnailURL = thumbnailPicture != null ? thumbnailPicture.Picture.URL : "default-image.jpg";
-
-                                    <div class="item">
-                                        <a href="@Url.Action("Details", "Accommodations", new { accommodationPackageID = accommodationPackage.ID })" class="room" style="background-image: url(/images/site/@thumbnailURL);"></a>
-                                        <div class="desc text-center">
-                                            <h3>
-                                                <a href="@Url.Action("Details", "Accommodations", new { accommodationPackageID = accommodationPackage.ID })">
-                                                    @accommodationPackage.Name
-                                                </a>
-                                            </h3>
-                                            <p class="price">
-                                                @accommodationPackage.FeePerNight
-                                            </p>
-                                            <p><a href="@Url.Action("Details", "Accommodations", new { accommodationPackageID = accommodationPackage.ID })" class="btn btn-primary btn-book">Book now!</a></p>
-                                        </div>
-                                    </div>
-                                }
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="date">Check-in:</label>
+                                <div class="form-field">
+                                    <i class="icon icon-calendar2"></i>
+                                    <input type="date" id="date" class="form-control date" placeholder="Check-in date">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="number">Reservation Number:</label>
+                                <div class="form-field">
+                                    <i class="icon fa-input-search"></i>
+                                    <input type="text" onkeypress="return /[0-9]/i.test(event.key)" id="search" pattern="\d*" class="form-control search" placeholder="Reservation Number:">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="text">Name:</label>
+                                <div class="form-field">
+                                    <i class="icon fa-input-search"></i>
+                                    <input type="search" onkeypress="return /[A-Z]/i.test(event.key)" id="search" class="form-control search" placeholder="Name:">
+                                </div>
                             </div>
                         </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="date">Check-out:</label>
+                                <div class="form-field">
+                                    <i class="icon icon-calendar2"></i>
+                                    <input type="date" id="date" class="form-control date" placeholder="Check-out date">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="adults">Adults</label>
+                                <div class="form-field">
+                                    <i class="icon icon-arrow-down3"></i>
+                                    <select name="people" id="people" class="form-control">
+                                        <option value="#">1</option>
+                                        <option value="#">2</option>
+                                        <option value="#">3</option>
+                                        <option value="#">4</option>
+                                        <option value="#">5+</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label for="children">Children</label>
+                                <div class="form-field">
+                                    <i class="icon icon-arrow-down3"></i>
+                                    <select name="people" id="people" class="form-control">
+                                        <option value="#">1</option>
+                                        <option value="#">2</option>
+                                        <option value="#">3</option>
+                                        <option value="#">4</option>
+                                        <option value="#">5+</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="submit" name="submit" id="submit" value="Search" class="btn btn-info btn-block">
+                        </div>
+                        <div class="col-md-7">
+                            <input type="submit" name="submit" id="submit" value="Check In" class="btn btn-success btn-block">
+                        </div>
+                        <div class="col-md-7">
+                            <input type="submit" name="submit" id="submit" value="Check Out" class="btn btn-danger btn-block">
+                        </div>
                     </div>
-
-                </div>
-
-                i++;
-            }
+                </form>
+            </div>
         </div>
+    </div>
+</div>
 
-    }   
-
-    <div id="colorlib-blog">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 col-md-offset-3 text-center colorlib-heading animate-box">
-                    <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                    <h2>Recent Blog</h2>
-                    <p>We love to tell our successful far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+<div id="colorlib-services">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 animate-box text-center">
+                <div class="services">
+                    <span class="icon">
+                        <i class="flaticon-reception"></i>
+                    </span>
+                    <h3>24/7 Front Desk</h3>
+                    <p>Our dedicated front desk team is here for you around the clock, ensuring your stay is seamless and enjoyable. Nestled in a serene location, we provide a welcoming atmosphere where guests can unwind and find comfort. Nearby, a tranquil river meanders through the landscape, adding to the charm of our hospitality.</p>
                 </div>
             </div>
-            <div class="blog-flex">
-                <div class="video colorlib-video" style="background-image: url(/images/blog-3.jpg);">
-                    <a href="https://vimeo.com/channels/staffpicks/93951774" class="popup-vimeo"><i class="icon-video"></i></a>
-                    <div class="overlay"></div>
+            <div class="col-md-3 animate-box text-center">
+                <div class="services">
+                    <span class="icon">
+                        <i class="flaticon-herbs"></i>
+                    </span>
+                    <h3>Spa Suites</h3>
+                    <p>Indulge in ultimate relaxation in our luxurious Spa Suites, where tranquility meets comfort. Nestled in a serene environment, these suites offer a peaceful escape from the hustle and bustle of everyday life. Enjoy the soothing sounds of a nearby stream as you unwind in style, surrounded by the beauty of nature and the gentle embrace of serenity.</p>
                 </div>
-                <div class="blog-entry">
-                    <div class="row">
-                        <div class="col-md-12 animate-box">
-                            <a href="blog.html" class="blog-post">
-                                <span class="img" style="background-image: url(/images/blog-1.jpg);"></span>
-                                <div class="desc">
-                                    <span class="date">January 14, 2018</span>
-                                    <h3>A Definitive Guide to the Best Dining</h3>
-                                    <span class="cat">Activities</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-12 animate-box">
-                            <a href="blog.html" class="blog-post">
-                                <span class="img" style="background-image: url(/images/blog-2.jpg);"></span>
-                                <div class="desc">
-                                    <span class="date">January 14, 2018</span>
-                                    <h3>How These 5 People Found The Path to Their Dream Trip</h3>
-                                    <span class="cat">Activities</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-12 animate-box">
-                            <a href="blog.html" class="blog-post">
-                                <span class="img" style="background-image: url(/images/blog-3.jpg);"></span>
-                                <div class="desc">
-                                    <span class="date">January 14, 2018</span>
-                                    <h3>Our Secret Island Boat Tour Is just for You</h3>
-                                    <span class="cat">Activities</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="col-md-12 animate-box text-right">
-                            <a href="#">View all blog post <i class="icon-arrow-right3"></i></a>
-                        </div>
+            </div>
+            <div class="col-md-3 animate-box text-center">
+                <div class="services">
+                    <span class="icon">
+                        <i class="flaticon-car"></i>
+                    </span>
+                    <h3>Transfer Services</h3>
+                    <p>Experience seamless travel with our Transfer Services, designed to provide you with comfort and convenience. Our dedicated team ensures that your journey is smooth and hassle-free, whether you're arriving or departing. Enjoy the scenic views as you travel in style, knowing that every detail has been taken care of to make your trip as enjoyable as possible.</p>
+                </div>
+            </div>
+            <div class="col-md-3 animate-box text-center">
+                <div class="services">
+                    <span class="icon">
+                        <i class="flaticon-cheers"></i>
+                    </span>
+                    <h3>Restaurant &amp; Bar</h3>
+                    <p>Indulge your senses at our Restaurant & Bar, where culinary delights meet a vibrant atmosphere. Here, you'll find a diverse menu crafted from the finest local ingredients, paired with a carefully curated selection of wines and craft cocktails. Enjoy a memorable dining experience as you savor exquisite dishes and unwind with friends or family in a welcoming setting, all while overlooking stunning views. Join us for a meal that celebrates flavor and hospitality!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .owl-carousel .owl-item img {
+        -webkit-backface-visibility: hidden;
+    }
+</style>
+
+<div id="colorlib-blog">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
+                <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
+                <h2>Recent Blog</h2>
+                <p>We love to tell our successful far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+            </div>        
+        </div>
+        <div class="blog-flex">
+            <div class="video colorlib-video" style="background-image: url(/images/blog-3.jpg);">
+                <a href="https://vimeo.com/channels/staffpicks/93951774" class="popup-vimeo"><i class="icon-video"></i></a>
+                <div class="overlay"></div>
+            </div>
+            <div class="blog-entry">
+                <div class="row">
+                    <div class="col-md-12 animate-box">
+                        <a href="blog.html" class="blog-post">
+                            <span class="img" style="background-image: url(/images/blog-1.jpg);"></span>
+                            <div class="desc">
+                                <span class="date">January 14, 2018</span>
+                                <h3>A Definitive Guide to the Best Dining</h3>
+                                <span class="cat">Activities</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-12 animate-box">
+                        <a href="blog.html" class="blog-post">
+                            <span class="img" style="background-image: url(/images/blog-2.jpg);"></span>
+                            <div class="desc">
+                                <span class="date">January 14, 2018</span>
+                                <h3>How These 5 People Found The Path to Their Dream Trip</h3>
+                                <span class="cat">Activities</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-12 animate-box">
+                        <a href="blog.html" class="blog-post">
+                            <span class="img" style="background-image: url(/images/blog-3.jpg);"></span>
+                            <div class="desc">
+                                <span class="date">January 14, 2018</span>
+                                <h3>Our Secret Island Boat Tour Is just for You</h3>
+                                <span class="cat">Activities</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-12 animate-box text-right">
+                        <a href="#">View all blog post <i class="icon-arrow-right3"></i></a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <div id="colorlib-testimony" class="colorlib-light-grey">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-6 col-md-offset-3 text-center colorlib-heading animate-box">
-                    <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                    <h2>Our Satisfied Guests says</h2>
-                    <p>We love to tell our successful far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
+<div id="colorlib-testimony" class="colorlib-light-grey">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
+                <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
+                <h2>Our Satisfied Guests says</h2>
+                <p>We take pride in sharing our journey of success, a tale woven far beyond the distant mountains, in lands untouched by time—where the stories of Nathalie Miller and Sarah Jones quietly unfold amidst the whispers of the blind texts.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 animate-box">
+                <div class="testimony text-center">
+                    <span class="img-user" style="background-image: url(/images/person2.jpg);"></span>
+                    <span class="user">Brian Doe</span>
+                    <small>Satisfied Customer</small>
+                    <blockquote>
+                        <p>"As a business traveler, I value efficiency and comfort—and this property delivered on both. The streamlined booking system saved me time, and the well-designed room allowed me to relax and focus on my work. I’ll definitely choose this place for my next trip."</p>
+                    </blockquote>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-4 animate-box">
-                    <div class="testimony text-center">
-                        <span class="img-user" style="background-image: url(/images/person2.jpg);"></span>
-                        <span class="user">Brian Doe</span>
-                        <small>Satisfied Customer</small>
-                        <blockquote>
-                            <p>Dignissimos asperiores vitae velit veniam totam fuga molestias accusamus alias autem provident. Odit ab aliquam dolor eius.</p>
-                        </blockquote>
-                    </div>
+            <div class="col-md-4 animate-box">
+                <div class="testimony text-center">
+                    <span class="img-user" style="background-image: url(/images/person1.jpg);"></span>
+                    <span class="user">Nathalie Miller</span>
+                    <small>Satisfied Customer</small>
+                    <blockquote>
+                        <p>"From the moment we arrived, the staff made us feel right at home. The check-in process was seamless, and every question we had was answered with a smile. Our room was immaculate, and the amenities exceeded our expectations. We can't wait to come back!"</p>
+                    </blockquote>
                 </div>
-                <div class="col-md-4 animate-box">
-                    <div class="testimony text-center">
-                        <span class="img-user" style="background-image: url(/images/person1.jpg);"></span>
-                        <span class="user">Nathalie Miller</span>
-                        <small>Satisfied Customer</small>
-                        <blockquote>
-                            <p>Dignissimos asperiores vitae velit veniam totam fuga molestias accusamus alias autem provident. Odit ab aliquam dolor eius.</p>
-                        </blockquote>
-                    </div>
-                </div>
-                <div class="col-md-4 animate-box">
-                    <div class="testimony text-center">
-                        <span class="img-user" style="background-image: url(/images/person3.jpg);"></span>
-                        <span class="user">Shara Jones</span>
-                        <small>Satisfied Customer</small>
-                        <blockquote>
-                            <p>Dignissimos asperiores vitae velit veniam totam fuga molestias accusamus alias autem provident. Odit ab aliquam dolor eius.</p>
-                        </blockquote>
-                    </div>
+            </div>
+            <div class="col-md-4 animate-box">
+                <div class="testimony text-center">
+                    <span class="img-user" style="background-image: url(/images/person3.jpg);"></span>
+                    <span class="user">Sarah Jones</span>
+                    <small>Satisfied Customer</small>
+                    <blockquote>
+                        <p>"Our stay was unforgettable! The view from our room was stunning, and the attention to detail made all the difference. Booking through the online platform was a breeze, and we appreciated the updates about our reservation. Highly recommend this place!"</p>
+                    </blockquote>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
