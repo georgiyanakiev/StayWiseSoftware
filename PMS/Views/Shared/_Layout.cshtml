@@ -81,9 +81,7 @@
 
 
 <body>
-
     <div class="colorlib-loader"></div>
-
     <div id="page">
         <nav class="colorlib-nav" role="navigation">
             <div class="top">
@@ -118,20 +116,10 @@
                             <ul>
                                 <li class="active"><a href="@Url.Action("Index","Home")">Home</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Dashboard")">Reservations</a></li>
-                                <li class="has-dropdown">
-                                    <a href="rooms-suites.html">Rooms</a>
-                                    <ul class="dropdown">
-                                        <li><a href="#">Web Design</a></li>
-                                        <li><a href="@Url.Action("Index","Rooms")">Rooms</a></li>
-                                        <li><a href="#">eCommerce</a></li>
-                                        <li><a href="#">Branding</a></li>
-                                        <li><a href="#">API</a></li>
-                                    </ul>
-                                </li>
-                                <li><a href="dining-bar.html">Dining &amp; Bar</a></li>
-                                <li><a href="aminities.html">Aminities</a></li>
-                                <li><a href="contact.html">Contact</a></li>
-
+                                <li class="active"><a href="@Url.Action("Index","RoomsCatalog")">Hotel Rooms Showcase</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Diningbar")">Dining &amp; Bar</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Amenities")">Amenities</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Contact")">Contact</a></li>
 
                                 @if (!User.Identity.IsAuthenticated)
                                 {

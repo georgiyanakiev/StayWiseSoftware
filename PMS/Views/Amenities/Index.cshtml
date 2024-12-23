@@ -1,0 +1,147 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amenities</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(to right, #4c3b63, #302939);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            border-bottom: 4px solid #6a4cae;
+        }
+
+            header h1 {
+                margin: 0;
+                font-size: 3em;
+                font-weight: 800;
+                text-transform: uppercase;
+            }
+
+            header p {
+                margin: 10px 0 0;
+                font-size: 1.2em;
+                color: #dcdbe9;
+            }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .amenity-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+            .amenity-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .amenity-card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+            .amenity-card h3 {
+                margin: 0;
+                padding: 15px;
+                font-size: 1.5em;
+                color: #4c3b63;
+            }
+
+            .amenity-card p {
+                padding: 0 15px 15px;
+                color: #555;
+                font-size: 1em;
+            }
+    </style>
+</head>
+
+<body>
+    <div class="row">
+        <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
+            <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
+            <h2>Amenities</h2>
+            <p>Explore the facilities that make your stay unforgettable.</p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="amenities-grid">
+            <div class="amenity-card">
+                <img src="~/images/amenities-2.jpg" alt="Swimming Pool">
+                <h3>Swimming Pool</h3>
+                <p>Relax and unwind in our luxurious swimming pool with a scenic view.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-1.jpg" alt="Spa">
+                <h3>Spa & Wellness</h3>
+                <p>Enjoy rejuvenating spa treatments for a truly refreshing experience.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-3.jpg" alt="Gym">
+                <h3>Fitness Center</h3>
+                <p>Stay fit during your stay with our state-of-the-art gym facilities.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-1.jpg" alt="Dining">
+                <h3>Fine Dining</h3>
+                <p>Savor gourmet cuisines crafted by our world-class chefs.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-2.jpg" alt="Conference">
+                <h3>Conference Rooms</h3>
+                <p>Conduct business meetings in our fully equipped conference spaces.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-3.jpg" alt="Kids Play Area">
+                <h3>Kids' Play Area</h3>
+                <p>Keep your little ones entertained with our fun-filled play zones.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-1.jpg" alt="Wi-Fi">
+                <h3>High-Speed Wi-Fi</h3>
+                <p>Stay connected with complimentary high-speed internet access.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-1.jpg" alt="Parking">
+                <h3>Ample Parking</h3>
+                <p>Enjoy hassle-free parking with plenty of secure spots available.</p>
+            </div>
+            <div class="amenity-card">
+                <img src="~/images/amenities-1.jpg" alt="Parking">
+                <h3>Ample Parking</h3>
+                <p>Enjoy hassle-free parking with plenty of secure spots available.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+

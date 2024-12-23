@@ -1,0 +1,136 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Rooms Showcase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: calc(33.333% - 20px);
+            display: flex;
+            flex-direction: column;
+        }
+
+            .card img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+
+        .card-body {
+            padding: 15px;
+        }
+
+            .card-body h3 {
+                font-size: 18px;
+                margin: 10px 0;
+                color: #333;
+            }
+
+            .card-body p {
+                margin: 5px 0;
+                color: #666;
+            }
+
+            .card-body .view {
+                font-weight: bold;
+                color: #007BFF;
+            }
+    </style>
+</head>
+<body>   
+    <div class="row">
+        <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
+            <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
+            <h1>Hotel Rooms Showcase</h1>
+            <p>Discover the Comfort and Luxury of Our Rooms</p>
+            <p>Explore Our Exclusive Collection of Luxurious Rooms</p>
+            <p1>We love to tell our success story. Far, far away, behind the word mountains, 
+            far from the countries of Vokalia and Consonantia, there live the blind texts.</p1>
+
+            <p>Discover the tales of elegance and comfort with every stay.</p>
+        </div>
+    </div>
+    <div class="container">
+        <!-- Room Card 1 -->
+        <div class="card">
+            <img src="~/images/room-1.jpg" alt="Room 1">
+            <div class="card-body">
+                <h3>Suite</h3>
+                <p class="view">Garden View</p>
+                <p>Luxurious suite with premium facilities and a serene garden view.</p>
+            </div>
+        </div>
+        <!-- Room Card 2 -->
+        <div class="card">
+            <img src="~/images/room-2.jpg" alt="Room 2">
+            <div class="card-body">
+                <h3>Deluxe Room</h3>
+                <p class="view">Ocean View</p>
+                <p>Spacious room with modern amenities and a stunning ocean view.</p>
+            </div>
+        </div>
+        <!-- Room Card 3 -->
+        <div class="card">
+            <img src="~/images/room-3.jpg" alt="Room 3">
+            <div class="card-body">
+                <h3>Standard Room</h3>
+                <p class="view">City View</p>
+                <p>Cozy room with all the essentials and a picturesque city view.</p>
+            </div>
+        </div>
+        <!-- Room Card 4 -->
+        <div class="card">
+            <img src="~/images/room-4.jpg" alt="Room 4">
+            <div class="card-body">
+                <h3>Suite</h3>
+                <p class="view">Garden View</p>
+                <p>Luxurious suite with premium facilities and a serene garden view.</p>
+            </div>
+        </div>
+        <!-- Room Card 5 -->
+        <div class="card">
+            <img src="~/images/room-5.jpg" alt="Room 5">
+            <div class="card-body">
+                <h3>Deluxe Room</h3>
+                <p class="view">Ocean View</p>
+                <p>Spacious room with modern amenities and a stunning ocean view.</p>
+            </div>
+        </div>
+        <!-- Room Card 6 -->
+        <div class="card">
+            <img src="~/images/room-6.jpg" alt="Room 6">
+            <div class="card-body">
+                <h3>Standard Room</h3>
+                <p class="view">City View</p>
+                <p>Cozy room with all the essentials and a picturesque city view.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
