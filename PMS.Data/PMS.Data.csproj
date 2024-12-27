@@ -324,6 +324,14 @@
     <Compile Include="Migrations\202412230206378_AddContactUsViewModel.Designer.cs">
       <DependentUpon>202412230206378_AddContactUsViewModel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202412272155072_addednewschemareservationcolumns.cs" />
+    <Compile Include="Migrations\202412272155072_addednewschemareservationcolumns.Designer.cs">
+      <DependentUpon>202412272155072_addednewschemareservationcolumns.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202412272238458_addednewschemareservationstotalamount.cs" />
+    <Compile Include="Migrations\202412272238458_addednewschemareservationstotalamount.Designer.cs">
+      <DependentUpon>202412272238458_addednewschemareservationstotalamount.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -401,6 +409,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202412230206378_AddContactUsViewModel.resx">
       <DependentUpon>202412230206378_AddContactUsViewModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412272155072_addednewschemareservationcolumns.resx">
+      <DependentUpon>202412272155072_addednewschemareservationcolumns.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412272238458_addednewschemareservationstotalamount.resx">
+      <DependentUpon>202412272238458_addednewschemareservationstotalamount.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
