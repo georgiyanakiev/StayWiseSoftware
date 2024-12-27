@@ -13,7 +13,11 @@
                 <th scope="col">Room Number</th>
                 <th scope="col">Account</th>
                 <th scope="col">Length Of Stay</th>
+                <th scope="col">Fee Per Night</th>
+                <th scope="col">Adults</th>
+                <th scope="col">Children</th>
                 <th scope="col">Source</th>
+                <th scope="col">Total Amount</th>
                 <th scope="col">Reservation Status</th>
                 <th scope="col">Reservation Package</th>
                 <th scope="col">Actions</th>
@@ -49,7 +53,19 @@
                         @reservation.LengthOfStay
                     </td>
                     <td>
+                        @reservation.FeePerNight $
+                    </td>
+                    <td>
+                        @reservation.Adults
+                    </td>
+                    <td>
+                        @reservation.Children
+                    </td>
+                    <td>
                         @reservation.Source
+                    </td>
+                    <td>
+                        @reservation.TotalAmount $
                     </td>
                     <td>
                         @reservation.ReservationStatus

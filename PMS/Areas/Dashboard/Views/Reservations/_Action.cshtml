@@ -54,11 +54,11 @@
                            value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
                 </div>
                 <div class="form-group">
-                    <label>ReservationNumber</label>
+                    <label>Reservation Number</label>
                     <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
                 </div>
                 <div class="form-group">
-                    <label>RoomNumber</label>
+                    <label>Room Number</label>
                     <textarea class="form-control" name="RoomNumber" placeholder="Enter Room Number.">@Model.RoomNumber</textarea>
                 </div>
                 <div class="form-group">
@@ -66,15 +66,31 @@
                     <input class="form-control" name="Account" placeholder="Enter Account." value="@Model.Account">
                 </div>
                 <div class="form-group">
-                    <label>LengthOfStay</label>
-                    <textarea class="form-control" name="LengthOfStay" placeholder="Enter LengthOfStay.">@Model.LengthOfStay</textarea>
+                    <label>Length Of Stay</label>
+                    <textarea class="form-control" name="LengthOfStay" placeholder="Enter Length Of Stay.">@Model.LengthOfStay</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Fee Per Night </label>
+                    <textarea class="form-control" name="FeePerNight" placeholder="Enter Fee Per Night.">@Model.FeePerNight</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Adults</label>
+                    <textarea class="form-control" name="Adults" placeholder="Adults">@Model.Adults</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Children</label>
+                    <textarea class="form-control" name="Children" placeholder="Children">@Model.Children</textarea>
                 </div>
                 <div class="form-group">
                     <label>Source</label>
                     <input class="form-control" name="Source" placeholder="Enter Source." value="@Model.Source">
                 </div>
                 <div class="form-group">
-                    <label>ReservationStatus</label>
+                    <label>Total Amount</label>
+                    <textarea class="form-control" name="TotalAmount" placeholder="Enter Total Amount.">@Model.TotalAmount</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Reservation Status</label>
                     <textarea class="form-control" name="ReservationStatus" placeholder="Enter Reservation Status.">@Model.ReservationStatus</textarea>
                 </div>
             </form>

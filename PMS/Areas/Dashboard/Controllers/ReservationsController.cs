@@ -49,6 +49,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.RoomNumber = reservation.RoomNumber;
                 model.Account = reservation.Account;
                 model.LengthOfStay = reservation.LengthOfStay;
+                model.FeePerNight = reservation.FeePerNight;
+                model.Adults = reservation.Adults;
+                model.Children = reservation.Children;
+                model.TotalAmount = reservation.TotalAmount;
                 model.Source = reservation.Source;
                 model.ReservationStatus = reservation.ReservationStatus;
                 model.Name = reservation.Name;
@@ -82,6 +86,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.RoomNumber = model.RoomNumber;
                 reservation.Account = model.Account;
                 reservation.LengthOfStay = model.LengthOfStay;
+                reservation.FeePerNight = model.FeePerNight;
+                reservation.TotalAmount = model.TotalAmount;
+                reservation.Adults = model.Adults;
+                reservation.Children = model.Children;
                 reservation.Source = model.Source;
                 reservation.ReservationStatus = model.ReservationStatus;
 
@@ -100,6 +108,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.RoomNumber = model.RoomNumber;
                 reservation.Account = model.Account;
                 reservation.LengthOfStay = model.LengthOfStay;
+                reservation.FeePerNight = model.FeePerNight;
+                reservation.TotalAmount = model.TotalAmount;
+                reservation.Adults = model.Adults;
+                reservation.Children = model.Children;
                 reservation.Source = model.Source;
                 reservation.ReservationStatus = model.ReservationStatus;
 

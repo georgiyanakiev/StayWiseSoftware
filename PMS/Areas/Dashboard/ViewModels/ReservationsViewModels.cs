@@ -37,7 +37,11 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int RoomNumber { get; set; }
         public string Account { get; set; }
         public int LengthOfStay { get; set; }
+        public int Children { get; set; }
+        public int Adults { get; set; }
+        public decimal FeePerNight { get; set; }
         public string Source { get; set; }
         public string ReservationStatus { get; set; }
+        public decimal TotalAmount { get;  set; }
     }
 }

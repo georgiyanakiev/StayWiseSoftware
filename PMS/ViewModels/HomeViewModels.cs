@@ -10,5 +10,7 @@ namespace PMS.ViewModels
     {
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
+
+        public IEnumerable<Reservation> Reservations { get; set; }
     }
 }
