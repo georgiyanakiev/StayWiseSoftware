@@ -1,4 +1,5 @@
 ﻿using PMS.Areas.Dashboard.ViewModels;
+using PMS.Data;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
@@ -17,7 +18,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
         public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
-            int recordSize = 5;
+            int recordSize = 7;
             page = page ?? 1;
 
             ReservationViewModels model = new ReservationViewModels();
@@ -163,6 +164,40 @@ namespace PMS.Areas.Dashboard.Controllers
             }
 
             return json;
+        }
+
+        public ActionResult CheckOut(int id)
+        {
+            try
+            {
+                using (var context = new PMSContext())
+                {
+                    // Retrieve the reservation by ID
+                    var reservation = context.Reservations.FirstOrDefault(r => r.ID == id);
+                    if (reservation == null)
+                    {
+                        return HttpNotFound("Reservation not found.");
+                    }
+
+                    // Update reservation status to Checked-Out
+                    reservation.ReservationStatus = "Checked-Out";
+                    reservation.CheckOutDate = DateTime.UtcNow;
+
+                    // Save changes to the database
+                    context.SaveChanges();
+
+                    // Optionally redirect back to the list with a success message
+                    TempData["SuccessMessage"] = $"{reservation.Name} has been checked out successfully.";
+                    return RedirectToAction("Index");
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log error and return error message
+                Console.WriteLine($"Error during check-out: {ex.Message}");
+                TempData["ErrorMessage"] = "An error occurred while processing the check-out.";
+                return RedirectToAction("Index");
+            }
         }
     }
 }
