@@ -199,5 +199,23 @@ namespace PMS.Areas.Dashboard.Controllers
                 return RedirectToAction("Index");
             }
         }
+
+        // Inside the PrintInvoice method
+        public ActionResult PrintInvoice(int id)
+        {
+            using (var context = new PMSContext())
+            {
+                var reservation = context.Reservations
+                    .Include("ReservationPackage") // Use string overload to include related data
+                    .FirstOrDefault(r => r.ID == id);
+
+                if (reservation == null)
+                {
+                    return HttpNotFound();
+                }
+
+                return View(reservation);
+            }
+        }
     }
 }
