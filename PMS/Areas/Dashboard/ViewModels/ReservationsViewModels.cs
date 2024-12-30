@@ -18,6 +18,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public Pager Pager { get; set; }
         public ReservationType ReservationType { get; set; }
         public int SelectedReservationPackageID { get; set; }
+        public string PaymentMethod { get; set; }
     }
 
     public class ReservationActionModel
@@ -43,5 +44,6 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Source { get; set; }
         public string ReservationStatus { get; set; }
         public decimal TotalAmount { get;  set; }
+        public string PaymentMethod { get; set; }
     }
 }
