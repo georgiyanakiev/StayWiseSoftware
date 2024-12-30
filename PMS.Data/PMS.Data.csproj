@@ -332,6 +332,10 @@
     <Compile Include="Migrations\202412272238458_addednewschemareservationstotalamount.Designer.cs">
       <DependentUpon>202412272238458_addednewschemareservationstotalamount.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202412292346013_addedpaymentmethodreservations.cs" />
+    <Compile Include="Migrations\202412292346013_addedpaymentmethodreservations.Designer.cs">
+      <DependentUpon>202412292346013_addedpaymentmethodreservations.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -415,6 +419,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202412272238458_addednewschemareservationstotalamount.resx">
       <DependentUpon>202412272238458_addednewschemareservationstotalamount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412292346013_addedpaymentmethodreservations.resx">
+      <DependentUpon>202412292346013_addedpaymentmethodreservations.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

@@ -18,7 +18,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
         public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
-            int recordSize = 7;
+            int recordSize = 8;
             page = page ?? 1;
 
             ReservationViewModels model = new ReservationViewModels();
@@ -60,6 +60,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.Description = reservation.Description;
                 model.CheckInDate = reservation.CheckInDate;
                 model.CheckOutDate = reservation.CheckOutDate;
+                model.PaymentMethod = reservation.PaymentMethod;
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
@@ -93,6 +94,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Children = model.Children;
                 reservation.Source = model.Source;
                 reservation.ReservationStatus = model.ReservationStatus;
+                reservation.PaymentMethod = model.PaymentMethod;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -115,6 +117,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Children = model.Children;
                 reservation.Source = model.Source;
                 reservation.ReservationStatus = model.ReservationStatus;
+                reservation.PaymentMethod = model.PaymentMethod;
 
                 result = reservationsService.SaveReservation(reservation);
             }
