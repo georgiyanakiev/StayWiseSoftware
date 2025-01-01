@@ -336,6 +336,18 @@
     <Compile Include="Migrations\202412292346013_addedpaymentmethodreservations.Designer.cs">
       <DependentUpon>202412292346013_addedpaymentmethodreservations.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202412300046411_AddUserTable.cs" />
+    <Compile Include="Migrations\202412300046411_AddUserTable.Designer.cs">
+      <DependentUpon>202412300046411_AddUserTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501011534291_RemovePasswordColumn.cs" />
+    <Compile Include="Migrations\202501011534291_RemovePasswordColumn.Designer.cs">
+      <DependentUpon>202501011534291_RemovePasswordColumn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501012318243_addedinitialsetupregisteruser.cs" />
+    <Compile Include="Migrations\202501012318243_addedinitialsetupregisteruser.Designer.cs">
+      <DependentUpon>202501012318243_addedinitialsetupregisteruser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -422,6 +434,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202412292346013_addedpaymentmethodreservations.resx">
       <DependentUpon>202412292346013_addedpaymentmethodreservations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202412300046411_AddUserTable.resx">
+      <DependentUpon>202412300046411_AddUserTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501011534291_RemovePasswordColumn.resx">
+      <DependentUpon>202501011534291_RemovePasswordColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501012318243_addedinitialsetupregisteruser.resx">
+      <DependentUpon>202501012318243_addedinitialsetupregisteruser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

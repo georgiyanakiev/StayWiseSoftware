@@ -240,6 +240,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="User .cs" />
     <Compile Include="ReservationPicture .cs" />
     <Compile Include="ReservationPackagePicture.cs" />
     <Compile Include="ReservationPackage.cs" />

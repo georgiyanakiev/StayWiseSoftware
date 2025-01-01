@@ -138,11 +138,10 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 model.ID = user.Id;
                 model.FullName = user.FullName;
-                model.Email = user.Email;
-                model.UserName = user.UserName;
+                model.Email = user.Email;              
                 model.Country = user.Country;
                 model.City = user.City;
-                model.Address = user.Address;
+                model.PhoneNumber = user.PhoneNumber;
             }
 
             return PartialView("_Action", model);
@@ -161,10 +160,9 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 user.FullName = model.FullName;
                 user.Email = model.Email;
-                user.UserName = model.UserName;
                 user.Country = model.Country;
                 user.City = model.City;
-                user.Address = model.Address;
+                user.PhoneNumber = model.PhoneNumber;
 
                 result = await UserManager.UpdateAsync(user);
             }
@@ -173,11 +171,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 var user = new PMSUser();
 
                 user.FullName = model.FullName;
-                user.Email = model.Email;
-                user.UserName = model.UserName;
+                user.Email = model.Email;         
                 user.Country = model.Country;
                 user.City = model.City;
-                user.Address = model.Address;
+                user.PhoneNumber = model.PhoneNumber;
 
                 result = await UserManager.CreateAsync(user);
             }

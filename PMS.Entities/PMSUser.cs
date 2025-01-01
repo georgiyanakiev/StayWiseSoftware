@@ -14,8 +14,8 @@ namespace PMS.Entities
         public string FullName{ get; set; }
         public string Country { get; set; }
         public string City { get; set; }
-        public string Address { get; set; }
-
+        public override string PhoneNumber { get; set; }
+        public override string Email { get; set; }
 
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<PMSUser> manager)
         {

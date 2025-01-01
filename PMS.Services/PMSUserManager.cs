@@ -14,10 +14,27 @@ namespace PMS.Entities
 {
     public class PMSUserManager : UserManager<PMSUser>
     {
-         public PMSUserManager(IUserStore<PMSUser> store)
-           : base(store)
+        public PMSUserManager(IUserStore<PMSUser> store)
+          : base(store)
         {
+            // Configure validation logic for usernames and passwords here
+            UserValidator = new UserValidator<PMSUser>(this)
+            {
+                AllowOnlyAlphanumericUserNames = false,
+                RequireUniqueEmail = true
+            };
+
+            PasswordValidator = new PasswordValidator
+            {
+                RequiredLength = 6,
+                RequireNonLetterOrDigit = true,
+                RequireDigit = true,
+                RequireLowercase = true,
+                RequireUppercase = true,
+                // Removed RequireUniqueChars as it is not a valid property
+            };
         }
+
 
         public static PMSUserManager Create(IdentityFactoryOptions<PMSUserManager> options, IOwinContext context)
         {
@@ -37,6 +54,7 @@ namespace PMS.Entities
                 RequireDigit = false,
                 RequireLowercase = false,
                 RequireUppercase = false,
+                // Removed RequireUniqueChars as it is not a valid property
             };
 
             // Configure user lockout defaults
