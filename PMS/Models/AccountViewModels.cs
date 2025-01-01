@@ -1,5 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using PMS.Entities;
+using PMS.ViewModels;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PMS.Models
 {
@@ -49,16 +52,13 @@ namespace PMS.Models
     public class LoginViewModel
     {
         [Required]
-        [Display(Name = "Email")]
         [EmailAddress]
         public string Email { get; set; }
 
         [Required]
         [DataType(DataType.Password)]
-        [Display(Name = "Password")]
         public string Password { get; set; }
 
-        [Display(Name = "Remember me?")]
         public bool RememberMe { get; set; }
     }
 
@@ -78,7 +78,14 @@ namespace PMS.Models
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
         [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+        [NotMapped]
         public string ConfirmPassword { get; set; }
+        public string FullName { get; set; }
+        public string Country { get; set; }
+        public string City { get; set; }
+        public string PhoneNumber { get; set; }
+        public Pager Pager { get; set; }
+        public IEnumerable<PMSUser> Users { get; set; }
     }
 
     public class ResetPasswordViewModel

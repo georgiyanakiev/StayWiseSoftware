@@ -17,7 +17,24 @@
 
 </head>
 <body>
+    <style>
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            left: 1550px;
+        }
 
+        .logout-btn {
+            font-size: 14px;
+            font-weight: initial;
+            color: #333;
+        }
+
+            .logout-btn:hover {
+                text-decoration: underline;
+                color: #000;
+            }
+    </style>
     <div class="d-flex" id="wrapper">
 
         <!-- Sidebar -->
@@ -104,20 +121,24 @@
                 <button class="btn btn-primary" id="menu-toggle">
                     <i class="fas fa-bars"></i>
                 </button>
-
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-                        <li class="nav-item active">
-                            <a class="nav-link" href="javascript:document.getElementById('logoutForm').submit()">
-                                <i class="fas fa-sign-out-alt mr-1"></i> Log off
-                            </a>
-                        </li>
-
-                    </ul>
+                @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="logout-container">
+                        <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
+                            <li class="nav-item">
+                                <a class="logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
+                                    <i class="fas fa-sign-out-alt mr-1"></i> Log out
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                <div id="logout-spinner" style="display:none;">
+                    <p>Logging out...</p>
                 </div>
             </nav>
 
@@ -128,7 +149,6 @@
 
         </div>
     </div>
-
     @using (Html.BeginForm("LogOff", "Account", new { area = "Dashboard" }, FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
     {
         @Html.AntiForgeryToken()
@@ -140,8 +160,13 @@
         $("#menu-toggle").click(function (e) {
             e.preventDefault();
             $("#wrapper").toggleClass("toggled");
-        });</script>
+        });
+        function submitLogoutForm(event) {
+            event.preventDefault();
+            document.getElementById('logout-spinner').style.display = 'block';
+            document.getElementById('logoutForm').submit();
+        }
 
+    </script>
 </body>
-
 </html>

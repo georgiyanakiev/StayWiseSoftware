@@ -13,7 +13,7 @@ namespace PMS.Data
     public class PMSContext : IdentityDbContext
     {
         private DbSet<Reservation> reservations;
-
+        public DbSet<User> User { get; set; }
         public IQueryable<Reservation> GetReservations()
         {
             return Reservations ?? Enumerable.Empty<Reservation>().AsQueryable();

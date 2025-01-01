@@ -23,7 +23,9 @@
 
     <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700" rel="stylesheet">
-
+    <link href="~/Areas/Dashboard/Content/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet">   
+    <script src="~/Areas/Dashboard/Content/vendor/jquery/jquery.min.js"></script>
+    <script src="~/Areas/Dashboard/Content/vendor/bootstrap/js/bootstrap.bundle.js"></script>
     <!-- Animate.css -->
     <link rel="stylesheet" href="~/Content/animate.css">
     <!-- Icomoon Icon Fonts-->
@@ -47,7 +49,7 @@
     <link rel="stylesheet" href="~/fonts/flaticon/font/flaticon.css">
 
     <!-- Theme style  -->
-    <link rel="stylesheet" href="~/Content/style.css"> 
+    <link rel="stylesheet" href="~/Content/style.css">
 
     <!-- Modernizr JS -->
     <script src="~/Scripts/modernizr-2.6.2.min.js"></script>
@@ -74,12 +76,30 @@
     <script src="~/Scripts/bootstrap-datepicker.js"></script>
     <!-- Main -->
     <script src="~/Scripts/main.js"></script>
-
     <script src="~/Scripts/Site.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-DYbB2j4hQ8FQPU46/P9MD53RVCKM3GH/dGKDtkfF7+rR5N5sT9gQl3FsZo3COnk+JObgb5H6O47NkL9j81Am0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 
 <body>
+    <style>
+        .logout-container {
+            position: absolute;
+            top: 20px;
+            left: 1800px;
+        }
+
+        .logout-btn {
+            font-size: 14px;
+            font-weight: initial;
+            color: #333;
+        }
+        .logout-btn:hover {
+            text-decoration: underline;
+            color: #000;
+        }
+
+    </style>
     <div class="colorlib-loader"></div>
     <div id="page">
         <nav class="colorlib-nav" role="navigation">
@@ -89,6 +109,33 @@
                         <div class="col-xs-4">
                             <p class="site">www.chromiumpms.com</p>
                         </div>
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+
+                        }
+                        else
+                        {
+                            using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <div class="logout-container">
+                                    <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
+                                        <li class="nav-item">
+                                            <a class="logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
+                                                <i class="fas fa-sign-out-alt mr-1"></i> Log out
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            }
+                            <div id="logout-spinner" style="display:none;" class="text-center">
+                                <p><i class="fas fa-spinner fa-spin"></i> Logging out...</p>
+                            </div>
+
+
+                        }
+
+
                         <div class="col-xs-8 text-right">
                             <p class="num">Call: +01-123-456</p>
                             <ul class="colorlib-social">
@@ -100,6 +147,7 @@
                         </div>
                     </div>
                 </div>
+
             </div>
             <div class="top-menu">
                 <div class="container">
@@ -114,12 +162,10 @@
                         <div class="col-xs-10 text-right menu-1">
                             <ul>
                                 <li class="active"><a href="@Url.Action("Index","Home")">Home</a></li>
-                                <li class="active"><a href="@Url.Action("Index","Dashboard")">Reservations</a></li>
                                 <li class="active"><a href="@Url.Action("Index","RoomsCatalog")">Hotel Rooms Showcase</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Diningbar")">Dining &amp; Bar</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Amenities")">Amenities</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Contact")">Contact</a></li>
-
                                 @if (!User.Identity.IsAuthenticated)
                                 {
                                     <li><a href="@Url.Action("Register","Account")">Register</a></li>
@@ -127,8 +173,8 @@
                                 }
                                 else
                                 {
-                                    <li><a href="@Url.Action("Index","Manager")">Hello! @User.Identity.Name</a></li>
-
+                                    <li class="active"><a href="@Url.Action("Index","Dashboard")">Reservations</a></li>
+                                    <li><a href="@Url.Action("Index","Manage")">Hello! @User.Identity.Name</a></li>
                                 }
                             </ul>
                         </div>
@@ -136,100 +182,111 @@
                 </div>
             </div>
         </nav>
-         @RenderBody()
-    <div id="colorlib-subscribe" style="background-image: url(/images/img_bg_2.jpg);">
-        <div class="overlay"></div>
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 text-center colorlib-heading animate-box">
-                    <span>
-                        <i class="icon-star-full"></i>
-                        <i class="icon-star-full"></i>
-                        <i class="icon-star-full"></i>
-                        <i class="icon-star-full"></i>
-                        <i class="icon-star-full"></i>
-                    </span>
-                    <h2>Sign Up for Our Newsletter</h2>
-                    <p>Get a 50% discount on every room. Book now!</p>
-                    <form class="form-inline qbstp-header-subscribe">
-                        <div class="row">
-                            <div class="col-md-12 col-md-offset-0">
-                                <div class="form-group" style="max-width: 600px; margin: 0 auto;">
-                                    <input type="text" class="form-control" id="email" placeholder="Enter your email" style="border-radius: 25px 0 0 25px;">
-                                    <button type="submit" class="btn btn-primary">Subscribe</button>
+        @RenderBody()
+        <div id="colorlib-subscribe" style="background-image: url(/images/img_bg_2.jpg);">
+            <div class="overlay"></div>
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12 text-center colorlib-heading animate-box">
+                        <span>
+                            <i class="icon-star-full"></i>
+                            <i class="icon-star-full"></i>
+                            <i class="icon-star-full"></i>
+                            <i class="icon-star-full"></i>
+                            <i class="icon-star-full"></i>
+                        </span>
+                        <h2>Sign Up for Our Newsletter</h2>
+                        <p>Get a 50% discount on every room. Book now!</p>
+                        <form class="form-inline qbstp-header-subscribe">
+                            <div class="row">
+                                <div class="col-md-12 col-md-offset-0">
+                                    <div class="form-group" style="max-width: 600px; margin: 0 auto;">
+                                        <input type="text" class="form-control" id="email" placeholder="Enter your email" style="border-radius: 25px 0 0 25px;">
+                                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </form>
-                </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-        <footer id="colorlib-footer" role="contentinfo">
-            <div class="container">
-                <div class="row row-pb-md">
-                    <div class="col-md-3 colorlib-widget">
-                        <h4>
-                            @Variables.HotelFullName
-                        </h4>
-                        <p>Welcome to Paradiso Grande Resort, where luxury meets tranquility. Here, you'll discover an oasis of comfort designed to elevate your vacation experience. Our resort offers exceptional amenities, breathtaking views, and a commitment to providing you with an unforgettable stay. Immerse yourself in our beautifully appointed rooms, indulge in world-class dining, and relax by our pristine pools. At Paradiso Grande Resort, every moment is crafted to ensure your utmost satisfaction and enjoyment.</p>
-                        <p>
-                            <ul class="colorlib-social-icons">
-                                <li><a href="#"><i class="icon-twitter"></i></a></li>
-                                <li><a href="#"><i class="icon-facebook"></i></a></li>
-                                <li><a href="#"><i class="icon-linkedin"></i></a></li>
-                                <li><a href="#"><i class="icon-dribbble"></i></a></li>
-                            </ul>
-                        </p>
-                    </div>
-                    <div class="col-md-3 colorlib-widget">
-                        <h4>Quick Links</h4>
-                        <p>
-                            <ul class="colorlib-footer-links">
-                                <li><a href="#">Accommodations</a></li>
-                                <li><a href="#">Dining &amp; Bar</a></li>
-                                <li><a href="#">Restaurants</a></li>
-                                <li><a href="#">Beach &amp; Resorts</a></li>
-                            </ul>
-                        </p>
-                    </div>
-                    <div class="col-md-3">
-                        <h4>Recents Blog Post</h4>
-                        <ul class="colorlib-footer-links">
-                            <li class="active"><a href="@Url.Action("Index3","Blog")">The Ultimate Packing List For Female Travelers</a></li>
-                            <li class="active"><a href="@Url.Action("Index2","Blog")">How These 5 People Found The Path to Their Dream Trip</a></li>
-                            <li class="active"><a href="@Url.Action("Index","Blog")">A Definitive Guide to the Best Dining and Drinking Venues in the City</a></li>                     
+    </div>
+    <footer id="colorlib-footer" role="contentinfo">
+        <div class="container">
+            <div class="row row-pb-md">
+                <div class="col-md-3 colorlib-widget">
+                    <h4>
+                        @Variables.HotelFullName
+                    </h4>
+                    <p>Welcome to Paradiso Grande Resort, where luxury meets tranquility. Here, you'll discover an oasis of comfort designed to elevate your vacation experience. Our resort offers exceptional amenities, breathtaking views, and a commitment to providing you with an unforgettable stay. Immerse yourself in our beautifully appointed rooms, indulge in world-class dining, and relax by our pristine pools. At Paradiso Grande Resort, every moment is crafted to ensure your utmost satisfaction and enjoyment.</p>
+                    <p>
+                        <ul class="colorlib-social-icons">
+                            <li><a href="#"><i class="icon-twitter"></i></a></li>
+                            <li><a href="#"><i class="icon-facebook"></i></a></li>
+                            <li><a href="#"><i class="icon-linkedin"></i></a></li>
+                            <li><a href="#"><i class="icon-dribbble"></i></a></li>
                         </ul>
-                    </div>
-
-                    <div class="col-md-3 col-md-push-1">
-                        <h4>Contact Information</h4>
-                        <ul class="colorlib-footer-links">
-                            <li>291 South 21th Street, <br> Suite 721 New York NY 10016</li>
-                            <li><a href="tel://1234567920">+ 1235 2355 98</a></li>
-                            <li><a href="mailto:info@yoursite.com">info@Paradisogranderesort.com</a></li>
-                            <li><a href="http://yourhotel.com">Paradisogranderesort.com</a></li>
-                        </ul>
-                    </div>
+                    </p>
                 </div>
-                <div class="row">
-                    <div class="col-md-12 text-center">
-                        <p>
-                            <small class="block">
-                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                                Copyright &copy;
-                                <script>document.write(new Date().getFullYear());</script> All rights reserved <i class="icon-heart3" aria-hidden="true"></i> by <a href="https://ChromiumPMS.com" target="_blank">ChromiumPMS</a>
-                                <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                            </small>
-                            <small class="block">Demo images: <a href="http://unsplash.com/" target="_blank">Unsplash</a></small>
-                        </p>
-                    </div>
+                <div class="col-md-3 colorlib-widget">
+                    <h4>Quick Links</h4>
+                    <p>
+                        <ul class="colorlib-footer-links">
+                            <li><a href="#">Accommodations</a></li>
+                            <li><a href="#">Dining &amp; Bar</a></li>
+                            <li><a href="#">Restaurants</a></li>
+                            <li><a href="#">Beach &amp; Resorts</a></li>
+                        </ul>
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Recents Blog Post</h4>
+                    <ul class="colorlib-footer-links">
+                        <li class="active"><a href="@Url.Action("Index3","Blog")">The Ultimate Packing List For Female Travelers</a></li>
+                        <li class="active"><a href="@Url.Action("Index2","Blog")">How These 5 People Found The Path to Their Dream Trip</a></li>
+                        <li class="active"><a href="@Url.Action("Index","Blog")">A Definitive Guide to the Best Dining and Drinking Venues in the City</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 col-md-push-1">
+                    <h4>Contact Information</h4>
+                    <ul class="colorlib-footer-links">
+                        <li>291 South 21th Street, <br> Suite 721 New York NY 10016</li>
+                        <li><a href="tel://1234567920">+ 1235 2355 98</a></li>
+                        <li><a href="mailto:info@yoursite.com">info@Paradisogranderesort.com</a></li>
+                        <li><a href="http://yourhotel.com">Paradisogranderesort.com</a></li>
+                    </ul>
                 </div>
             </div>
-        </footer>
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p>
+                        <small class="block">
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                            Copyright &copy;
+                            <script>document.write(new Date().getFullYear());</script> All rights reserved <i class="icon-heart3" aria-hidden="true"></i> by <a href="https://ChromiumPMS.com" target="_blank">ChromiumPMS</a>
+                            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        </small>
+                        <small class="block">Demo images: <a href="http://unsplash.com/" target="_blank">Unsplash</a></small>
+                    </p>
+                </div>
+            </div>
+        </div>
+        @using (Html.BeginForm("Layout", "Shared", new { area = "Dashboard" }, FormMethod.Post, new { id = "logoutForm", @class = "fas fa-sign-out-alt mr-1" }))
+        {
+            @Html.AntiForgeryToken()
+        }
+    </footer>
     <div class="gototop js-top">
         <a href="#" class="js-gotop"><i class="icon-arrow-up2"></i></a>
     </div>
 </body>
 </html>
+<script>
+    function submitLogoutForm(event) {
+        event.preventDefault();
+        document.getElementById('logout-spinner').style.display = 'block';
+        document.getElementById('logoutForm').submit();
+    }
+</script>

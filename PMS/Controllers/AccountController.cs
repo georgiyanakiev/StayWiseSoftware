@@ -2,12 +2,18 @@
 using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
+using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Helpers;
 using System.Web.Mvc;
+using System.Web.Security;
 using Microsoft.AspNet.Identity;
+using Microsoft.AspNet.Identity.EntityFramework;
 using Microsoft.AspNet.Identity.Owin;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Owin.Security;
+using PMS.Data;
 using PMS.Entities;
 using PMS.Models;
 
@@ -75,9 +81,14 @@ namespace PMS.Controllers
                 return View(model);
             }
 
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger account lockout, change to shouldLockout: true
-            var result = await SignInManager.PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: false);
+            var user = await UserManager.FindByEmailAsync(model.Email);
+            if (user == null)
+            {
+                ModelState.AddModelError("", "User does not exist.");
+                return View(model);
+            }
+
+            var result = await PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: false);
             switch (result)
             {
                 case SignInStatus.Success:
@@ -93,7 +104,32 @@ namespace PMS.Controllers
             }
         }
 
-        //
+        public async Task<SignInStatus> PasswordSignInAsync(string email, string password, bool rememberMe, bool shouldLockout)
+        {
+            var user = await UserManager.FindByEmailAsync(email);
+            if (user == null)
+                return SignInStatus.Failure;
+
+            if (user.PasswordHash.StartsWith("$2a$") || user.PasswordHash.StartsWith("$2b$") || user.PasswordHash.StartsWith("$2y$"))
+            {
+                // Use BCrypt verification
+                if (!BCrypt.Net.BCrypt.Verify(password, user.PasswordHash))
+                    return SignInStatus.Failure;
+            }
+            else
+            {
+                // Handle legacy hashes here (e.g., SHA256)
+                string legacyHash = GenerateLegacyHash(password);
+                if (legacyHash != user.PasswordHash)
+                    return SignInStatus.Failure;
+            }
+
+
+            // Proceed with sign-in
+            await SignInManager.SignInAsync(user, isPersistent: rememberMe, rememberBrowser: false);
+            return SignInStatus.Success;
+        }
+
         // GET: /Account/VerifyCode
         [AllowAnonymous]
         public async Task<ActionResult> VerifyCode(string provider, string returnUrl, bool rememberMe)
@@ -136,16 +172,15 @@ namespace PMS.Controllers
             }
         }
 
-        //
-        // GET: /Account/Register
+        // Handles GET requests for displaying the registration form
+        [HttpGet]
         [AllowAnonymous]
         public ActionResult Register()
         {
             return View();
         }
 
-        //
-        // POST: /Account/Register
+        // Handles POST requests for processing the registration
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -155,40 +190,45 @@ namespace PMS.Controllers
             {
                 var user = new PMSUser { UserName = model.Email, Email = model.Email };
                 var result = await UserManager.CreateAsync(user, model.Password);
+
                 if (result.Succeeded)
                 {
-                    var defaultRole = "User";
-                    await UserManager.AddToRoleAsync(user.Id, defaultRole);
-
-                    await SignInManager.SignInAsync(user, isPersistent:false, rememberBrowser:false);
-                    
-                    // For more information on how to enable account confirmation and password reset please visit https://go.microsoft.com/fwlink/?LinkID=320771
-                    // Send an email with this link
-                    // string code = await UserManager.GenerateEmailConfirmationTokenAsync(user.Id);
-                    // var callbackUrl = Url.Action("ConfirmEmail", "Account", new { userId = user.Id, code = code }, protocol: Request.Url.Scheme);
-                    // await UserManager.SendEmailAsync(user.Id, "Confirm your account", "Please confirm your account by clicking <a href=\"" + callbackUrl + "\">here</a>");
-
+                    TempData["SuccessMessage"] = "Registration successful!";
+                    await SignInManager.SignInAsync(user, isPersistent: false, rememberBrowser: false);
                     return RedirectToAction("Index", "Home");
                 }
-                AddErrors(result);
+
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError("", error);
+                }
             }
 
-            // If we got this far, something failed, redisplay form
             return View(model);
         }
 
-        //
-        // GET: /Account/ConfirmEmail
         [AllowAnonymous]
         public async Task<ActionResult> ConfirmEmail(string userId, string code)
         {
-            if (userId == null || code == null)
+            if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(code))
             {
                 return View("Error");
             }
-            var result = await UserManager.ConfirmEmailAsync(userId, code);
-            return View(result.Succeeded ? "ConfirmEmail" : "Error");
+
+            try
+            {
+                code = HttpUtility.UrlDecode(code);
+                var result = await UserManager.ConfirmEmailAsync(userId, code);
+                return View(result.Succeeded ? "ConfirmEmail" : "Error");
+            }
+            catch (FormatException)
+            {
+                // Log exception details for debugging
+                ModelState.AddModelError("", "The provided code is invalid.");
+                return View("Error");
+            }
         }
+
 
         //
         // GET: /Account/ForgotPassword
@@ -390,15 +430,14 @@ namespace PMS.Controllers
             return View(model);
         }
 
-        //
-        // POST: /Account/LogOff
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult LogOff()
         {
-            AuthenticationManager.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
+            HttpContext.GetOwinContext().Authentication.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
             return RedirectToAction("Index", "Home");
         }
+
 
         //
         // GET: /Account/ExternalLoginFailure
@@ -440,7 +479,7 @@ namespace PMS.Controllers
             }
         }
 
-        private void AddErrors(IdentityResult result)
+        private void AddErrors(Microsoft.AspNet.Identity.IdentityResult result)
         {
             foreach (var error in result.Errors)
             {
@@ -455,6 +494,15 @@ namespace PMS.Controllers
                 return Redirect(returnUrl);
             }
             return RedirectToAction("Index", "Home");
+        }
+        private string GenerateLegacyHash(string password)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(password);
+                var hash = sha256.ComputeHash(bytes);
+                return Convert.ToBase64String(hash);
+            }
         }
 
         internal class ChallengeResult : HttpUnauthorizedResult

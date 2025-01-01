@@ -1,4 +1,4 @@
-﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
+﻿﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 
 @if (TempData["SuccessMessage"] != null)
 {
@@ -37,8 +37,8 @@
                 <th scope="col">Reservation Status</th>
                 <th scope="col">Reservation Package</th>
                 <th scope="col">Edit</th>
-                <th scope="col">Check-Out</th>
                 <th scope="col">Print Invoice</th>
+                <th scope="col">Check-Out</th>
             </tr>
         </thead>
         <tbody>
@@ -108,9 +108,15 @@
                         <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
                     </td>
                     <td>
+                        <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
+                           class="btn btn-secondary action-button">
+                            <i class="fas fa-file-invoice mr-1"></i> Print Invoice
+                        </a>
+                    </td>
+                    <td>
                         @if (reservation.ReservationStatus == "Checked-Out")
                         {
-                            <button class="btn btn-success btn-sm disabled">
+                            <button class="btn btn-outline-success btn-sm disabled">
                                 <i class="fas fa-check-circle mr-1"></i> Checked-Out
                             </button>
                         }
@@ -122,12 +128,6 @@
                                 <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
                             </a>
                         }
-                    </td>
-                    <td>
-                        <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
-                           class="btn btn-secondary action-button">
-                            <i class="fas fa-file-invoice mr-1"></i> Print Invoice
-                        </a>
                     </td>
                 </tr>
             }
@@ -215,5 +215,3 @@ else
             });
     }
 </script>
-
-
