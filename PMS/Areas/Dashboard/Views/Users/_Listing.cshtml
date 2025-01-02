@@ -7,7 +7,9 @@
             <tr>
                 <th scope="col">Full Name</th>
                 <th scope="col">Email</th>
-                <th scope="col">Username</th>
+                <th scope="col">Country</th>
+                <th scope="col">City</th>
+                <th scope="col">PhoneNumber</th>
                 <th scope="col">Roles</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -24,7 +26,13 @@
                         @user.Email
                     </td>
                     <td>
-                        @user.UserName
+                        @user.Country
+                    </td>
+                    <td>
+                        @user.City
+                    </td>
+                    <td>
+                        @user.PhoneNumber
                     </td>
                     <td>
                         @user.Roles.Count
