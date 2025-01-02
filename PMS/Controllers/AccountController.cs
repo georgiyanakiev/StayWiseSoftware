@@ -69,18 +69,19 @@ namespace PMS.Controllers
             return View();
         }
 
-        //
         // POST: /Account/Login
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Login(LoginViewModel model, string returnUrl)
         {
+            // Check if the model is valid
             if (!ModelState.IsValid)
             {
                 return View(model);
             }
 
+            // Check if the user exists
             var user = await UserManager.FindByEmailAsync(model.Email);
             if (user == null)
             {
@@ -88,21 +89,29 @@ namespace PMS.Controllers
                 return View(model);
             }
 
-            var result = await PasswordSignInAsync(model.Email, model.Password, model.RememberMe, shouldLockout: false);
+            // Validate user credentials and sign in
+            var result = await SignInManager.PasswordSignInAsync(user.UserName, model.Password, model.RememberMe, shouldLockout: false);
             switch (result)
             {
                 case SignInStatus.Success:
+                    // Successful login
                     return RedirectToLocal(returnUrl);
+
                 case SignInStatus.LockedOut:
+                    // User account is locked
                     return View("Lockout");
+
                 case SignInStatus.RequiresVerification:
+                    // Two-factor authentication required
                     return RedirectToAction("SendCode", new { ReturnUrl = returnUrl, RememberMe = model.RememberMe });
+
                 case SignInStatus.Failure:
                 default:
+                    // Invalid login attempt
                     ModelState.AddModelError("", "Invalid login attempt.");
                     return View(model);
             }
-        }
+        }     
 
         public async Task<SignInStatus> PasswordSignInAsync(string email, string password, bool rememberMe, bool shouldLockout)
         {
