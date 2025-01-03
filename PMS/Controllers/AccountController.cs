@@ -197,7 +197,7 @@ namespace PMS.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new PMSUser { UserName = model.Email, Email = model.Email };
+                var user = new PMSUser { UserName = model.UserName, Email = model.Email };
                 var result = await UserManager.CreateAsync(user, model.Password);
 
                 if (result.Succeeded)

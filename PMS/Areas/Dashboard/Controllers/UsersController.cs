@@ -137,7 +137,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 var user = await UserManager.FindByIdAsync(ID);
 
                 model.ID = user.Id;
-                model.FullName = user.FullName;
+                model.UserName = user.UserName;
                 model.Email = user.Email;              
                 model.Country = user.Country;
                 model.City = user.City;
@@ -158,7 +158,7 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 var user = await UserManager.FindByIdAsync(model.ID);
 
-                user.FullName = model.FullName;
+                user.UserName = model.UserName;
                 user.Email = model.Email;
                 user.Country = model.Country;
                 user.City = model.City;
@@ -170,7 +170,7 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 var user = new PMSUser();
 
-                user.FullName = model.FullName;
+                user.UserName = model.UserName;
                 user.Email = model.Email;         
                 user.Country = model.Country;
                 user.City = model.City;
