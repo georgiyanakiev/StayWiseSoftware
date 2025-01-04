@@ -1,4 +1,5 @@
-﻿using PMS.Areas.Dashboard.ViewModels;
+﻿using Microsoft.AspNet.Identity;
+using PMS.Areas.Dashboard.ViewModels;
 using PMS.Data;
 using PMS.Entities;
 using PMS.Services;
@@ -219,6 +220,15 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 return View(reservation);
             }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult LogOff()
+        {
+            HttpContext.GetOwinContext().Authentication.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
+            return RedirectToAction("Index", "Home", new { area = "" });
+
         }
     }
 }
