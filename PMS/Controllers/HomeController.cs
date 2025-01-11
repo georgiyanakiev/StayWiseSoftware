@@ -23,6 +23,16 @@ namespace PMS.Controllers
             return View(model);
         }
 
-       
+        public ActionResult KnowMore()
+        {
+           
+            return View();
+        }
+
+        public ActionResult ViewDetail()
+        {
+
+            return View();
+        }
     }
 }
