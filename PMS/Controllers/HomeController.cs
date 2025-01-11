@@ -1,4 +1,5 @@
-﻿using PMS.Entities;
+﻿using PMS.Areas.Dashboard.ViewModels;
+using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
 using System;
@@ -13,14 +14,11 @@ namespace PMS.Controllers
     {
         public ActionResult Index()
         {
-            HomeViewModel model = new HomeViewModel();
+            ReservationViewModels model = new ReservationViewModels();
 
             AccommodationTypesService service = new AccommodationTypesService();
             AccommodationPackagesService accommodationPackagesService = new AccommodationPackagesService();
-
-            model.AccommodationTypes = service.GetAllAccommodationTypes();
-            model.AccommodationPackages = accommodationPackagesService.GetAllAccommodationPackages();
-
+       
             
             return View(model);
         }

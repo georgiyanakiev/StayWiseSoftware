@@ -1,4 +1,5 @@
-﻿using PMS.Entities;
+﻿using PMS.Areas.Dashboard.ViewModels;
+using PMS.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,5 @@ namespace PMS.ViewModels
         public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
 
         public IEnumerable<Reservation> Reservations { get; set; }
-    }
+    }   
 }

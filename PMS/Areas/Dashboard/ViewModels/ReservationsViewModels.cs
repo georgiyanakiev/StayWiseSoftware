@@ -19,6 +19,11 @@ namespace PMS.Areas.Dashboard.ViewModels
         public ReservationType ReservationType { get; set; }
         public int SelectedReservationPackageID { get; set; }
         public string PaymentMethod { get; set; }
+        public string Name { get; set; }
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+        public int Children { get; set; }
+        public int Adults { get; set; }
     }
 
     public class ReservationActionModel
