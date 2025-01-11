@@ -1,4 +1,4 @@
-﻿@model PMS.ViewModels.HomeViewModel
+﻿﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 
 <aside id="colorlib-hero">
     <div class="flexslider">
@@ -62,90 +62,69 @@
         </ul>
     </div>
 </aside>
-<div id="colorlib-reservation">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 search-wrap">
-                <form method="post" class="colorlib-form">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="date">Check-in:</label>
+@if (Model != null)
+{
+    <div id="colorlib-reservation">
+        <div class="container">
+            <div class="row">
+                <div class="search-wrap">
+                    <form asp-action="CreateReservation" asp-controller="Reservations" method="post" class="colorlib-form">
+                        @Html.AntiForgeryToken()
+                        <div class="form-inline d-flex flex-wrap justify-content-start align-items-center">
+                            <div class="form-group mx-2">
+                                <label for="CheckInDate">Check-in:</label>
                                 <div class="form-field">
                                     <i class="icon icon-calendar2"></i>
-                                    <input type="date" id="date" class="form-control date" placeholder="Check-in date">
+                                    <input type="date" class="form-control" asp-for="CheckInDate" />
+                                    @Html.ValidationMessageFor(m => m.CheckInDate, "", new { @class = "text-danger" })
                                 </div>
                             </div>
-                            <div class="form-group">
-                                <label for="number">Reservation Number:</label>
-                                <div class="form-field">
-                                    <i class="icon fa-input-search"></i>
-                                    <input type="text" onkeypress="return /[0-9]/i.test(event.key)" id="search" pattern="\d*" class="form-control search" placeholder="Reservation Number:">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="text">Name:</label>
-                                <div class="form-field">
-                                    <i class="icon fa-input-search"></i>
-                                    <input type="search" onkeypress="return /[A-Z]/i.test(event.key)" id="search" class="form-control search" placeholder="Name:">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="date">Check-out:</label>
+                            <div class="form-group mx-2">
+                                <label for="CheckOutDate">Check-out:</label>
                                 <div class="form-field">
                                     <i class="icon icon-calendar2"></i>
-                                    <input type="date" id="date" class="form-control date" placeholder="Check-out date">
+                                    <input type="date" class="form-control" asp-for="CheckOutDate" />
+                                    @Html.ValidationMessageFor(m => m.CheckOutDate, "", new { @class = "text-danger" })
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label for="adults">Adults</label>
+                            <div class="form-group mx-2">
+                                <label for="Name">Name:</label>
                                 <div class="form-field">
-                                    <i class="icon icon-arrow-down3"></i>
-                                    <select name="people" id="people" class="form-control">
-                                        <option value="#">1</option>
-                                        <option value="#">2</option>
-                                        <option value="#">3</option>
-                                        <option value="#">4</option>
-                                        <option value="#">5+</option>
-                                    </select>
+                                    <input class="form-control" asp-for="Name" placeholder="Enter Reservation Name" />
+                                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-2">
-                            <div class="form-group">
-                                <label for="children">Children</label>
+                            <div class="form-group mx-2">
+                                <label for="Adults">Adults:</label>
                                 <div class="form-field">
-                                    <i class="icon icon-arrow-down3"></i>
-                                    <select name="people" id="people" class="form-control">
-                                        <option value="#">1</option>
-                                        <option value="#">2</option>
-                                        <option value="#">3</option>
-                                        <option value="#">4</option>
-                                        <option value="#">5+</option>
-                                    </select>
+                                    <input type="number" class="form-control" asp-for="Adults" placeholder="Adults" />
+                                    @Html.ValidationMessageFor(m => m.Adults, "", new { @class = "text-danger" })
                                 </div>
                             </div>
+                            <div class="form-group mx-2">
+                                <label for="Children">Children:</label>
+                                <div class="form-field">
+                                    <input type="number" class="form-control" asp-for="Children" placeholder="Children" />
+                                    @Html.ValidationMessageFor(m => m.Children, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="form-group mx-2">
+                                <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
+                                        class="data-btn btn btn-outline-success"
+                                        type="button"
+                                        data-toggle="modal"
+                                        data-target="#actionModal">
+                                    <i class="fas fa-plus mr-1"></i> Book Now
+                                </button>
+                            </div>
                         </div>
-                        <div class="col-md-2">
-                            <input type="submit" name="submit" id="submit" value="Search" class="btn btn-info btn-block">
-                        </div>
-                        <div class="col-md-7">
-                            <input type="submit" name="submit" id="submit" value="Check In" class="btn btn-success btn-block">
-                        </div>
-                        <div class="col-md-7">
-                            <input type="submit" name="submit" id="submit" value="Check Out" class="btn btn-danger btn-block">
-                        </div>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
+}
 <div id="colorlib-services">
     <div class="container">
         <div class="row">
@@ -193,6 +172,7 @@
     .owl-carousel .owl-item img {
         -webkit-backface-visibility: hidden;
     }
+
     .logoff-button-container .btn-warning {
         background-color: #f0ad4e;
         color: white;
@@ -207,8 +187,10 @@
             background-color: #ec971f;
         }
 
+    .btn {
+        padding: 10px 18px;
+    }
 </style>
-
 <div id="colorlib-blog">
     <div class="container">
         <div class="row">
@@ -308,3 +290,26 @@
     </div>
 </div>
 
+<div class="row">
+    <div class="col col-lg-12">
+        @{
+            Html.RenderPartial("_Listing");
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+    </div>
+</div>
+
+<script>
+    $(".data-btn").click(function () {
+        $.ajax({
+            url: $(this).attr("data-href"),
+        })
+            .done(function (response) {
+                $("#actionModal .modal-dialog").html(response);
+            });
+    });
+</script>

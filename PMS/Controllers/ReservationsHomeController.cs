@@ -10,7 +10,7 @@ using System.Web.Mvc;
 
 namespace PMS.Controllers
 {
-    public class ReservationsController : Controller
+    public class ReservationsHomeController : Controller
     {
         ReservationTypesService reservationTypesService = new ReservationTypesService();
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
