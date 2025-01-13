@@ -476,6 +476,32 @@ namespace PMS.Controllers
             base.Dispose(disposing);
         }
 
+        public ActionResult Dashboard()
+        {
+            if (!User.Identity.IsAuthenticated)
+                return RedirectToAction("Login", "Account");
+
+            var userId = User.Identity.GetUserId();
+            using (var context = new PMSContext())
+            {
+                var userManager = new PMSUserManager(new UserStore<PMSUser>(context));
+                var user = userManager.FindById(userId);
+
+                if (userManager.IsInRole(userId, "Admin"))
+                {
+                    // Show admin-specific content
+                    ViewBag.Message = "Welcome, Admin!";
+                }
+                else
+                {
+                    ViewBag.Message = "Welcome, User!";
+                }
+            }
+
+            return View();
+        }
+
+
         #region Helpers
         // Used for XSRF protection when adding external logins
         private const string XsrfKey = "XsrfId";
