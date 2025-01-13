@@ -11,7 +11,8 @@ using System.Web;
 using System.Web.Mvc;
 
 namespace PMS.Areas.Dashboard.Controllers
-{
+{   
+    [Authorize (Roles = "Admin")]
     public class ReservationsController : Controller
     {
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
