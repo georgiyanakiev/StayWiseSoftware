@@ -1,6 +1,162 @@
-﻿@{
-    ViewBag.Title = "Know More About Hotel";
+﻿﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
+@{
+    ViewBag.Title = "KnowMoreAboutHotel";
 }
 
-<h2>More Information</h2>
-<p>Provide additional information about the hotel services, amenities, etc.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Detail - Grand Lux Hotel</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+     
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+            .card img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        h1, h2, h3 {
+            margin: 0 0 20px;
+            color: #2c3e50;
+        }
+
+        .details, .section {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+            .details p, .section p {
+                margin: 10px 0;
+            }
+
+            .details strong, .section strong {
+                color: #2c3e50;
+            }
+
+        .amenities, .services, .reviews, .attractions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .amenities li, .services li, .reviews li, .attractions li {
+                flex: 1 1 calc(50% - 10px);
+                background: #ecf0f1;
+                padding: 10px;
+                border-radius: 5px;
+                font-size: 14px;
+                display: flex;
+                align-items: center;
+            }
+
+                .amenities li::before, .services li::before, .attractions li::before {
+                    content: "✓";
+                    margin-right: 10px;
+                    color: #27ae60;
+                }
+
+            .reviews li {
+                flex: 1 1 100%;
+                background: #fff;
+                border: 1px solid #ddd;
+            }
+
+                .reviews li strong {
+                    color: #3498db;
+                }
+
+        .btn {
+            padding: 12px 25px;
+            background-color: #3498db;
+            color: #fff;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+            .btn:hover {
+                background-color: #2980b9;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Image Card -->
+        <div class="card img">
+            <img src="~/images/oceanview.jpg" alt="Room 2">
+        </div>
+
+        <h1>Grand Lux Hotel</h1>
+
+        <div class="details">
+            <h2>Overview</h2>
+            <p><strong>Address:</strong> 123 Paradise Lane, Sunny Beach City</p>
+            <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            <p><strong>Price per night:</strong> $250</p>
+            <p><strong>Description:</strong> Experience luxury at its finest. Our hotel offers world-class amenities, exceptional service, and breathtaking views. Perfect for family vacations, business trips, or romantic getaways.</p>
+        </div>
+
+        <!-- Other sections remain unchanged -->
+        <div class="section">
+            <h2>Amenities</h2>
+            <ul class="amenities">
+                <li>Free Wi-Fi</li>
+                <li>Swimming Pool</li>
+                <li>Spa and Wellness Center</li>
+                <li>24/7 Room Service</li>
+                <li>Complimentary Breakfast</li>
+                <li>Fully Equipped Gym</li>
+                <li>Airport Shuttle</li>
+                <li>Conference Rooms</li>
+            </ul>
+        </div>
+        <!-- Additional sections continue here -->
+        <div class="form-field">
+            <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
+                    class="data-btn btn"
+                    type="button"
+                    data-toggle="modal"
+                    data-target="#actionModal">
+                <i class="fas fa-plus mr-1"></i> Book Now
+            </button>
+        </div>
+    </div>
+</body>
+</html>
+<div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+    </div>
+</div>
+<script>
+    $(".data-btn").click(function () {
+        $.ajax({
+            url: $(this).attr("data-href"),
+        })
+            .done(function (response) {
+                $("#actionModal .modal-dialog").html(response);
+            });
+    });
+</script>
