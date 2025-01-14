@@ -280,11 +280,7 @@
                     </p>
                 </div>
             </div>
-        </div>
-        @using (Html.BeginForm("Layout", "Shared", new { area = "Dashboard" }, FormMethod.Post, new { id = "logoutForm", @class = "fas fa-sign-out-alt mr-1" }))
-        {
-            @Html.AntiForgeryToken()
-        }
+        </div>       
     </footer>
     <div class="gototop js-top">
         <a href="#" class="js-gotop"><i class="icon-arrow-up2"></i></a>
