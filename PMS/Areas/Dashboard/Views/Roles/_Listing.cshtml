@@ -4,9 +4,8 @@
 {
     <table class="table table-striped">
         <thead>
-            <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Name</th>
+            <tr>              
+                <th scope="col">Role</th>
                 <th scope="col">Users</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -15,10 +14,7 @@
 
             @foreach (var role in Model.Roles)
             {
-                <tr>
-                    <td>
-                        @role.Id
-                    </td>
+                <tr>                  
                     <td>
                         @role.Name
                     </td>

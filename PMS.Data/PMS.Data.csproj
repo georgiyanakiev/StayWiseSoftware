@@ -348,6 +348,14 @@
     <Compile Include="Migrations\202501012318243_addedinitialsetupregisteruser.Designer.cs">
       <DependentUpon>202501012318243_addedinitialsetupregisteruser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202501150113039_addednewpropertiesforregisterform.cs" />
+    <Compile Include="Migrations\202501150113039_addednewpropertiesforregisterform.Designer.cs">
+      <DependentUpon>202501150113039_addednewpropertiesforregisterform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501150118190_addednewpropertiesforregisterformuseraction.cs" />
+    <Compile Include="Migrations\202501150118190_addednewpropertiesforregisterformuseraction.Designer.cs">
+      <DependentUpon>202501150118190_addednewpropertiesforregisterformuseraction.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -443,6 +451,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202501012318243_addedinitialsetupregisteruser.resx">
       <DependentUpon>202501012318243_addedinitialsetupregisteruser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501150113039_addednewpropertiesforregisterform.resx">
+      <DependentUpon>202501150113039_addednewpropertiesforregisterform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501150118190_addednewpropertiesforregisterformuseraction.resx">
+      <DependentUpon>202501150118190_addednewpropertiesforregisterformuseraction.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
