@@ -1,0 +1,152 @@
+﻿@model PMS.Entities.Housekeeping
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housekeeping Assignee - @Model.Assignee</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <style>
+        /* Custom styles for the invoice */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: auto;
+        }
+        h2, h4 {
+            text-align: center;
+            color: #007bff;
+        }
+        .invoice-header {
+            margin-bottom: 20px;
+        }
+        .invoice-header h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .invoice-header h4 {
+            margin: 5px 0;
+            font-weight: normal;
+        }
+        .invoice-header p {
+            margin: 5px 0;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .invoice-details {
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .invoice-details .row {
+            margin-bottom: 10px;
+        }
+        .invoice-details p {
+            margin: 5px 0;
+        }
+        .total-amount {
+            font-size: 22px;
+            font-weight: bold;
+            color: #007bff;
+            text-align: right;
+        }
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+        .print-button, .back-button {
+            display: inline-block;
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .print-button {
+            background-color: #007bff;
+            color: white;
+        }
+        .print-button:hover {
+            background-color: #0056b3;
+        }
+        .back-button {
+            background-color: #6c757d;
+            color: white;
+        }
+        .back-button:hover {
+            background-color: #5a6268;
+        }
+
+    </style>
+    <script>
+        // Adding print styles via JavaScript to avoid Razor interference
+        window.onload = function () {
+            var style = document.createElement('style');       
+            document.head.appendChild(style);
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="invoice-header">
+            <h2>Paradiso Grande Resort</h2>
+            <h4>Housekeeping</h4>
+            <p>Type: @Model.Type</p>
+        </div>
+        <div class="invoice-details">
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>RoomNo:</strong> @Model.RoomNo</p>
+                    <p><strong>Building:</strong> @Model.Building</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p><strong>Floor:</strong> @Model.Floor</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Section:</strong> @Model.Section</p>
+                    <p><strong>Guest Status:</strong> @Model.GuestStatus</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p><strong>Status:</strong> @Model.Status</p>
+                    <p><strong>Assignee:</strong> @Model.Assignee</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <p><strong>Layout:</strong> @Model.Layout</p>
+                    <p><strong>Articles:</strong> @Model.Articles</p>
+                </div>
+                <div class="col-md-6 text-right">
+                    <p><strong>Services:</strong> @Model.Services</p>
+                    <p><strong>Notes:</strong> @Model.Notes</p>
+                </div>
+            </div>           
+        </div>
+    </div>
+
+    <div class="text-center">
+        <button class="print-button" onclick="window.print()">Print Housekepeing List</button>
+        <button class="back-button" onclick="window.history.back()">Back</button>
+    </div>
+
+    <div class="footer">
+        <p>Housekepeing List</p>
+    </div>
+</body>
+</html>

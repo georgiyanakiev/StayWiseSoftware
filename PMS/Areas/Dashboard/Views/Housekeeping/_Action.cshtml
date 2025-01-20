@@ -1,0 +1,106 @@
+﻿@model PMS.Areas.Dashboard.ViewModels.HousekeepingActionModel
+
+@if (Model != null)
+{
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">
+                @if (Model.ID > 0)
+                {
+                    <span>Edit Housekeeping Task</span>
+                }
+                else
+                {
+                    <span>Create Housekeeping Task</span>
+                }
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="actionForm">
+               
+                <div class="form-group">
+                    <label>Type</label>
+                    <input class="form-control" name="Type" placeholder="Enter Housekeeping Type." value="@Model.Type">
+                </div>
+                <div class="form-group">
+                    <label>Room No/Name</label>
+                    <textarea class="form-control" name="Room No/Name" placeholder="Enter RoomNo/Name.">@Model.RoomNo</textarea>
+                </div>            
+                <div class="form-group">
+                    <label>Building</label>
+                    <input class="form-control" name="Building" placeholder="Enter Building." value="@Model.Building">
+                </div>
+                <div class="form-group">
+                    <label>Floor</label>
+                    <textarea class="form-control" name="Floor" placeholder="Enter Floor.">@Model.Floor</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Section</label>
+                    <input class="form-control" name="Section" placeholder="Enter Section." value="@Model.Section">
+                </div>
+                <div class="form-group">
+                    <label>Guest Status</label>
+                    <textarea class="form-control" name="GuestStatus" placeholder="Enter Guest Status.">@Model.GuestStatus</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <textarea class="form-control" name="RoomType" placeholder="Enter Room Type.">@Model.RoomType</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <textarea class="form-control" name="Status" placeholder="Status">@Model.Status</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Assignee</label>
+                    <textarea class="form-control" name="Assignee" placeholder="Assignee">@Model.Assignee</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Layout</label>
+                    <input class="form-control" name="Layout" placeholder="Enter Layout." value="@Model.Layout">
+                </div>
+                <div class="form-group">
+                    <label>Articles</label>
+                    <textarea class="form-control" name="Articles" placeholder="Enter Articles.">@Model.Articles</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Services</label>
+                    <textarea class="form-control" name="Services" placeholder="Enter Services.">@Model.Services</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea class="form-control" name="Notes" placeholder="Enter Notes.">@Model.Notes</textarea>
+                </div>
+            </form>
+
+            <div class="errorDiv">
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+        </div>
+    </div>
+}
+
+<script>
+	$("#actionButton").click(function () {
+		$.ajax({
+			url: '@Url.Action("Action", "Housekeeping")',
+			type: "post",
+			data: $("#actionForm").serialize()
+		})
+		.done(function (response) {
+			if(response.Success)
+			{
+				location.reload();
+			}
+			else {
+				$(".errorDiv").html(response.Message);
+			}
+		});
+	});
+</script>

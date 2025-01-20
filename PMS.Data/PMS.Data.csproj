@@ -356,6 +356,18 @@
     <Compile Include="Migrations\202501150118190_addednewpropertiesforregisterformuseraction.Designer.cs">
       <DependentUpon>202501150118190_addednewpropertiesforregisterformuseraction.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202501192044481_addedhousekeepingindashboard.cs" />
+    <Compile Include="Migrations\202501192044481_addedhousekeepingindashboard.Designer.cs">
+      <DependentUpon>202501192044481_addedhousekeepingindashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501201435590_addednehousekepeingschemamodels.cs" />
+    <Compile Include="Migrations\202501201435590_addednehousekepeingschemamodels.Designer.cs">
+      <DependentUpon>202501201435590_addednehousekepeingschemamodels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501201849532_addedlastmiigrationschema.cs" />
+    <Compile Include="Migrations\202501201849532_addedlastmiigrationschema.Designer.cs">
+      <DependentUpon>202501201849532_addedlastmiigrationschema.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -457,6 +469,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202501150118190_addednewpropertiesforregisterformuseraction.resx">
       <DependentUpon>202501150118190_addednewpropertiesforregisterformuseraction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501192044481_addedhousekeepingindashboard.resx">
+      <DependentUpon>202501192044481_addedhousekeepingindashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501201435590_addednehousekepeingschemamodels.resx">
+      <DependentUpon>202501201435590_addednehousekepeingschemamodels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501201849532_addedlastmiigrationschema.resx">
+      <DependentUpon>202501201849532_addedlastmiigrationschema.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,202 @@
+﻿@model PMS.Areas.Dashboard.ViewModels.HousekeepingViewModels
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+
+@if (Model != null && Model.HousekeepingTasks != null && Model.HousekeepingTasks.Count > 0)
+{
+    <table class="table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">Type</th>
+                <th scope="col">Room No/Name</th>
+                <th scope="col">Building</th>
+                <th scope="col">Floor</th>
+                <th scope="col">Section</th>
+                <th scope="col">Room Type</th>
+                <th scope="col">Status</th>
+                <th scope="col">Assignee</th>
+                <th scope="col">Layout</th>
+                <th scope="col">Articles</th>
+                <th scope="col">Services</th>
+                <th scope="col">Notes</th>
+                <th scope="col">Guest Status</th>
+                <th scope="col">Edit</th>
+                <th scope="col">Print</th>
+                <th scope="col">Check-Out</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var housekeeping in Model.HousekeepingTasks)
+            {
+                <tr>
+                    <td>
+                        @housekeeping.Type
+                    </td>
+                    <td>
+                        @housekeeping.RoomNo
+                    </td>
+                    <td>
+                        @housekeeping.Building
+                    </td>
+                    <td>
+                        @housekeeping.Floor
+                    </td>
+                    <td>
+                        @housekeeping.Section
+                    </td>                   
+                    <td>
+                        @housekeeping.RoomType
+                    </td>
+                    <td>
+                        @housekeeping.Status
+                    </td>
+                    <td>
+                        @housekeeping.Assignee
+                    </td>
+                    <td>
+                        @housekeeping.Layout
+                    </td>
+                    <td>
+                        @housekeeping.Articles
+                    </td>
+                    <td>
+                        @housekeeping.Services
+                    </td>
+                    <td>
+                        @housekeeping.Notes
+                    </td>
+                    <td>
+                        @if (housekeeping.GuestStatus == "Checked-Out")
+                        {
+                            <span class="badge badge-success">Guest Status Checked-Out</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-primary">@housekeeping.GuestStatus</span>
+                        }
+                    </td>                   
+                    <td>
+                        <button data-href="@Url.Action("Action", "Housekeeping", new { ID = housekeeping.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("PrintInvoice", "Housekeeping", new { ID = housekeeping.ID })"
+                           class="btn btn-secondary action-button">
+                            <i class="fas fa-file-invoice mr-1"></i> Print Invoice
+                        </a>
+                    </td>
+                    <td>
+                        @if (housekeeping.GuestStatus == "Guest Status Checked-Out")
+                        {
+                            <button class="btn btn-outline-success btn-sm disabled">
+                                <i class="fas fa-check-circle mr-1"></i>Guest Status Checked-Out
+                            </button>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("CheckOut", "Housekeeping", new { ID = housekeeping.ID })"
+                               class="btn btn-danger btn-sm action-button check-out-btn"
+                               onclick="markCheckedOut(this, event)">
+                                <i class="fas fa-sign-out-alt mr-1"></i>Guest Status Check-Out
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    if (Model.Pager.EndPage > 1)
+    {
+        <nav>
+            <ul class="pagination">
+                @if (Model.Pager.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Housekeeping", new { page = 1, searchTerm = Model.SearchTerm, housekeepingID = Model.Assignee }))">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Housekeeping", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, housekeepingID = Model.Assignee })">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                }
+
+                @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
+                {
+                    <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", "Housekeeping", new { page = page, searchTerm = Model.SearchTerm, housekeepingID = Model.Assignee })">@page</a>
+                    </li>
+                }
+
+                @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Housekeeping", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, housekeepingID = Model.Assignee })">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Housekeeping", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, housekeepingID = Model.Assignee })">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        Sorry! No records exist.
+    </div>
+}
+
+<script>
+    function markCheckedOut(button, event) {
+        // Prevent the default action to handle UI update
+        event.preventDefault();
+
+        // Update button visually
+        button.classList.remove('btn-danger');
+        button.classList.add('btn-success', 'disabled');
+        button.innerHTML = '<i class="fas fa-check-circle mr-1"></i>Guest Status Checked-Out';
+
+        // Send an AJAX request to update the housekeeping status
+        const url = button.href;
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to update housekeeping status.');
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    console.log('Housekeeping status updated successfully.');
+                } else {
+                    alert('Failed to update housekeeping status. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+</script>
