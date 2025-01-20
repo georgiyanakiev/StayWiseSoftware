@@ -342,6 +342,7 @@
     <Compile Include="Areas\Dashboard\Controllers\AccommodationPackagesController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationsController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationTypesController.cs" />
+    <Compile Include="Areas\Dashboard\Controllers\RequestaDemoControllerr.cs" />
     <Compile Include="Areas\Dashboard\Controllers\ContactController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\CSLController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AmenitiesController.cs" />
@@ -2400,6 +2401,7 @@
     <Content Include="Views\Home\_Listing.cshtml" />
     <Content Include="Views\Home\ViewDetail.cshtml" />
     <Content Include="Views\Home\KnowMore.cshtml" />
+    <Content Include="Views\RequestaDemo\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -2579,7 +2581,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
