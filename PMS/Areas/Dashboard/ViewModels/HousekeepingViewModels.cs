@@ -24,10 +24,9 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Notes { get; set; }
         public string SearchTerm { get; set; }
         public Pager Pager { get; set; }
-        public string Housekeeping { get; set; }
-        public IEnumerable<Housekeeping> Housekeepings { get; set; }
-        public List<Housekeeping> HousekeepingTasks { get; set; }
 
+        public IEnumerable<Housekeeping> Housekeepings { get; set; }
+        
         public IEnumerable<Reservation> Reservation { get; set; }
 
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
