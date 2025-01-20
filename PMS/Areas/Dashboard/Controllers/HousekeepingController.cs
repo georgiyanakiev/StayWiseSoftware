@@ -28,7 +28,7 @@ namespace PMS.Areas.Dashboard.Controllers
             model.SearchTerm = searchTerm;
 
 
-            model.HousekeepingTasks = housekeepingService.SearchHousekeepingTasks(searchTerm, roomID, page.Value, recordSize);
+            model.Housekeepings = housekeepingService.SearchHousekeepingTasks(searchTerm, roomID, page.Value, recordSize);
             var totalRecords = housekeepingService.SearchHousekeepingsCount(searchTerm, roomID);
 
             model.Pager = new Pager(totalRecords, page, recordSize);
