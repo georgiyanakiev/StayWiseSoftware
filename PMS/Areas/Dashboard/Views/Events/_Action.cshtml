@@ -1,0 +1,100 @@
+﻿@model PMS.Areas.Dashboard.ViewModels.EventsActionModel
+
+@if (Model != null)
+{
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">
+                @if (Model.ID > 0)
+                {
+                    <span>Edit Events Task</span>
+                }
+                else
+                {
+                    <span>Create Events Task</span>
+                }
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="actionForm">
+
+                <div class="form-group">
+                    <label>Event</label>
+                    <input class="form-control" name="EventName" placeholder="Enter Event." value="@Model.EventName">
+                </div>
+                <div class="form-group">
+                    <label>Event Number</label>
+                    <input class="form-control" name="EventNumber" placeholder="Enter Event Number." value="@Model.EventNumber">
+                </div>
+                <div class="form-group">
+                    <label>Booker</label>
+                    <input class="form-control" name="Booker" placeholder="Enter Booker." value="@Model.Booker">
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input class="form-control" name="Company" placeholder="Enter Company." @Model.Company>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <input class="form-control" name="Status" placeholder="Enter Status." value="@Model.Status">
+                </div>
+                <div class="form-group">
+                    <label for="From">From</label>
+                    <input type="date" class="form-control" name="From" id="From"
+                           value="@Model.From?.ToString(" yyyy-MM-dd")" placeholder="Enter From" />
+                </div>
+                <div class="form-group">
+                    <label for="To">To</label>
+                    <input type="date" class="form-control" name="To" id="To"
+                           value="@Model.To?.ToString(" yyyy-MM-dd")" placeholder="Enter To" />
+                </div>
+                <div class="form-group">
+                    <label>Packages</label>
+                    <input class="form-control" name="Packages" placeholder="Packages" value="@Model.Packages">
+                </div>
+                <div class="form-group">
+                    <label>Atendees</label>
+                    <input class="form-control" name="Atendees" placeholder="Atendees" value="@Model.Atendees">
+                </div>
+                <div class="form-group">
+                    <label>House Account</label>
+                    <input class="form-control" name="HouseAccount" placeholder="Enter House Account." value="@Model.HouseAccount">
+                </div>
+                <div class="form-group">
+                    <label>HA Status</label>
+                    <input class="form-control" name="HAStatus" placeholder="Enter HA Status." value="@Model.HAStatus">
+                </div>
+            </form>
+
+            <div class="errorDiv">
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+        </div>
+    </div>
+}
+
+<script>
+	$("#actionButton").click(function () {
+		$.ajax({
+			url: '@Url.Action("Action", "Events")',
+			type: "post",
+			data: $("#actionForm").serialize()
+		})
+		.done(function (response) {
+			if(response.Success)
+			{
+				location.reload();
+			}
+			else {
+				$(".errorDiv").html(response.Message);
+			}
+		});
+	});
+</script>

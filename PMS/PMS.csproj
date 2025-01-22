@@ -372,6 +372,7 @@
     <Compile Include="Areas\Dashboard\ViewModels\AccommodationPackagesViewModels.cs" />
     <Compile Include="Areas\Dashboard\ViewModels\AccommodationTypesModels.cs" />
     <Compile Include="Areas\Dashboard\ViewModels\AccommodationViewModels.cs" />
+    <Compile Include="Areas\Dashboard\ViewModels\EventsViewModel.cs" />
     <Compile Include="Areas\Dashboard\ViewModels\ReservationPackagesViewModels.cs" />
     <Compile Include="Areas\Dashboard\ViewModels\HousekeepingViewModels.cs" />
     <Compile Include="Areas\Dashboard\ViewModels\ReservationTypesModels.cs" />
@@ -2256,6 +2257,10 @@
     <Content Include="Areas\Dashboard\Views\Housekeeping\_Delete.cshtml" />
     <Content Include="Areas\Dashboard\Views\Housekeeping\_Listing.cshtml" />
     <Content Include="Areas\Dashboard\Views\Housekeeping\PrintInvoice.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Events\_Action.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Events\_Delete.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Events\_Listing.cshtml" />
+    <Content Include="Areas\Dashboard\Views\Events\PrintInvoice.cshtml" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
@@ -2581,7 +2586,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

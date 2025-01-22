@@ -241,6 +241,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EventsService.cs" />
     <Compile Include="HousekeepingService.cs" />
     <Compile Include="RoomService.cs" />
     <Compile Include="UserService.cs" />

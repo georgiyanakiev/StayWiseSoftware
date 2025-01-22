@@ -368,6 +368,18 @@
     <Compile Include="Migrations\202501201849532_addedlastmiigrationschema.Designer.cs">
       <DependentUpon>202501201849532_addedlastmiigrationschema.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202501220825585_addallpendingmigration.cs" />
+    <Compile Include="Migrations\202501220825585_addallpendingmigration.Designer.cs">
+      <DependentUpon>202501220825585_addallpendingmigration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501220849523_newmigrationsforevents.cs" />
+    <Compile Include="Migrations\202501220849523_newmigrationsforevents.Designer.cs">
+      <DependentUpon>202501220849523_newmigrationsforevents.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501222158517_addednewtestchemalastmigration.cs" />
+    <Compile Include="Migrations\202501222158517_addednewtestchemalastmigration.Designer.cs">
+      <DependentUpon>202501222158517_addednewtestchemalastmigration.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -478,6 +490,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202501201849532_addedlastmiigrationschema.resx">
       <DependentUpon>202501201849532_addedlastmiigrationschema.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501220825585_addallpendingmigration.resx">
+      <DependentUpon>202501220825585_addallpendingmigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501220849523_newmigrationsforevents.resx">
+      <DependentUpon>202501220849523_newmigrationsforevents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501222158517_addednewtestchemalastmigration.resx">
+      <DependentUpon>202501222158517_addednewtestchemalastmigration.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

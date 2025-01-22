@@ -54,7 +54,9 @@ namespace PMS.Data
         public DbSet<Package> Packages { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
         public DbSet<Housekeeping> Housekeepings { get; set; }
+        public DbSet<Event> Events { get; set; }
         public object AvailableRoom { get; set; }
+       
     }
 
     public class RoomType
