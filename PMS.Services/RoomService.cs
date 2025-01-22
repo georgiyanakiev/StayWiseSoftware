@@ -8,8 +8,7 @@ namespace PMS.Areas.Dashboard.Controllers
 {
     public class RoomService
     {
-        private readonly PMSContext context;
-
+        
         public RoomService()
         {
         }
