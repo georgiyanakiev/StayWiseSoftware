@@ -244,6 +244,7 @@
     <Compile Include="EventsService.cs" />
     <Compile Include="HousekeepingService.cs" />
     <Compile Include="RoomService.cs" />
+    <Compile Include="TaskService.cs" />
     <Compile Include="UserService.cs" />
     <Compile Include="ReservationsService.cs" />
     <Compile Include="ReservationPackagesService.cs" />

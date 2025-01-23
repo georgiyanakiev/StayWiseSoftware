@@ -380,6 +380,22 @@
     <Compile Include="Migrations\202501222158517_addednewtestchemalastmigration.Designer.cs">
       <DependentUpon>202501222158517_addednewtestchemalastmigration.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202501222311069_addednewtesttaskmnagement.cs" />
+    <Compile Include="Migrations\202501222311069_addednewtesttaskmnagement.Designer.cs">
+      <DependentUpon>202501222311069_addednewtesttaskmnagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501231325587_changedmodeltaskname.cs" />
+    <Compile Include="Migrations\202501231325587_changedmodeltaskname.Designer.cs">
+      <DependentUpon>202501231325587_changedmodeltaskname.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501231330115_changedmodeltasknamenew.cs" />
+    <Compile Include="Migrations\202501231330115_changedmodeltasknamenew.Designer.cs">
+      <DependentUpon>202501231330115_changedmodeltasknamenew.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202501231356304_changedmodeltasknamenewnewnew.cs" />
+    <Compile Include="Migrations\202501231356304_changedmodeltasknamenewnewnew.Designer.cs">
+      <DependentUpon>202501231356304_changedmodeltasknamenewnewnew.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -499,6 +515,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202501222158517_addednewtestchemalastmigration.resx">
       <DependentUpon>202501222158517_addednewtestchemalastmigration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501222311069_addednewtesttaskmnagement.resx">
+      <DependentUpon>202501222311069_addednewtesttaskmnagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501231325587_changedmodeltaskname.resx">
+      <DependentUpon>202501231325587_changedmodeltaskname.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501231330115_changedmodeltasknamenew.resx">
+      <DependentUpon>202501231330115_changedmodeltasknamenew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501231356304_changedmodeltasknamenewnewnew.resx">
+      <DependentUpon>202501231356304_changedmodeltasknamenewnewnew.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
