@@ -1,21 +1,26 @@
 ﻿@model PMS.Models.ContactUsViewModel
 @{
-    ViewBag.Title = "Request A Demo";
+    ViewBag.Title = "BookADemo";
 }
 
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RequestaDemo</title>
+<title>Book A Demo</title>
 <html lang="en">
 <body>
     <div class="container">
         <h2>@ViewBag.Title.</h2>
 
-        @using (Html.BeginForm("Index", "RequestaDemo", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+        @using (Html.BeginForm("Index", "BookADemo", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
         {
             @Html.AntiForgeryToken()
-    <p>We'd love to hear from you! Feel free to Request a Demo using the form below.</p>
+            <p>
+                A small step for you,
+                a leap for your company
+                Reach out to our team for a tailored demo.
+                Suggest a problem, and we will solve it together.
+            </p>
             <hr />
             @Html.ValidationSummary("", new { @class = "text-danger" })
             <div class="form-group">
@@ -47,6 +52,9 @@
                     <input type="submit" class="btn btn-primary" value="Request a Demo" />
                 </div>
             </div>
+            <p>
+                We need the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at anytime. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, check out our Privacy Policy.
+            </p>
         }
     </div>
 </body>

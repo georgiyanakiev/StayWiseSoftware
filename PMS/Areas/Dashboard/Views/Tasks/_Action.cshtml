@@ -1,0 +1,78 @@
+﻿@model PMS.Areas.Dashboard.ViewModels.TaskActionModel
+@if (Model != null)
+{
+    <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">
+                @if (Model.ID > 0)
+                {
+                    <span>Edit Task</span>
+                }
+                else
+                {
+                    <span>Create Task</span>
+                }
+            </h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="actionForm">
+
+                <div class="form-group">
+                    <label>Task Name</label>
+                    <input class="form-control" name="TaskName" placeholder="Enter Task." value="@Model.TaskName">
+                </div>
+                <div class="form-group">
+                    <label>Task Number</label>
+                    <input class="form-control" name="TaskNumber" placeholder="Enter Task Number." value="@Model.TaskNumber">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <input class="form-control" name="Status" placeholder="Enter Status." value="@Model.Status">
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <input class="form-control" name="Priority" placeholder="Enter Priority." value="@Model.Priority">
+                </div>
+                <div class="form-group">
+                    <label for="Deadline">Deadline</label>
+                    <input type="date" class="form-control" name="To" id="To"
+                           value="@Model.Deadline.ToString(" yyyy-MM-dd")" placeholder="Enter Deadline" />
+                </div>
+                <div class="form-group">
+                    <label>Assignee</label>
+                    <input class="form-control" name="Assignee" placeholder="Assignee" value="@Model.Assignee">
+                </div>
+            </form>
+
+            <div class="errorDiv">
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+        </div>
+    </div>
+}
+
+<script>
+	$("#actionButton").click(function () {
+		$.ajax({
+			url: '@Url.Action("Action", "Tasks")',
+			type: "post",
+			data: $("#actionForm").serialize()
+		})
+		.done(function (response) {
+			if(response.Success)
+			{
+				location.reload();
+			}
+			else {
+				$(".errorDiv").html(response.Message);
+			}
+		});
+	});
+</script>

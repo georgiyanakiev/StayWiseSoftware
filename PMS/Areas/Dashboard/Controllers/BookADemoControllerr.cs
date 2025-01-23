@@ -9,7 +9,7 @@ using System.Web.Mvc;
 
 namespace PMS.Areas.Dashboard.Controllers
 {   
-    public class RequestaDemoController : Controller
+    public class BookADemoController : Controller
     {
         
         public ActionResult Index()

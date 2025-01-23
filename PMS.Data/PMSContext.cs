@@ -6,7 +6,6 @@ using System.Data.Entity;
 using System.Data.Entity.Core.Metadata.Edm;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace PMS.Data
 {
@@ -55,8 +54,8 @@ namespace PMS.Data
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
         public DbSet<Housekeeping> Housekeepings { get; set; }
         public DbSet<Event> Events { get; set; }
+        public DbSet<Task> Tasks { get; set; }
         public object AvailableRoom { get; set; }
-       
     }
 
     public class RoomType
