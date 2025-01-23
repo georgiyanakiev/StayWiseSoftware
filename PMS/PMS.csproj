@@ -2165,6 +2165,8 @@
     <Content Include="Areas\Dashboard\Views\Roles\Index.cshtml" />
     <Content Include="Areas\Dashboard\Views\Users\_UserRoles.cshtml" />
     <Content Include="ILLink\ILLink.Descriptors.LibraryBuild.xml" />
+    <Content Include="images\012932f6e9874b9262edc5931b280362.jpg" />
+    <Content Include="images\443.jpg" />
     <Content Include="images\amenities-1.jpg" />
     <Content Include="images\amenities-2.jpg" />
     <Content Include="images\amenities-3.jpg" />
@@ -2175,16 +2177,39 @@
     <Content Include="images\cityview.jpg" />
     <Content Include="images\conferenceroomamenities.jpeg" />
     <Content Include="images\cover_img_1.jpg" />
+    <Content Include="images\download %281%29.jpg" />
+    <Content Include="images\download %2810%29.jpg" />
+    <Content Include="images\download %282%29.jpg" />
+    <Content Include="images\download %283%29.jpg" />
+    <Content Include="images\download %284%29.jpg" />
+    <Content Include="images\download %285%29.jpg" />
+    <Content Include="images\download %286%29.jpg" />
+    <Content Include="images\download %287%29.jpg" />
+    <Content Include="images\download %288%29.jpg" />
+    <Content Include="images\download %289%29.jpg" />
+    <Content Include="images\download.jpg" />
     <Content Include="images\finedining.jpeg" />
     <Content Include="images\fitnesscenteramenities.jpg" />
     <Content Include="images\harbour-view.jpeg" />
     <Content Include="images\High-SpeedWi-Fi.jpg" />
+    <Content Include="images\hospitality-green-polo-tshirt.png" />
+    <Content Include="images\hospo+clothes.jpg" />
+    <Content Include="images\images %281%29.jpg" />
+    <Content Include="images\images %282%29.jpg" />
+    <Content Include="images\images %283%29.jpg" />
+    <Content Include="images\images %284%29.jpg" />
+    <Content Include="images\images %285%29.jpg" />
     <Content Include="images\img_bg_1.jpg" />
     <Content Include="images\img_bg_2.jpg" />
     <Content Include="images\img_bg_3.jpg" />
     <Content Include="images\img_bg_4.jpg" />
     <Content Include="images\img_bg_5.jpg" />
+    <Content Include="images\istockphoto-1164435677-612x612.jpg" />
+    <Content Include="images\istockphoto-1268561313-612x612.jpg" />
+    <Content Include="images\istockphoto-677682900-612x612.jpg" />
+    <Content Include="images\istockphoto-951132442-612x612.jpg" />
     <Content Include="images\kidsplayarea.jpg" />
+    <Content Include="images\light-blue-polo-tshirt.png" />
     <Content Include="images\loader.gif" />
     <Content Include="images\loc.png" />
     <Content Include="images\menu-1.jpg" />
@@ -2202,6 +2227,7 @@
     <Content Include="images\person2.jpg" />
     <Content Include="images\person3.jpg" />
     <Content Include="images\poolview.jpg" />
+    <Content Include="images\pr309_model.jpg" />
     <Content Include="images\room-1.jpg" />
     <Content Include="images\room-2.jpg" />
     <Content Include="images\room-3.jpg" />
@@ -2591,7 +2617,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

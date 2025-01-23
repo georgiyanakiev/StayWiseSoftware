@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,15 +15,41 @@
         .card {
             margin: 15px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
+
+            .card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            }
+
+            .card img {
+                height: 150px;
+                object-fit: cover;
+                border-radius: 10px 10px 0 0;
+            }
 
             .card h5 {
                 font-weight: bold;
             }
+
+        .text-center {
+            color: #333;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3;
+            }
     </style>
 </head>
-<body>
 
+<body>
     <div class="container">
         <h1 class="text-center mb-4">Academy Dashboard</h1>
 
@@ -30,10 +57,11 @@
             <!-- Course Management Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/istockphoto-1164435677-612x612.jpg" alt="Reception Skills">
                     <div class="card-body">
-                        <h5 class="card-title">Course Management</h5>
-                        <p class="card-text">Create and manage courses offered.</p>
-                        <a href="course_management.html" class="btn btn-primary">Manage Courses</a>
+                        <h5 class="card-title">Reception Skills Training</h5>
+                        <p class="card-text">Enroll and manage.</p>                      
+                        <a href="https://www.youtube.com/watch?v=KAxiTg0Emsg" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -41,10 +69,11 @@
             <!-- Student Management Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/download (2).jpg" alt="Housekeeping Skills">
                     <div class="card-body">
-                        <h5 class="card-title">Student Management</h5>
-                        <p class="card-text">Enroll and manage students.</p>
-                        <a href="student_management.html" class="btn btn-primary">Manage Students</a>
+                        <h5 class="card-title">Housekeeping Skills Management</h5>
+                        <p class="card-text">Enroll and manage.</p>                       
+                        <a href="https://www.youtube.com/watch?v=cDfl5o2v6DA" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -52,10 +81,11 @@
             <!-- Instructor Management Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/download (1).jpg" alt="F&B Service">
                     <div class="card-body">
-                        <h5 class="card-title">Instructor Management</h5>
-                        <p class="card-text">Manage instructors and their schedules.</p>
-                        <a href="instructor_management.html" class="btn btn-primary">Manage Instructors</a>
+                        <h5 class="card-title">Basic F&B Service Rules In Restaurant II Food & Beverage Training.</h5>
+                        <p class="card-text">Enroll and manage.</p>
+                        <a href="https://www.youtube.com/watch?v=p1GosEkkYpI" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -65,10 +95,11 @@
             <!-- Enrollment Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/istockphoto-951132442-612x612.jpg" alt="Cheff">
                     <div class="card-body">
-                        <h5 class="card-title">Enrollment</h5>
-                        <p class="card-text">Manage student enrollments in courses.</p>
-                        <a href="enrollment_management.html" class="btn btn-primary">Manage Enrollment</a>
+                        <h5 class="card-title">The Path to Becoming a Successful Executive Chef.</h5>
+                        <p class="card-text">Enroll and manage.</p>
+                        <a href="https://www.youtube.com/watch?v=LuYaYtzKK6c" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -76,10 +107,11 @@
             <!-- Reports Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/download (9).jpg" alt="Hotel Management">
                     <div class="card-body">
-                        <h5 class="card-title">Reports</h5>
-                        <p class="card-text">Generate and view reports on performance.</p>
-                        <a href="reports.html" class="btn btn-primary">View Reports</a>
+                        <h5 class="card-title">Hotel Management Training</h5>
+                        <p class="card-text">Enroll and manage.</p>
+                        <a href="https://www.youtube.com/watch?v=jyWwVbz4sPE" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -87,10 +119,11 @@
             <!-- Feedback Card -->
             <div class="col-md-4">
                 <div class="card text-center">
+                    <img src="~/images/download (10).jpg" alt="Hospitality and Event Management">
                     <div class="card-body">
-                        <h5 class="card-title">Feedback Management</h5>
-                        <p class="card-text">Collect and manage student feedback.</p>
-                        <a href="feedback_management.html" class="btn btn-primary">Manage Feedback</a>
+                        <h5 class="card-title">Hospitality and Event Management</h5>
+                        <p class="card-text">Enroll and manage.</p>
+                        <a href="https://www.youtube.com/watch?v=zq1U1w71-W4" class="btn btn-primary" target="_blank">Learn More</a>
                     </div>
                 </div>
             </div>
@@ -100,6 +133,5 @@
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
+
 </html>
-
-
