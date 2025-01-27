@@ -1,11 +1,11 @@
-﻿using Microsoft.AspNet.Identity.EntityFramework;
-using PMS.Entities;
-using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Data.Entity.Core.Metadata.Edm;
+﻿using System;
 using System.Linq;
 using System.Text;
+using PMS.Entities;
+using System.Data.Entity;
+using System.Collections.Generic;
+using System.Data.Entity.Core.Metadata.Edm;
+using Microsoft.AspNet.Identity.EntityFramework;
 
 namespace PMS.Data
 {
@@ -48,7 +48,7 @@ namespace PMS.Data
         public DbSet<ReservationType> ReservationTypes { get; set; }
         public DbSet<ReservationPackage> ReservationPackages { get; set; }
         public DbSet<ReservationPackagePicture> ReservationPackagePictures { get; set; }
-        public DbSet<Reservation> Reservations { get; set; }
+        public DbSet<Reservation> Reservations { get; set; }      
         public DbSet<RoomType> RoomTypes { get; set; }
         public DbSet<Package> Packages { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }

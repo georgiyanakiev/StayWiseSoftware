@@ -135,8 +135,8 @@
             </tbody>
         </table>
     </div>
-        if (Model.Pager.EndPage > 1)
-        {
+    if (Model.Pager.EndPage > 1)
+    {
         <nav>
             <ul class="pagination">
                 @if (Model.Pager.CurrentPage > 1)
@@ -175,114 +175,138 @@
                 }
             </ul>
         </nav>
+    }
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        Sorry! No records exist.
+    </div>
+}
+
+<style>
+    /* Style for the specific table */
+    table.table-bordered.table-hover.table-striped.text-center {
+        border: 2px solid #343a40; /* Dark border for the table */
+        border-radius: 8px; /* Rounded corners */
+        overflow: hidden; /* Ensure no overflow for rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
+        background-color: #fff; /* Background for a clean look */
+    }
+
+        /* Header styles */
+        table.table-bordered.table-hover.table-striped.text-center thead {
+            background-color: #343a40; /* Dark header background */
+            color: #fff; /* White text for contrast */
+            font-size: 1rem; /* Larger font for header text */
+            text-transform: uppercase; /* Make header text uppercase */
         }
+
+        /* Table cell styles */
+        table.table-bordered.table-hover.table-striped.text-center th,
+        table.table-bordered.table-hover.table-striped.text-center td {
+            padding: 12px; /* Add spacing inside cells */
+            border: 1px solid #ddd; /* Subtle cell borders */
+            vertical-align: middle; /* Align content vertically */
+            font-size: 0.9rem; /* Standardize font size */
         }
-        else
-        {
-        <div class="alert alert-warning" role="alert">
-            Sorry! No records exist.
-        </div>
+
+        /* Alternating row colors */
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(odd) {
+            background-color: #f9f9f9; /* Light gray for odd rows */
         }
 
-        <style>
-            /* Style for the specific table */
-            table.table-bordered.table-hover.table-striped.text-center {
-                border: 2px solid #343a40; /* Dark border for the table */
-                border-radius: 8px; /* Rounded corners */
-                overflow: hidden; /* Ensure no overflow for rounded corners */
-                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
-                background-color: #fff; /* Background for a clean look */
-            }
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(even) {
+            background-color: #ffffff; /* White for even rows */
+        }
 
-                /* Header styles */
-                table.table-bordered.table-hover.table-striped.text-center thead {
-                    background-color: #343a40; /* Dark header background */
-                    color: #fff; /* White text for contrast */
-                    font-size: 1rem; /* Larger font for header text */
-                    text-transform: uppercase; /* Make header text uppercase */
+        /* Hover effect */
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:hover {
+            background-color: #f1f1f1; /* Slightly darker gray on hover */
+            transition: background-color 0.3s ease; /* Smooth transition for hover */
+        }
+
+        /* Cell text alignment */
+        table.table-bordered.table-hover.table-striped.text-center th,
+        table.table-bordered.table-hover.table-striped.text-center td {
+            text-align: center; /* Ensure all text is centered */
+        }
+
+        /* Badge styles within table */
+        table.table-bordered.table-hover.table-striped.text-center .badge {
+            font-size: 0.85rem; /* Slightly smaller badges */
+            padding: 5px 10px; /* Adjust padding for badges */
+            text-transform: capitalize; /* Capitalize badge text */
+        }
+
+        /* Button styles */
+        table.table-bordered.table-hover.table-striped.text-center .btn {
+            font-size: 0.85rem; /* Standardize button text size */
+            padding: 5px 10px; /* Adjust button padding */
+            margin: 0 5px; /* Add spacing between buttons */
+        }
+
+    .table-responsive {
+        overflow-x: auto; /* Enables horizontal scrolling */
+        white-space: nowrap; /* Prevents wrapping of table content */
+        margin-bottom: 15px; /* Space below the table for better layout */
+    }
+</style>
+
+<script>
+    function markCheckedOut(button, event) {
+        // Prevent the default action to handle UI update
+        event.preventDefault();
+
+        // Update button visually
+        button.classList.remove('btn-danger');
+        button.classList.add('btn-success', 'disabled');
+        button.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Checked-Out';
+
+        // Send an AJAX request to update the reservation status
+        const url = button.href;
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to update reservation status.');
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    console.log('Reservation status updated successfully.');
+                } else {
+                    alert('Failed to update reservation status. Please try again.');
                 }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
 
-                /* Table cell styles */
-                table.table-bordered.table-hover.table-striped.text-center th,
-                table.table-bordered.table-hover.table-striped.text-center td {
-                    padding: 12px; /* Add spacing inside cells */
-                    border: 1px solid #ddd; /* Subtle cell borders */
-                    vertical-align: middle; /* Align content vertically */
-                    font-size: 0.9rem; /* Standardize font size */
+    document.querySelectorAll('.checkOutButton').forEach(button => {
+        button.addEventListener('click', function () {
+            const reservationId = this.getAttribute('data-reservation-id'); // Get reservation ID from a data attribute
+
+            fetch(`/Reservations/CheckOut/${reservationId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
                 }
-
-                /* Alternating row colors */
-                table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(odd) {
-                    background-color: #f9f9f9; /* Light gray for odd rows */
-                }
-
-                table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(even) {
-                    background-color: #ffffff; /* White for even rows */
-                }
-
-                /* Hover effect */
-                table.table-bordered.table-hover.table-striped.text-center tbody tr:hover {
-                    background-color: #f1f1f1; /* Slightly darker gray on hover */
-                    transition: background-color 0.3s ease; /* Smooth transition for hover */
-                }
-
-                /* Cell text alignment */
-                table.table-bordered.table-hover.table-striped.text-center th,
-                table.table-bordered.table-hover.table-striped.text-center td {
-                    text-align: center; /* Ensure all text is centered */
-                }
-
-                /* Badge styles within table */
-                table.table-bordered.table-hover.table-striped.text-center .badge {
-                    font-size: 0.85rem; /* Slightly smaller badges */
-                    padding: 5px 10px; /* Adjust padding for badges */
-                    text-transform: capitalize; /* Capitalize badge text */
-                }
-
-                /* Button styles */
-                table.table-bordered.table-hover.table-striped.text-center .btn {
-                    font-size: 0.85rem; /* Standardize button text size */
-                    padding: 5px 10px; /* Adjust button padding */
-                    margin: 0 5px; /* Add spacing between buttons */
-                }
-            .table-responsive {
-                overflow-x: auto; /* Enables horizontal scrolling */
-                white-space: nowrap; /* Prevents wrapping of table content */
-                margin-bottom: 15px; /* Space below the table for better layout */
-            }
-
-        </style>
-
-        <script>
-            function markCheckedOut(button, event) {
-                // Prevent the default action to handle UI update
-                event.preventDefault();
-
-                // Update button visually
-                button.classList.remove('btn-danger');
-                button.classList.add('btn-success', 'disabled');
-                button.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Checked-Out';
-
-                // Send an AJAX request to update the reservation status
-                const url = button.href;
-
-                fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Update reports dynamically after a successful check-out
+                        updateTodayReports();
+                    } else {
+                        console.error('Failed to check out reservation.');
+                    }
                 })
-                    .then(response => {
-                        if (!response.ok) throw new Error('Failed to update reservation status.');
-                        return response.json();
-                    })
-                    .then(data => {
-                        if (data.success) {
-                            console.log('Reservation status updated successfully.');
-                        } else {
-                            alert('Failed to update reservation status. Please try again.');
-                        }
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                    });
-            }
-        </script>
+                .catch(error => console.error('Error during check-out:', error));
+        });
+    });
+
+</script>
