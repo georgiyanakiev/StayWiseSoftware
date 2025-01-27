@@ -21,7 +21,9 @@ namespace PMS.Areas.Dashboard.Controllers
                 var model = new ReportsViewModels
                 {
                     TodayCheckIns = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today),
-                    TodayCheckOuts = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckOutDate) == today)                               
+                    TodayCheckOuts = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckOutDate) == today),
+                    Adults = context.Reservations.Sum(r => r.Adults),
+                    Children = context.Reservations.Sum(r => r.Children),
                 };
 
                 return View(model); // Pass an empty model

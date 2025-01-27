@@ -22,11 +22,13 @@ namespace PMS.Areas.Dashboard.Controllers
 
             using (var context = new PMSContext())
             {
-                var today = DateTime.Today;            
+                var today = DateTime.Today;
                 var model = new ReportsViewModels
                 {
                     TodayCheckIns = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today),
-                    TodayCheckOuts = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckOutDate) == today),                               
+                    TodayCheckOuts = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckOutDate) == today),
+                    Adults = context.Reservations.Sum(r => r.Adults),
+                    Children = context.Reservations.Sum(r => r.Children),
                 };
 
                 return View(model); // Pass the model to the view
