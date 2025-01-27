@@ -36,7 +36,7 @@
             <div class="col-md-4">
                 <div class="card text-center">
                     <div class="card-body">
-                        <h5 class="card-title">Check-Ins Complete</h5>
+                        <h5 class="card-title">New Reservations Today</h5>
                         <p id="checkIns" class="card-text">@Model.TodayCheckIns</p>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
             <div class="col-md-4">
                 <div class="card text-center">
                     <div class="card-body">
-                        <h5 class="card-title">Check-Outs Complete</h5>
+                        <h5 class="card-title">Check-Outs Today</h5>
                         <p id="checkOuts" class="card-text">@Model.TodayCheckOuts</p>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
         </div>
 
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="card text-center">
                     <div class="card-body">
                         <h5 class="card-title">Dirty Rooms</h5>
@@ -68,22 +68,14 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-6">
                 <div class="card text-center">
                     <div class="card-body">
                         <h5 class="card-title">Occupied Rooms</h5>
                         <p id="occupancy" class="card-text">@Model.OccupiedRooms</p>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Bookings</h5>
-                        <p id="avgRoomRate" class="card-text">@Model.Bookings</p>
-                    </div>
-                </div>
-            </div>
+            </div>          
         </div>
 
         <div class="row">
@@ -97,7 +89,7 @@
             </div>
         </div>
 
-        <h3 class="text-center mt-4">Occupancy Distribution</h3>
+        <h3 class="text-center mt-6">Occupancy Distribution</h3>
         <div class="chart-container">
             <canvas id="occupancyChart"></canvas>
         </div>

@@ -81,7 +81,7 @@
                     <div class="row g-4">
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>New Reservations Today </h5>
+                                <h5>New Reservations Today</h5>
                                 <p>@Model.TodayCheckIns</p>
                             </div>
                         </div>
@@ -99,12 +99,6 @@
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Bookings</h5>
-                                <p>@Model.Bookings</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="dashboard-card">
                                 <h5>Children</h5>
                                 <p>@Model.Children</p>
                             </div>
@@ -115,34 +109,35 @@
                                 <p>@Model.Adults</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="row g-4 mt-4">
                         <div class="col-md-4">
                             <div class="dashboard-card">
                                 <h5>Dirty Rooms</h5>
                                 <p>@Model.DirtyRooms</p>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                    </div>
+                    <div class="row g-4 mt-4">
+
+                        <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>Occupied Rooms</h5>
                                 <p>@Model.OccupiedRooms</p>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>No-Show Reservations</h5>
                                 <p>@Model.NoShowReservations</p>
                             </div>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <form asp-action="AddNotice" method="post">
                                 <div class="dashboard-card">
-                                    <h5>NoticeBoard</h5>                               
+                                    <h5>NoticeBoard</h5>
                                 </div>
                             </form>
                         </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>Current Date and Time</h5>
                                 <p id="current-date-time"></p> <!-- Initially blank -->
