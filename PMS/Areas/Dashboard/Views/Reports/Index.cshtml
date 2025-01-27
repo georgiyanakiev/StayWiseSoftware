@@ -1,178 +1,110 @@
-﻿@model PMS.Areas.Dashboard.ViewModels.ReportsViewModels
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Reports</title>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         body {
             background-color: #f8f9fa;
             padding: 20px;
         }
 
-        .card {
-            margin: 15px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #fff;
         }
 
-        .chart-container {
-            position: relative;
-            margin: auto;
-            height: 40vh;
-            width: 40vw;
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 8px;
+            text-align: center;
         }
+
+        th {
+            background-color: #f1f1f1;
+            font-weight: bold;
+        }
+
+        .btn-print {
+            display: block;
+            margin: 20px auto;
+            width: fit-content;
+        }
+    
+            .chart-container {
+                display: none; /* Hide charts when printing */
+            }
     </style>
 </head>
 <body>
-
     <div class="container">
         <h1 class="text-center mb-4">Hotel Reports</h1>
 
+        <!-- Table Format for Hotel Data -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>New Reservations Today</td>
+                    <td id="checkIns">@Model.TodayCheckIns</td>
+                </tr>
+                <tr>
+                    <td>Check-Outs Today</td>
+                    <td id="checkOuts">@Model.TodayCheckOuts</td>
+                </tr>
+                <tr>
+                    <td>Available Rooms</td>
+                    <td id="availableRooms">@Model.AvailableRooms</td>
+                </tr>
+                <tr>
+                    <td>Dirty Rooms</td>
+                    <td id="dirtyRooms">@Model.DirtyRooms</td>
+                </tr>
+                <tr>
+                    <td>Occupied Rooms</td>
+                    <td id="occupiedRooms">@Model.OccupiedRooms</td>
+                </tr>
+                <tr>
+                    <td>Adults</td>
+                    <td id="adults">@Model.Adults</td>
+                </tr>
+                <tr>
+                    <td>Children</td>
+                    <td id="children">@Model.Children</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Additional Information -->
         <div class="row">
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">New Reservations Today</h5>
-                        <p id="checkIns" class="card-text">@Model.TodayCheckIns</p>
-                    </div>
-                </div>
+            <div class="col-md-6 text-center">
+                <h3>Current Date</h3>
+                <p id="currentDate"></p>
             </div>
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Check-Outs Today</h5>
-                        <p id="checkOuts" class="card-text">@Model.TodayCheckOuts</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Available Rooms</h5>
-                        <p id="availableRooms" class="card-text">@Model.AvailableRooms</p>
-                    </div>
-                </div>
+            <div class="col-md-6 text-center">
+                <h3>Noticeboard</h3>
+                <p id="noticeboard">No updates available.</p>
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-6">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Dirty Rooms</h5>
-                        <p id="readyRooms" class="card-text">@Model.DirtyRooms</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Occupied Rooms</h5>
-                        <p id="occupancy" class="card-text">@Model.OccupiedRooms</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Adults</h5>
-                        <p id="occupancy" class="card-text">@Model.Adults</p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="card text-center">
-                    <div class="card-body">
-                        <h5 class="card-title">Children</h5>
-                        <p id="occupancy" class="card-text">@Model.Children</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col-md-6">
-                <h3 class="text-center">Current Date</h3>
-                <p id="currentDate" class="text-center"></p>
-            </div>
-            <div class="col-md-6">
-                <h3 class="text-center">Noticeboard</h3>
-                <p id="noticeboard" class="text-center">No updates available.</p>
-            </div>
-        </div>
-
-        <h3 class="text-center mt-6">Occupancy Distribution</h3>
-        <div class="chart-container">
-            <canvas id="occupancyChart"></canvas>
-        </div>
+        <!-- Print Button -->
+        <button class="btn btn-primary btn-print" onclick="window.print()">Print Report</button>
     </div>
 
     <script>
-
-        // Update DOM elements with data
-        document.getElementById('checkIns').textContent = data.checkIns;
-        document.getElementById('checkOuts').textContent = data.checkOuts;
-        document.getElementById('availableRooms').textContent = data.availableRooms;
-        document.getElementById('readyRooms').textContent = data.readyRooms;
-        const occupancyRate = ((data.checkIns / data.totalRooms) * 100).toFixed(2);
-        document.getElementById('occupancy').textContent = `${occupancyRate}%`;
-        document.getElementById('avgRoomRate').textContent = `$${data.avgRoomRate.toFixed(2)}`;
+        // Update the current date
         document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
-        document.getElementById('noticeboard').textContent = data.noticeboard;
-
-        // Create Donut Chart for Occupancy Distribution
-        const ctx = document.getElementById('occupancyChart').getContext('2d');
-        const occupancyChart = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: ['Occupied Rooms', 'Available Rooms'],
-                datasets: [{
-                    data: [data.checkIns, data.availableRooms],
-                    backgroundColor: ['#36A2EB', '#FF6384'],
-                    hoverBackgroundColor: ['#36A2EB', '#FF6384']
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                    },
-                    title: {
-                        display: true,
-                        text: 'Occupancy Distribution'
-                    }
-                }
-            }
-        });
-
-         function updateTodayReports() {
-        fetch('@Url.Action("GetTodayReports", "Reports")')
-            .then(response => response.json())
-            .then(data => {
-                document.getElementById('checkIns').textContent = data.TodayCheckIns;
-                document.getElementById('checkOuts').textContent = data.TodayCheckOuts;
-            })
-            .catch(error => console.error('Error fetching reports:', error));
-    }
-
-    // Example: Call this function when the "Check-Out" button is clicked
-    document.querySelectorAll('.checkOutButton').forEach(button => {
-        button.addEventListener('click', () => {
-            // Perform check-out logic here (e.g., via AJAX)
-            // After successful check-out, update the reports dynamically
-            updateTodayReports();
-        });
-    });
     </script>
-
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
 </html>
-
