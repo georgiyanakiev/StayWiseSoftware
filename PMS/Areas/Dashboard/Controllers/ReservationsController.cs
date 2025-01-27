@@ -1,18 +1,17 @@
-﻿using Microsoft.AspNet.Identity;
-using PMS.Areas.Dashboard.ViewModels;
+﻿using System;
 using PMS.Data;
+using System.Web;
+using System.Linq;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Microsoft.AspNet.Identity;
+using System.Collections.Generic;
+using PMS.Areas.Dashboard.ViewModels;
 
 namespace PMS.Areas.Dashboard.Controllers
-{   
-   
+{
     public class ReservationsController : Controller
     {
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
@@ -193,7 +192,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
                     // Optionally redirect back to the list with a success message
                     TempData["SuccessMessage"] = $"{reservation.Name} has been checked out successfully.";
-                    return RedirectToAction("Index");
+                    return new HttpStatusCodeResult(200);
                 }
             }
             catch (Exception ex)

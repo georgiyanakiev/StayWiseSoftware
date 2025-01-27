@@ -396,6 +396,10 @@
     <Compile Include="Migrations\202501231356304_changedmodeltasknamenewnewnew.Designer.cs">
       <DependentUpon>202501231356304_changedmodeltasknamenewnewnew.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202501270023512_adderepotsdashbordandhotel.cs" />
+    <Compile Include="Migrations\202501270023512_adderepotsdashbordandhotel.Designer.cs">
+      <DependentUpon>202501270023512_adderepotsdashbordandhotel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -527,6 +531,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202501231356304_changedmodeltasknamenewnewnew.resx">
       <DependentUpon>202501231356304_changedmodeltasknamenewnewnew.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202501270023512_adderepotsdashbordandhotel.resx">
+      <DependentUpon>202501270023512_adderepotsdashbordandhotel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
