@@ -82,6 +82,10 @@
 
 
 <body>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+    }
     <style>
         .logout-container {
             position: absolute;
@@ -94,11 +98,11 @@
             font-weight: initial;
             color: #333;
         }
-        .logout-btn:hover {
-            text-decoration: underline;
-            color: #000;
-        }
 
+            .logout-btn:hover {
+                text-decoration: underline;
+                color: #000;
+            }
     </style>
     <div class="colorlib-loader"></div>
     <div id="page">
@@ -280,7 +284,7 @@
                     </p>
                 </div>
             </div>
-        </div>       
+        </div>
     </footer>
     <div class="gototop js-top">
         <a href="#" class="js-gotop"><i class="icon-arrow-up2"></i></a>
