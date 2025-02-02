@@ -49,7 +49,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 {
                     HtmlBody = $@"
                     <p>Email From: <strong>{model.Name}</strong> ({model.Email})</p>
-                    <p><strong>Subject:</strong> {model.Subject}</p>
+                    <p><strong>Subject - Contact us:</strong> {model.Subject}</p>
                     <p><strong>Message:</strong></p>
                     <p>{model.Message}</p>"
                 };
@@ -64,7 +64,7 @@ namespace PMS.Areas.Dashboard.Controllers
                     await smtp.DisconnectAsync(true);
                 }
 
-             TempData["SuccessMessage"] = "Let’s start enhancing your guest experience\r\nand boosting your property’s revenue.";
+             TempData["SuccessMessage"] = "Thank You for contacting us!";
                 return RedirectToAction("Index", "Home");
             }
             catch (SmtpCommandException smtpEx)

@@ -1,95 +1,97 @@
 ﻿using System;
-using PMS.Data;
-using System.Net;
+using MimeKit;
 using PMS.Models;
 using System.Web.Mvc;
-using System.Net.Mail;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using System.Configuration;
+using System.Threading.Tasks;
 
 namespace PMS.Controllers
 {
     public class BookADemoController : Controller
     {
-        private readonly PMSContext _dbContext;
-
-        public BookADemoController()
-        {
-            _dbContext = new PMSContext(); // Initialize the database context
-        }
-
         [HttpGet]
         public ActionResult Index()
         {
             return View();
         }
 
-
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Index(ContactUsViewModel model)
+        public async Task<ActionResult> Index(ContactUsViewModel model)
         {
             if (!ModelState.IsValid)
             {
-                ViewBag.ErrorMessage = "Please fill out all required fields.";
                 return View(model);
             }
 
             try
             {
-                // Save the demo request to the database
-                var demoRequest = new DemoRequest
+                var senderEmail = ConfigurationManager.AppSettings["SenderEmail"];
+                var senderPassword = ConfigurationManager.AppSettings["SenderPassword"];
+                var recipientEmail = ConfigurationManager.AppSettings["RecipientEmail"];
+                var smtpHost = ConfigurationManager.AppSettings["SMTPHost"];
+                var smtpPort = int.Parse(ConfigurationManager.AppSettings["SMTPPort"]);
+
+                if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword) ||
+                    string.IsNullOrWhiteSpace(recipientEmail) || string.IsNullOrWhiteSpace(smtpHost))
                 {
-                    Name = model.Name,
-                    Email = model.Email,
-                    Subject = model.Subject,
-                    Message = model.Message,
-                    RequestedAt = DateTime.UtcNow
+                    throw new InvalidOperationException("Email settings are not properly configured.");
+                }
+
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress("PMS Contact Form", senderEmail));
+                message.To.Add(new MailboxAddress("Recipient", recipientEmail));
+                message.Subject = "New Contact Form Submission";
+
+                var bodyBuilder = new BodyBuilder
+                {
+                    HtmlBody = $@"
+                    <p>Email From: <strong>{model.Name}</strong> ({model.Email})</p>
+                    <p><strong>Subject - Book a Demo</strong> {model.Subject}</p>
+                    <p><strong>Message:</strong></p>
+                    <p>{model.Message}</p>"
                 };
+                message.Body = bodyBuilder.ToMessageBody();
 
-                _dbContext.DemoRequests.Add(demoRequest);
-                _dbContext.SaveChanges();
-
-                // Get email credentials from configuration
-                var senderEmail = System.Configuration.ConfigurationManager.AppSettings["SenderEmail"];
-                var senderPassword = System.Configuration.ConfigurationManager.AppSettings["SenderPassword"];
-
-                if (string.IsNullOrEmpty(senderEmail) || string.IsNullOrEmpty(senderPassword))
+                using (var smtp = new SmtpClient())
                 {
-                    throw new InvalidOperationException("Email credentials are not properly configured.");
+                    smtp.ServerCertificateValidationCallback = (s, c, h, e) => true; // Ignore SSL certificate errors
+                    await smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.StartTls);
+                    await smtp.AuthenticateAsync(senderEmail, senderPassword);
+                    await smtp.SendAsync(message);
+                    await smtp.DisconnectAsync(true);
                 }
 
-                // Configure and send the email
-                using (var smtpClient = new SmtpClient("smtp.gmail.com", 587))
+                TempData["SuccessMessage"] = "Let’s start enhancing your guest experience\r\nand boosting your property’s revenue.";
+                return RedirectToAction("Index", "Home");
+            }
+            catch (SmtpCommandException smtpEx)
+            {
+                if (smtpEx.StatusCode == MailKit.Net.Smtp.SmtpStatusCode.AuthenticationRequired)
                 {
-                    smtpClient.EnableSsl = true;
-                    smtpClient.Credentials = new NetworkCredential(senderEmail, senderPassword);
-
-                    var mailMessage = new MailMessage
-                    {
-                        From = new MailAddress(senderEmail, "Demo Request"),
-                        Subject = string.IsNullOrWhiteSpace(model.Subject) ? "New Demo Request" : model.Subject,
-                        Body = $@"You have a new demo request:
-                                Name: {model.Name}
-                                Email: {model.Email}
-                                Message: {model.Message}",
-                        IsBodyHtml = false
-                    };
-
-                    mailMessage.To.Add("g.yanakiev@yahoo.com"); // Change to your recipient email
-
-                    smtpClient.Send(mailMessage);
+                    ModelState.AddModelError("", "Invalid username or password. Check your SMTP credentials.");
                 }
-
-                ViewBag.SuccessMessage = "Your demo request has been sent successfully!";
-                return View();
+                else
+                {
+                    ModelState.AddModelError("", $"SMTP Error: {smtpEx.Message}");
+                }
+            }
+            catch (SmtpProtocolException smtpEx)
+            {
+                ModelState.AddModelError("", $"SMTP Protocol Error: {smtpEx.Message}");
+            }
+            catch (InvalidOperationException invOpEx)
+            {
+                ModelState.AddModelError("", $"Configuration Error: {invOpEx.Message}");
             }
             catch (Exception ex)
             {
-                // Log the exception for debugging
-                System.Diagnostics.Debug.WriteLine($"Exception: {ex}");
-
-                ViewBag.ErrorMessage = $"An error occurred while processing your request: {ex.Message}";
-                return View(model);
+                ModelState.AddModelError("", $"Error: {ex.Message}");
             }
+
+            return View(model);
         }
     }
 }
