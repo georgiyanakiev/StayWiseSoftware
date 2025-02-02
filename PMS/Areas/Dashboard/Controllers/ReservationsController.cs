@@ -65,7 +65,7 @@ namespace PMS.Areas.Dashboard.Controllers
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
-
+            TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
             return PartialView("_Action", model);
         }
 
@@ -125,6 +125,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
             if (result)
             {
+                TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
                 json.Data = new { Success = true };
             }
             else
@@ -159,7 +160,7 @@ namespace PMS.Areas.Dashboard.Controllers
             result = reservationsService.DeleteReservation(reservation);
 
             if (result)
-            {
+            {   
                 json.Data = new { Success = true };
             }
             else
