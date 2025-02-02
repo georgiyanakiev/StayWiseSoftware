@@ -65,7 +65,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 }
 
                 ViewBag.Message = "Your message has been sent successfully!";
-                return RedirectToAction("Sent");
+                return RedirectToAction("Index", "Home");
             }
             catch (SmtpCommandException smtpEx)
             {
