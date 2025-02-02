@@ -25,7 +25,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int Children { get; set; }
         public int Adults { get; set; }
         public string Email { get; set; }
-        public object PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; }
     }
 
     public class ReservationActionModel
@@ -53,6 +53,6 @@ namespace PMS.Areas.Dashboard.ViewModels
         public decimal TotalAmount { get;  set; }
         public string PaymentMethod { get; set; }
         public string Email { get; set; }
-        public object PhoneNumber { get; set; }
+        public string PhoneNumber { get; set; }
     }
 }

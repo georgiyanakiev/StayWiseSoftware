@@ -412,6 +412,10 @@
     <Compile Include="Migrations\202502021808100_addedemailphonenumbertoreservationsNewUpdate.Designer.cs">
       <DependentUpon>202502021808100_addedemailphonenumbertoreservationsNewUpdate.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502021821357_updatedphonenumbertostring.cs" />
+    <Compile Include="Migrations\202502021821357_updatedphonenumbertostring.Designer.cs">
+      <DependentUpon>202502021821357_updatedphonenumbertostring.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -555,6 +559,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502021808100_addedemailphonenumbertoreservationsNewUpdate.resx">
       <DependentUpon>202502021808100_addedemailphonenumbertoreservationsNewUpdate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502021821357_updatedphonenumbertostring.resx">
+      <DependentUpon>202502021821357_updatedphonenumbertostring.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

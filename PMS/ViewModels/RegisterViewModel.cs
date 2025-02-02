@@ -1,11 +1,11 @@
-﻿using PMS.Controllers;
+﻿using System;
+using System.Web;
+using System.Linq;
 using PMS.Entities;
-using System;
+using System.Web.Mvc;
+using PMS.Controllers;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using CompareAttribute = System.ComponentModel.DataAnnotations.CompareAttribute;
 
 namespace PMS.ViewModels

@@ -1,0 +1,18 @@
+﻿namespace PMS.Data.Migrations
+{
+    using System;
+    using System.Data.Entity.Migrations;
+    
+    public partial class updatedphonenumbertostring : DbMigration
+    {
+        public override void Up()
+        {
+            AddColumn("dbo.Reservations", "PhoneNumber", c => c.String());
+        }
+        
+        public override void Down()
+        {
+            DropColumn("dbo.Reservations", "PhoneNumber");
+        }
+    }
+}
