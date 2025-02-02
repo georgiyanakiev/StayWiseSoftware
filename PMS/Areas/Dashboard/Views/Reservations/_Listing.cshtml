@@ -35,6 +35,8 @@
                     <th scope="col">Source</th>
                     <th scope="col">Total Amount</th>
                     <th scope="col">Payment Method</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone Number</th>
                     <th scope="col">Reservation Status</th>
                     <th scope="col">Reservation Package</th>
                     <th scope="col">Edit</th>
@@ -88,6 +90,12 @@
                         </td>
                         <td>
                             @reservation.PaymentMethod
+                        </td>
+                        <td>
+                            @reservation.Email
+                        </td>
+                        <td>
+                            @reservation.PhoneNumber
                         </td>
                         <td>
                             @if (reservation.ReservationStatus == "Checked-Out")

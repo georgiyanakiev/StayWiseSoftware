@@ -17,6 +17,32 @@ namespace PMS.Areas.Dashboard.Controllers
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
         ReservationsService reservationsService = new ReservationsService();
 
+        private void SendReservationConfirmationEmail(Reservation reservation)
+        {
+            var message = new System.Net.Mail.MailMessage();
+            message.From = new System.Net.Mail.MailAddress("yanakievmotivation@gmail.com");
+            message.To.Add(new System.Net.Mail.MailAddress(reservation.Email)); // Assuming Account holds the email
+            message.Subject = "Reservation Confirmation";
+            message.Body = $"Dear {reservation.Name},\n\n" +
+                           $"Thank you for your reservation!\n" +
+                           $"Reservation Number: {reservation.ReservationNumber}\n" +
+                           $"Check-in Date: {reservation.CheckInDate}\n" +
+                           $"Check-out Date: {reservation.CheckOutDate}\n" +
+                           $"Phone Number: {reservation.PhoneNumber}\n" +
+                           $"Email: {reservation.Email}\n" +
+                           $"Total Amount: {reservation.TotalAmount}\n\n" +
+                           $"We look forward to welcoming you!\n\n" +
+                           $"Best regards,\n" +
+                           $"Your Hotel Team";
+            message.IsBodyHtml = false; // Set to true if you are sending HTML emails
+
+            using (var smtpClient = new System.Net.Mail.SmtpClient())
+            {
+                smtpClient.Send(message);
+            }
+        }
+
+
         public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
             int recordSize = 8;
@@ -62,6 +88,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.CheckInDate = reservation.CheckInDate;
                 model.CheckOutDate = reservation.CheckOutDate;
                 model.PaymentMethod = reservation.PaymentMethod;
+                model.Email = reservation.Email;
+                model.PhoneNumber = reservation.PhoneNumber;
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
@@ -74,11 +102,13 @@ namespace PMS.Areas.Dashboard.Controllers
         {
             JsonResult json = new JsonResult();
 
-            var result = false;
+            bool result = false;
+            Reservation reservation = null; // Declare reservation here
 
             if (model.ID > 0)
             {
-                var reservation = reservationsService.GetReservationByID(model.ID);
+                // Retrieve and update the existing reservation
+                reservation = reservationsService.GetReservationByID(model.ID);
 
                 reservation.ReservationPackageID = model.ReservationPackageID;
                 reservation.Name = model.Name;
@@ -96,29 +126,35 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Source = model.Source;
                 reservation.ReservationStatus = model.ReservationStatus;
                 reservation.PaymentMethod = model.PaymentMethod;
+                reservation.Email = model.Email;
+                reservation.PhoneNumber = model.PhoneNumber;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
             else
             {
-                Reservation reservation = new Reservation();
-
-                reservation.ReservationPackageID = model.ReservationPackageID;
-                reservation.Name = model.Name;
-                reservation.Description = model.Description;
-                reservation.CheckInDate = model.CheckInDate;
-                reservation.CheckOutDate = model.CheckOutDate;
-                reservation.ReservationNumber = model.ReservationNumber;
-                reservation.RoomNumber = model.RoomNumber;
-                reservation.Account = model.Account;
-                reservation.LengthOfStay = model.LengthOfStay;
-                reservation.FeePerNight = model.FeePerNight;
-                reservation.TotalAmount = model.TotalAmount;
-                reservation.Adults = model.Adults;
-                reservation.Children = model.Children;
-                reservation.Source = model.Source;
-                reservation.ReservationStatus = model.ReservationStatus;
-                reservation.PaymentMethod = model.PaymentMethod;
+                // Create a new reservation
+                reservation = new Reservation
+                {
+                    ReservationPackageID = model.ReservationPackageID,
+                    Name = model.Name,
+                    Description = model.Description,
+                    CheckInDate = model.CheckInDate,
+                    CheckOutDate = model.CheckOutDate,
+                    ReservationNumber = model.ReservationNumber,
+                    RoomNumber = model.RoomNumber,
+                    Account = model.Account,
+                    LengthOfStay = model.LengthOfStay,
+                    FeePerNight = model.FeePerNight,
+                    TotalAmount = model.TotalAmount,
+                    Adults = model.Adults,
+                    Children = model.Children,
+                    Source = model.Source,
+                    ReservationStatus = model.ReservationStatus,
+                    PaymentMethod = model.PaymentMethod,
+                    Email = model.Email,
+                    PhoneNumber = model.PhoneNumber
+                };
 
                 result = reservationsService.SaveReservation(reservation);
             }
@@ -126,6 +162,7 @@ namespace PMS.Areas.Dashboard.Controllers
             if (result)
             {
                 TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
+                SendReservationConfirmationEmail(reservation); // Call the email sending method here
                 json.Data = new { Success = true };
             }
             else
@@ -135,6 +172,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
             return json;
         }
+
 
         [HttpGet]
         public ActionResult Delete(int ID)
@@ -230,6 +268,7 @@ namespace PMS.Areas.Dashboard.Controllers
             HttpContext.GetOwinContext().Authentication.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
             return RedirectToAction("Index", "Home", new { area = "" });
 
-        }
+        }      
+
     }
 }

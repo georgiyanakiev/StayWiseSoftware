@@ -28,5 +28,7 @@ namespace PMS.Entities
         public int Children { get; set; }
         public decimal TotalAmount { get; set; }
         public string PaymentMethod { get; set; }
+        public string Email { get; set; }
+        public string PhoneNumber { get; set; }
     }
 }
