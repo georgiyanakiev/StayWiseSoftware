@@ -21,7 +21,7 @@ namespace PMS.Areas.Dashboard.Controllers
         {
             var message = new System.Net.Mail.MailMessage();
             message.From = new System.Net.Mail.MailAddress("yanakievmotivation@gmail.com");
-            message.To.Add(new System.Net.Mail.MailAddress(reservation.Email)); // Assuming Account holds the email
+            message.To.Add(new System.Net.Mail.MailAddress(reservation.Email));
             message.Subject = "Reservation Confirmation";
             message.Body = $"Dear {reservation.Name},\n\n" +
                            $"Thank you for your reservation!\n" +
