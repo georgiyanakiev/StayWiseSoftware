@@ -1,12 +1,12 @@
-﻿using PMS.Areas.Dashboard.ViewModels;
+﻿using System;
+using System.Web;
+using System.Linq;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using System.Collections.Generic;
+using PMS.Areas.Dashboard.ViewModels;
 
 namespace PMS.Controllers
 {

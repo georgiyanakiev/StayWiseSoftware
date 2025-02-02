@@ -1,4 +1,5 @@
-﻿using PMS.Entities;
+﻿using System;
+using PMS.Entities;
 using PMS.ViewModels;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -134,5 +135,6 @@ namespace PMS.Models
         [Required]
         [Display(Name = "Message")]
         public string Message { get; set; }
+        public DateTime RequestedAt { get; set; }
     }
 }

@@ -1,53 +1,97 @@
-﻿using PMS.Entities;
-using PMS.Services;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web;
+﻿using System;
+using MimeKit;
+using PMS.Models;
 using System.Web.Mvc;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using System.Configuration;
+using System.Threading.Tasks;
 
 namespace PMS.Areas.Dashboard.Controllers
-{   
+{
     public class ContactController : Controller
     {
-        
+        [HttpGet]
         public ActionResult Index()
         {
             return View();
         }
+
         [HttpPost]
-        
-        public JsonResult UploadPictures()
+        [ValidateAntiForgeryToken]
+        public async Task<ActionResult> Index(ContactUsViewModel model)
         {
-            JsonResult result = new JsonResult();
-
-            var dashboardService = new DashboardService();
-            var picsList = new List<Picture>();
-
-            var files = Request.Files;
-
-            for (int i = 0; i < files.Count; i++)
+            if (!ModelState.IsValid)
             {
-                var picture = files[i];
-
-                var fileName = Guid.NewGuid() + Path.GetExtension(picture.FileName);
-                var filePath = Server.MapPath("/images/site/") + fileName;
-
-                picture.SaveAs(filePath);
-
-                var dbPicture = new Picture();
-                dbPicture.URL = fileName;
-
-                if (dashboardService.SavePicture(dbPicture))
-                {
-                    picsList.Add(dbPicture);
-                }
+                return View(model);
             }
 
-            result.Data = picsList;
+            try
+            {
+                var senderEmail = ConfigurationManager.AppSettings["SenderEmail"];
+                var senderPassword = ConfigurationManager.AppSettings["SenderPassword"];
+                var recipientEmail = ConfigurationManager.AppSettings["RecipientEmail"];
+                var smtpHost = ConfigurationManager.AppSettings["SMTPHost"];
+                var smtpPort = int.Parse(ConfigurationManager.AppSettings["SMTPPort"]);
 
-            return result;
+                if (string.IsNullOrWhiteSpace(senderEmail) || string.IsNullOrWhiteSpace(senderPassword) ||
+                    string.IsNullOrWhiteSpace(recipientEmail) || string.IsNullOrWhiteSpace(smtpHost))
+                {
+                    throw new InvalidOperationException("Email settings are not properly configured.");
+                }
+
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress("PMS Contact Form", senderEmail));
+                message.To.Add(new MailboxAddress("Recipient", recipientEmail));
+                message.Subject = "New Contact Form Submission";
+
+                var bodyBuilder = new BodyBuilder
+                {
+                    HtmlBody = $@"
+                    <p>Email From: <strong>{model.Name}</strong> ({model.Email})</p>
+                    <p><strong>Subject:</strong> {model.Subject}</p>
+                    <p><strong>Message:</strong></p>
+                    <p>{model.Message}</p>"
+                };
+                message.Body = bodyBuilder.ToMessageBody();
+
+                using (var smtp = new SmtpClient())
+                {
+                    smtp.ServerCertificateValidationCallback = (s, c, h, e) => true; // Ignore SSL certificate errors
+                    await smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.StartTls);
+                    await smtp.AuthenticateAsync(senderEmail, senderPassword);
+                    await smtp.SendAsync(message);
+                    await smtp.DisconnectAsync(true);
+                }
+
+                ViewBag.Message = "Your message has been sent successfully!";
+                return RedirectToAction("Sent");
+            }
+            catch (SmtpCommandException smtpEx)
+            {
+                if (smtpEx.StatusCode == MailKit.Net.Smtp.SmtpStatusCode.AuthenticationRequired)
+                {
+                    ModelState.AddModelError("", "Invalid username or password. Check your SMTP credentials.");
+                }
+                else
+                {
+                    ModelState.AddModelError("", $"SMTP Error: {smtpEx.Message}");
+                }
+            }
+            catch (SmtpProtocolException smtpEx)
+            {
+                ModelState.AddModelError("", $"SMTP Protocol Error: {smtpEx.Message}");
+            }
+            catch (InvalidOperationException invOpEx)
+            {
+                ModelState.AddModelError("", $"Configuration Error: {invOpEx.Message}");
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError("", $"Error: {ex.Message}");
+            }
+
+            return View(model);
         }
     }
 }
