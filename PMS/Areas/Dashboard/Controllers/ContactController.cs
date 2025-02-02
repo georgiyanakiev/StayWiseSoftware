@@ -64,7 +64,7 @@ namespace PMS.Areas.Dashboard.Controllers
                     await smtp.DisconnectAsync(true);
                 }
 
-                ViewBag.Message = "Your message has been sent successfully!";
+             TempData["SuccessMessage"] = "Let’s start enhancing your guest experience\r\nand boosting your property’s revenue.";
                 return RedirectToAction("Index", "Home");
             }
             catch (SmtpCommandException smtpEx)
