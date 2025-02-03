@@ -1,13 +1,13 @@
-﻿using Microsoft.AspNet.Identity;
-using PMS.Areas.Dashboard.ViewModels;
+﻿using System;
 using PMS.Data;
+using System.Web;
+using System.Linq;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
-using System;
-using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+using Microsoft.AspNet.Identity;
+using PMS.Areas.Dashboard.ViewModels;
 
 namespace PMS.Areas.Dashboard.Controllers
 {
@@ -19,7 +19,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
         public ActionResult Index(string searchTerm, int? roomID, int? page)
         {
-            int recordSize = 8;
+            int recordSize = 10;
             page = page ?? 1;
 
             HousekeepingViewModels model = new HousekeepingViewModels();

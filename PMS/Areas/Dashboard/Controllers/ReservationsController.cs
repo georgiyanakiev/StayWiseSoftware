@@ -45,7 +45,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
         public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
-            int recordSize = 8;
+            int recordSize = 10;
             page = page ?? 1;
 
             ReservationViewModels model = new ReservationViewModels();
