@@ -22,19 +22,82 @@ namespace PMS.Areas.Dashboard.Controllers
             var message = new System.Net.Mail.MailMessage();
             message.From = new System.Net.Mail.MailAddress("yanakievmotivation@gmail.com");
             message.To.Add(new System.Net.Mail.MailAddress(reservation.Email));
-            message.Subject = "Reservation Confirmation";
-            message.Body = $"Dear {reservation.Name},\n\n" +
-                           $"Thank you for your reservation!\n" +
-                           $"Reservation Number: {reservation.ReservationNumber}\n" +
-                           $"Check-in Date: {reservation.CheckInDate}\n" +
-                           $"Check-out Date: {reservation.CheckOutDate}\n" +
-                           $"Phone Number: {reservation.PhoneNumber}\n" +
-                           $"Email: {reservation.Email}\n" +
-                           $"Total Amount: {reservation.TotalAmount}\n\n" +
-                           $"We look forward to welcoming you!\n\n" +
-                           $"Best regards,\n" +
-                           $"Your Hotel Team";
-            message.IsBodyHtml = false; // Set to true if you are sending HTML emails
+            message.Subject = "Reservation Confirmation - Your Stay with Us";
+            message.Body = $@"
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }}
+        .container {{
+            max-width: 600px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: auto;
+        }}
+        .header {{
+            text-align: center;
+            background-color: #0073e6;
+            color: white;
+            padding: 15px;
+            border-radius: 10px 10px 0 0;
+            font-size: 20px;
+            font-weight: bold;
+        }}
+        .content {{
+            padding: 20px;
+            font-size: 16px;
+            color: #333;
+        }}
+        .details {{
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }}
+        .details p {{
+            margin: 5px 0;
+        }}
+        .footer {{
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            margin-top: 20px;
+        }}
+    </style>
+</head>
+<body>
+    <div class='container'>
+        <div class='header'>Reservation Confirmation</div>
+        <div class='content'>
+            <p>Dear <strong>{reservation.Name}</strong>,</p>
+            <p>Thank you for choosing our hotel. We are pleased to confirm your reservation details:</p>
+            <div class='details'>
+                <p><strong>Reservation Number:</strong> {reservation.ReservationNumber}</p>
+                <p><strong>Check-in Date:</strong> {reservation.CheckInDate:MMMM dd, yyyy}</p>
+                <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
+                <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
+                <p><strong>Email:</strong> {reservation.Email}</p>
+                <p><strong>Total Amount:</strong> ${reservation.TotalAmount:0.00}</p>
+            </div>
+            <p>We look forward to welcoming you and ensuring you have a wonderful stay.</p>
+        </div>
+        <div class='footer'>
+            Best regards,<br>
+            <strong>Your Hotel Team</strong>
+        </div>
+    </div>
+</body>
+</html>";
+            message.IsBodyHtml = true;
+
 
             using (var smtpClient = new System.Net.Mail.SmtpClient())
             {
