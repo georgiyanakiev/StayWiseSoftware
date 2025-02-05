@@ -17,7 +17,7 @@ namespace PMS.Areas.Dashboard.Controllers
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
         ReservationsService reservationsService = new ReservationsService();
         AccommodationsService accommodationsService = new AccommodationsService();
-
+       
         private void SendReservationConfirmationEmail(Reservation reservation)
         {
             var message = new System.Net.Mail.MailMessage();
@@ -269,7 +269,7 @@ namespace PMS.Areas.Dashboard.Controllers
             result = reservationsService.DeleteReservation(reservation);
 
             if (result)
-            {   
+            {
                 json.Data = new { Success = true };
             }
             else
@@ -339,7 +339,6 @@ namespace PMS.Areas.Dashboard.Controllers
             HttpContext.GetOwinContext().Authentication.SignOut(DefaultAuthenticationTypes.ApplicationCookie);
             return RedirectToAction("Index", "Home", new { area = "" });
 
-        }      
-
+        }
     }
 }

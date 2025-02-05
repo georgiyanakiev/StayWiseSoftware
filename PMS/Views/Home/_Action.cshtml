@@ -58,12 +58,14 @@
                     <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
                 </div>
                 <div class="form-group">
-                    <label>Room Number</label>
-                    <textarea class="form-control" name="RoomNumber" placeholder="Enter Room Number.">@Model.RoomNumber</textarea>
-                </div>
-                <div class="form-group">
                     <label>Account</label>
-                    <input class="form-control" name="Account" placeholder="Enter Account." value="@Model.Account">
+                    <select class="form-control" name="Account">
+                        <option value="Guest Account" @(Model.Account == "Guest Account" ? "selected" : string.Empty)>Guest Account</option>
+                        <option value="Non-guest Account" @(Model.Account == "Non-guest Account" ? "selected" : string.Empty)>Non-guest Account</option>
+                        <option value="House Account" @(Model.Account == "House Account" ? "selected" : string.Empty)>House Account</option>
+                        <option value="Management" @(Model.Account == "Management" ? "selected" : string.Empty)>Management</option>
+                        <option value="Other" @(Model.Account == "Other" ? "selected" : string.Empty)>Other</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>Length Of Stay</label>
@@ -83,7 +85,13 @@
                 </div>
                 <div class="form-group">
                     <label>Source</label>
-                    <input class="form-control" name="Source" placeholder="Enter Source." value="@Model.Source">
+                    <select class="form-control" name="Source">
+                        <option value="Online" @(Model.Source == "Online" ? "selected" : string.Empty)>Online</option>
+                        <option value="Email" @(Model.Source == "Email" ? "selected" : string.Empty)>Email</option>
+                        <option value="Phone" @(Model.Source == "Phone" ? "selected" : string.Empty)>Phone</option>
+                        <option value="Walk-in" @(Model.Source == "Walk-in" ? "selected" : string.Empty)>Walk-in</option>
+                        <option value="Agent" @(Model.Source == "Agent" ? "selected" : string.Empty)>Agent</option>
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>Total Amount</label>
@@ -91,8 +99,14 @@
                 </div>
                 <div class="form-group">
                     <label>Payment Method</label>
-                    <textarea class="form-control" name="PaymentMethod" placeholder="Enter Payment Method.">@Model.PaymentMethod</textarea>
+                    <select class="form-control" name="PaymentMethod">
+                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Credit Card</option>
+                        <option value="PayPal" @(Model.PaymentMethod == "PayPal" ? "selected" : string.Empty)>PayPal</option>
+                        <option value="Bank Transfer" @(Model.PaymentMethod == "Bank Transfer" ? "selected" : string.Empty)>Bank Transfer</option>
+                        <option value="Cash" @(Model.PaymentMethod == "Cash" ? "selected" : string.Empty)>Cash</option>
+                    </select>
                 </div>
+
                 <div class="form-group">
                     <label>Email</label>
                     <textarea class="form-control" name="Email" placeholder="Enter Email.">@Model.Email</textarea>
@@ -102,9 +116,35 @@
                     <textarea class="form-control" name="PhoneNumber" placeholder="Enter Phone Number.">@Model.PhoneNumber</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Reservation Status</label>
-                    <textarea class="form-control" name="ReservationStatus" placeholder="Enter Reservation Status.">@Model.ReservationStatus</textarea>
+                    <label>Assign Room Number</label>
+                    @if (Model.Accommodation == null || !Model.Accommodation.Any())
+                    {
+                        <p style="color: red;">No accommodations found.</p>
+                    }
+                    <select class="form-control" name="AccommodationID">
+                        @if (Model.Accommodation != null)
+                        {
+                            foreach (var accommodation in Model.Accommodation)
+                            {
+                                <option value="@accommodation.ID" @(accommodation.ID == Model.AccommodationID ? "selected" : string.Empty)>
+                                    @accommodation.Name
+                                </option>
+                            }
+                        }
+                    </select>
                 </div>
+
+                <div class="form-group">
+                    <label>Reservation Status</label>
+                    <select class="form-control" name="ReservationStatus">
+                        <option value="Confirmed" @(Model.ReservationStatus == "Confirmed" ? "selected" : string.Empty)>Confirmed</option>
+                        <option value="Canceled" @(Model.ReservationStatus == "Canceled" ? "selected" : string.Empty)>Canceled</option>
+                        <option value="Booking requested" @(Model.ReservationStatus == "Booking requested" ? "selected" : string.Empty)>Booking requested</option>
+                        <option value="Booking expired" @(Model.ReservationStatus == "Booking expired" ? "selected" : string.Empty)>Booking expired</option>
+                        <option value="Booking rejected" @(Model.ReservationStatus == "Booking rejected" ? "selected" : string.Empty)>Booking rejected</option>
+                    </select>
+                </div>
+
             </form>
 
             <div class="errorDiv">
