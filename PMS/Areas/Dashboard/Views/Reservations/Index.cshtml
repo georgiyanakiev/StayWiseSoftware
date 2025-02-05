@@ -15,22 +15,22 @@
 
                 @if (Model.ReservationPackages != null && Model.ReservationPackages.Count() > 0)
                 {
-                    <select name="ReservationPackageID" class="form-control">
-                        <option value="0">
-                            Select Reservation Package
-                        </option>
-                        @foreach (var reservationPackage in Model.ReservationPackages)
+                <select name="ReservationPackageID" class="form-control">
+                    <option value="0">
+                        Select Reservation Package
+                    </option>
+                    @foreach (var reservationPackage in Model.ReservationPackages)
                         {
-                            <option value="@reservationPackage.ID" @(reservationPackage.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
-                                @reservationPackage.Name
-                            </option>
+                    <option value="@reservationPackage.ID" @(reservationPackage.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
+                        @reservationPackage.Name
+                    </option>
                         }
-                    </select>
+                </select>
                 }
                 <div class="input-group-append">
                     <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i> Search</button>
                     <a class="btn btn-outline-secondary" href="@Url.Action("Index", "Reservations")"><i class="fas fa-redo-alt mr-1"></i> Reset</a>
-                    <button data-href="@Url.Action("Action", "Reservations")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus mr-1"></i> Check-In</button>
+                    <button data-href="@Url.Action("Action", "Reservations")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus mr-1"></i> New Reservation</button>
                 </div>
             </div>
         </form>

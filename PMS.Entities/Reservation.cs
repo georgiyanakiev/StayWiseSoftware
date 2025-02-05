@@ -30,5 +30,9 @@ namespace PMS.Entities
         public string PaymentMethod { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
+        public int? AccommodationID { get; set; }
+        public virtual Accommodation Accommodation { get; set; }
+        public int? AccommodationPackageID { get; set; }
+
     }
 }
