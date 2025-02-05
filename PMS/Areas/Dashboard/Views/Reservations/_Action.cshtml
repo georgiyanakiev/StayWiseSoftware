@@ -2,120 +2,135 @@
 
 @if (Model != null)
 {
-    <div class="modal-content">
-        <div class="modal-header">
-            <h5 class="modal-title">
-                @if (Model.ID > 0)
+<div class="modal-content">
+    <div class="modal-header">
+        <h5 class="modal-title">
+            @if (Model.ID > 0)
                 {
-                    <span>Edit Reservation</span>
+            <span>Edit Reservation</span>
                 }
                 else
                 {
-                    <span>Create Reservation</span>
+            <span>Create Reservation</span>
                 }
-            </h5>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="modal-body">
-            <form id="actionForm">
-                <input type="hidden" name="ID" value="@Model.ID" />
-                <div class="form-group">
-                    <label>Reservation Packages</label>
-                    <select class="form-control" name="ReservationPackageID">
-                        @if (Model.ReservationPackages != null)
+        </h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    <div class="modal-body">
+        <form id="actionForm">
+            <input type="hidden" name="ID" value="@Model.ID" />
+            <div class="form-group">
+                <label>Reservation Packages</label>
+                <select class="form-control" name="ReservationPackageID">
+                    @if (Model.ReservationPackages != null)
                         {
                             foreach (var reservationPackages in Model.ReservationPackages)
                             {
-                                <option value="@reservationPackages.ID" @(reservationPackages.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
-                                    @reservationPackages.Name
-                                </option>
+                    <option value="@reservationPackages.ID" @(reservationPackages.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
+                        @reservationPackages.Name
+                    </option>
                             }
                         }
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Name</label>
-                    <input class="form-control" name="Name" placeholder="Enter Reservation Name." value="@Model.Name">
-                </div>
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea class="form-control" name="Description" placeholder="Enter Reservation Description.">@Model.Description</textarea>
-                </div>
-                <div class="form-group">
-                    <label for="CheckInDate">Check-In Date</label>
-                    <input type="date" class="form-control" name="CheckInDate" id="CheckInDate"
-                           value="@Model.CheckInDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-In Date" />
-                </div>
-                <div class="form-group">
-                    <label for="CheckOutDate">Check-Out Date</label>
-                    <input type="date" class="form-control" name="CheckOutDate" id="CheckOutDate"
-                           value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
-                </div>
-                <div class="form-group">
-                    <label>Reservation Number</label>
-                    <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
-                </div>
-                <div class="form-group">
-                    <label>Room Number</label>
-                    <textarea class="form-control" name="RoomNumber" placeholder="Enter Room Number.">@Model.RoomNumber</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Account</label>
-                    <input class="form-control" name="Account" placeholder="Enter Account." value="@Model.Account">
-                </div>
-                <div class="form-group">
-                    <label>Length Of Stay</label>
-                    <textarea class="form-control" name="LengthOfStay" placeholder="Enter Length Of Stay.">@Model.LengthOfStay</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Fee Per Night </label>
-                    <textarea class="form-control" name="FeePerNight" placeholder="Enter Fee Per Night.">@Model.FeePerNight</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Adults</label>
-                    <textarea class="form-control" name="Adults" placeholder="Adults">@Model.Adults</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Children</label>
-                    <textarea class="form-control" name="Children" placeholder="Children">@Model.Children</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Source</label>
-                    <input class="form-control" name="Source" placeholder="Enter Source." value="@Model.Source">
-                </div>
-                <div class="form-group">
-                    <label>Total Amount</label>
-                    <textarea class="form-control" name="TotalAmount" placeholder="Enter Total Amount.">@Model.TotalAmount</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Payment Method</label>
-                    <textarea class="form-control" name="PaymentMethod" placeholder="Enter Payment Method.">@Model.PaymentMethod</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <textarea class="form-control" name="Email" placeholder="Enter Email.">@Model.Email</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <textarea class="form-control" name="PhoneNumber" placeholder="Enter Phone Number.">@Model.PhoneNumber</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Reservation Status</label>
-                    <textarea class="form-control" name="ReservationStatus" placeholder="Enter Reservation Status.">@Model.ReservationStatus</textarea>
-                </div>
-            </form>
-
-            <div class="errorDiv">
-
+                </select>
             </div>
-        </div>
-        <div class="modal-footer">
-            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
-            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+            <div class="form-group">
+                <label>Name</label>
+                <input class="form-control" name="Name" placeholder="Enter Reservation Name." value="@Model.Name">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea class="form-control" name="Description" placeholder="Enter Reservation Description.">@Model.Description</textarea>
+            </div>
+            <div class="form-group">
+                <label for="CheckInDate">Check-In Date</label>
+                <input type="date" class="form-control" name="CheckInDate" id="CheckInDate"
+                       value="@Model.CheckInDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-In Date" />
+            </div>
+            <div class="form-group">
+                <label for="CheckOutDate">Check-Out Date</label>
+                <input type="date" class="form-control" name="CheckOutDate" id="CheckOutDate"
+                       value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
+            </div>
+            <div class="form-group">
+                <label>Reservation Number</label>
+                <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
+            </div>          
+            <div class="form-group">
+                <label>Account</label>
+                <input class="form-control" name="Account" placeholder="Enter Account." value="@Model.Account">
+            </div>
+            <div class="form-group">
+                <label>Length Of Stay</label>
+                <textarea class="form-control" name="LengthOfStay" placeholder="Enter Length Of Stay.">@Model.LengthOfStay</textarea>
+            </div>
+            <div class="form-group">
+                <label>Fee Per Night </label>
+                <textarea class="form-control" name="FeePerNight" placeholder="Enter Fee Per Night.">@Model.FeePerNight</textarea>
+            </div>
+            <div class="form-group">
+                <label>Adults</label>
+                <textarea class="form-control" name="Adults" placeholder="Adults">@Model.Adults</textarea>
+            </div>
+            <div class="form-group">
+                <label>Children</label>
+                <textarea class="form-control" name="Children" placeholder="Children">@Model.Children</textarea>
+            </div>
+            <div class="form-group">
+                <label>Source</label>
+                <input class="form-control" name="Source" placeholder="Enter Source." value="@Model.Source">
+            </div>
+            <div class="form-group">
+                <label>Total Amount</label>
+                <textarea class="form-control" name="TotalAmount" placeholder="Enter Total Amount.">@Model.TotalAmount</textarea>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <textarea class="form-control" name="PaymentMethod" placeholder="Enter Payment Method.">@Model.PaymentMethod</textarea>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <textarea class="form-control" name="Email" placeholder="Enter Email.">@Model.Email</textarea>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <textarea class="form-control" name="PhoneNumber" placeholder="Enter Phone Number.">@Model.PhoneNumber</textarea>
+            </div>
+            <div class="form-group">
+                <label>Room Number</label>
+                @if (Model.Accommodation == null || !Model.Accommodation.Any())
+                    {
+                <p style="color: red;">No accommodations found.</p>
+                    }
+                <select class="form-control" name="AccommodationID">
+                    @if (Model.Accommodation != null)
+                    {
+                        foreach (var accommodation in Model.Accommodation)
+                        {
+                    <option value="@accommodation.ID" @(accommodation.ID == Model.AccommodationID ? "selected" : string.Empty)>
+                        @accommodation.Name
+                    </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Reservation Status</label>
+                <textarea class="form-control" name="ReservationStatus" placeholder="Enter Reservation Status.">@Model.ReservationStatus</textarea>
+            </div>
+        </form>
+
+        <div class="errorDiv">
+
         </div>
     </div>
+    <div class="modal-footer">
+        <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+    </div>
+</div>
 }
 
 <script>

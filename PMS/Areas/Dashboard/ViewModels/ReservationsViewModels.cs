@@ -26,6 +26,12 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int Adults { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
+        public int ID { get; set; }
+        public IEnumerable<Accommodation> Accommodations { get; set; }
+        public int? AccommodationPackageID { get; set; }
+        public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
+        public IEnumerable<Accommodation> Accommodation { get; set; }
+
     }
 
     public class ReservationActionModel
@@ -54,5 +60,11 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string PaymentMethod { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
+        public int AccommodationPackageID { get; set; }
+        public AccommodationPackage AccommodationPackage { get; set; }
+        public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
+        public int? AccommodationID { get; set; }
+        public IEnumerable<Accommodation> Accommodation { get; set; }
+
     }
 }

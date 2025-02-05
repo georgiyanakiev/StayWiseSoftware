@@ -16,6 +16,7 @@ namespace PMS.Areas.Dashboard.Controllers
     {
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
         ReservationsService reservationsService = new ReservationsService();
+        AccommodationsService accommodationsService = new AccommodationsService();
 
         private void SendReservationConfirmationEmail(Reservation reservation)
         {
@@ -116,6 +117,7 @@ namespace PMS.Areas.Dashboard.Controllers
             model.SearchTerm = searchTerm;
             model.ReservationPackageID = reservationPackageID;
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
+            model.Accommodation = accommodationsService.GetAllAccommodations();
 
             model.Reservations = reservationsService.SearchReservations(searchTerm, reservationPackageID, page.Value, recordSize);
             var totalRecords = reservationsService.SearchReservationsCount(searchTerm, reservationPackageID);
@@ -153,9 +155,13 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.PaymentMethod = reservation.PaymentMethod;
                 model.Email = reservation.Email;
                 model.PhoneNumber = reservation.PhoneNumber;
+                model.AccommodationID = reservation.AccommodationID;
+
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
+            model.Accommodation = accommodationsService.GetAllAccommodations();
+
             TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
             return PartialView("_Action", model);
         }
@@ -191,6 +197,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.PaymentMethod = model.PaymentMethod;
                 reservation.Email = model.Email;
                 reservation.PhoneNumber = model.PhoneNumber;
+                reservation.AccommodationID = model.AccommodationID;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -216,7 +223,8 @@ namespace PMS.Areas.Dashboard.Controllers
                     ReservationStatus = model.ReservationStatus,
                     PaymentMethod = model.PaymentMethod,
                     Email = model.Email,
-                    PhoneNumber = model.PhoneNumber
+                    PhoneNumber = model.PhoneNumber,
+                    AccommodationID = model.AccommodationID
                 };
 
                 result = reservationsService.SaveReservation(reservation);
