@@ -10,135 +10,219 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Detail - Grand Lux Hotel</title>
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f9;
-            color: #333;
-        }     
+       body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
 
-        .card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            margin-bottom: 20px;
-        }
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
 
-        .card img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+.card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
 
-        h1, h2 {
-            color: #2c3e50;
-            margin: 10px 0;
-        }
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
 
-        .details, .amenities-section {
-            margin: 20px 0;
-            line-height: 1.6;
-        }
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
 
-        .details p, .amenities-section p {
-            margin: 10px 0;
-        }
+.details {
+    margin: 20px 0;
+    line-height: 1.6;
+}
 
-        .details strong {
-            color: #2c3e50;
-        }
+/* Two-column layout for lists */
+.lists-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
 
-        .amenities {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+/* List styling */
+.standard-list {
+    list-style: none;
+    padding: 0;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
 
-        .amenities li {
-            background: #ecf0f1;
-            padding: 10px;
-            border-radius: 5px;
-            flex: 1 1 calc(50% - 10px); /* Responsive two-column layout */
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-        }
+.standard-list li {
+    background: #ecf0f1;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
 
-        .amenities li::before {
-            content: "✓";
-            margin-right: 10px;
-            color: #27ae60;
-        }
+.standard-list li::before {
+    content: "✔";
+    margin-right: 10px;
+    color: #27ae60;
+    font-weight: bold;
+}
 
-        .form-field {
-            margin-top: 20px;
-        }
+/* Sub-list styling */
+.standard-list ul {
+    padding-left: 20px;
+}
 
-        .btn {
-            padding: 12px 25px;
-            background-color: #3498db;
-            color: #fff;
-            text-decoration: none;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
+.standard-list ul li {
+    background: none;
+    padding: 5px 0;
+    font-size: 13px;
+    color: #555;
+}
 
-        .btn:hover {
-            background-color: #2980b9;
-        }
-            
+.standard-list ul li::before {
+    content: "➤";
+    color: #3498db;
+    font-weight: bold;
+    margin-right: 8px;
+}
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Hotel Image in Card -->
         <div class="card">
-            <img src="~/images/cityview.jpg" alt="Room 3">
+            <img src="~/images/ChromiumPMS.jpg" alt="ChromiumPMS">
         </div>
-
-        <!-- Hotel Details -->
-        <h1>Grand Lux Hotel</h1>
 
         <div class="details">
             <h2>Overview</h2>
-            <p><strong>Address:</strong> 123 Paradise Lane, Sunny Beach City</p>
-            <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
-            <p><strong>Price per night:</strong> $250</p>
-            <p><strong>Description:</strong> Experience luxury at its finest. Our hotel offers world-class amenities, exceptional service, and breathtaking views. Perfect for family vacations, business trips, or romantic getaways.</p>
-        </div>
-
-        <!-- Hotel Amenities -->
-        <div class="amenities-section">
-            <h2>Amenities</h2>
-            <ul class="amenities">
-                <li>Free Wi-Fi</li>
-                <li>Swimming Pool</li>
-                <li>Spa and Wellness Center</li>
-                <li>24/7 Room Service</li>
-                <li>Complimentary Breakfast</li>
-                <li>Fully Equipped Gym</li>
-                <li>Airport Shuttle</li>
-                <li>Conference Rooms</li>
+            <ul class="standard-list">
+                <li><strong>Overview</strong></li>
+                <ul>
+                    <li>Chromium PMS is a comprehensive hotel property management system designed to streamline front desk operations, reservations, billing, and reporting.</li>
+                    <li>Supports hotel rooms (Standard, Deluxe, Suites) and residency apartments (Two-Bedroom, Three-Bedroom).</li>
+                    <li>Key features include:</li>
+                    <ul>
+                        <li>User Role Management – Front-desk staff, restaurant staff, and managers with different access levels.</li>
+                        <li>Booking System – Create, modify, and manage reservations, including meal plans and special offers.</li>
+                        <li>Billing & Payments – Automated invoice generation, VAT & tourism tax calculations, and discounts.</li>
+                        <li>Reporting & Analytics – Occupancy rates, revenue tracking, and booking trends.</li>
+                        <li>Additional Services – Room service, spa, airport transfers, and loyalty discounts.</li>
+                    </ul>
+                    <li>Chromium PMS ensures a user-friendly interface, multi-form navigation, and an intuitive workflow with calendar controls, toolbars, and reporting services.</li>
+                    <li>The solution is delivered with a database backend and is cloud-based, eliminating the need for installation.</li>
+                </ul>
             </ul>
         </div>
 
-        <!-- Booking Button -->
-        <div class="form-field">
-            <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
-                    class="data-btn btn"
-                    type="button"
-                    data-toggle="modal"
-                    data-target="#actionModal">
-                <i class="fas fa-plus mr-1"></i> Book Now
-            </button>
+        <!-- Chromium-PMS-features -->
+        <div class="Chromium-PMS-features">
+            <h2>Chromium PMS features</h2>
+            <ul class="standard-list">
+                <li>Front-Desk Staff</li>
+                <li>Restaurant Staff</li>
+                <li>Managers</li>
+                <li>Create and edit bookings</li>
+                <li>Auto-Populated booking numbers.</li>
+                <li>Specify stay duration and accommodation type.</li>
+                <li>Apply discounts (loyalty-based or promo codes like "BIC" for 15%)</li>
+                <li>Start and complete check-ins/check-outs</li>
+                <li>Add additional charges post-check-in</li>
+                <li>Generate and print final invoices</li>
+                <li>Automated invoice generation</li>
+                <li>VAT and tourism tax calculation</li>
+                <li>Support for special offers and loyalty discounts</li>
+                <li>Reports on total bookings per week/month</li>
+                <li>Occupancy rate analysis</li>
+                <li>Revenue and payment tracking</li>
+                <li>Calendar controls for reservations</li>
+                <li>Toolbars, dialogs, and icons for intuitive navigation</li>
+                <li>Multi-form system with categorized menu items</li>
+                <li>Centralized database for data management</li>
+                <li>Secure authentication for user logins</li>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>User Management & Role-Based Access Control</strong></li>
+                <ul>
+                    <li>Secure login with username & password authentication.</li>
+                    <li>Role-based dashboards showing relevant tasks.</li>
+                    <li>Audit Trail & Activity Logging.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Booking & Reservation Management</strong></li>
+                <ul>
+                    <li>Real-Time Availability & Calendar Integration.</li>
+                    <li>Flexible Pricing & Discounts.</li>
+                    <li>Special Requests & Preferences.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Check-In & Check-Out Processing</strong></li>
+                <ul>
+                    <li>Fast Check-In Process.</li>
+                    <li>Digital Signatures & E-Receipts.</li>
+                    <li>Late Check-Out & Early Check-In.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Billing & Payment Processing</strong></li>
+                <ul>
+                    <li>Automated Tax & Fee Calculation.</li>
+                    <li>Multi-Currency & Payment Methods.</li>
+                    <li>Deposit & Refund Handling.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Occupancy & Statistical Reporting</strong></li>
+                <ul>
+                    <li>Customizable Reports.</li>
+                    <li>Forecasting & Trend Analysis.</li>
+                    <li>Graphical & Dashboard Reporting.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Additional Services & Charges</strong></li>
+                <ul>
+                    <li>Room Service & Spa Additions.</li>
+                    <li>Airport Transfer & Special Packages.</li>
+                    <li>Loyalty Program & Guest Discounts.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>User-Friendly Interface & Advanced Controls</strong></li>
+                <ul>
+                    <li>Drag-and-Drop Reservation Calendar.</li>
+                    <li>Multi-Form Interface.</li>
+                    <li>Theming & Customization.</li>
+                </ul>
+            </ul>
+            <ul class="standard-list">
+                <li><strong>Installation & Database Integration</strong></li>
+                <ul>
+                    <li>SQL Database Integration.</li>
+                    <li>Easy Installation & Updates.</li>
+                    <li>Data Backup & Security.</li>
+                </ul>
+            </ul>
+
+
         </div>
     </div>
 </body>
