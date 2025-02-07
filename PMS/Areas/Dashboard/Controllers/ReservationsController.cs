@@ -86,6 +86,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
                 <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
                 <p><strong>Email:</strong> {reservation.Email}</p>
+                <p><strong>Fee Per Night:</strong> ${reservation.FeePerNight:0.00}</p>
                 <p><strong>Total Amount:</strong> ${reservation.TotalAmount:0.00}</p>
             </div>
             <p>We look forward to welcoming you and ensuring you have a wonderful stay.</p>
@@ -136,6 +137,7 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 var reservation = reservationsService.GetReservationByID(ID.Value);
 
+
                 model.ID = reservation.ID;
                 model.ReservationPackageID = reservation.ReservationPackageID;
                 model.ReservationNumber = reservation.ReservationNumber;
@@ -166,6 +168,19 @@ namespace PMS.Areas.Dashboard.Controllers
             return PartialView("_Action", model);
         }
 
+        private string GenerateReservationNumber()
+        {
+            return Guid.NewGuid().ToString().Replace("-", "").Substring(0, 10).ToUpper();
+        }
+
+        public JsonResult GetRoomAvailability()
+        {
+            int totalRooms = 100; // Example total rooms
+            int availableRooms = 25; // Fetch from database
+
+            return Json(new { totalRooms, availableRooms }, JsonRequestBehavior.AllowGet);
+        }
+
         [HttpPost]
         public JsonResult Action(ReservationActionModel model)
         {
@@ -187,9 +202,9 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.ReservationNumber = model.ReservationNumber;
                 reservation.RoomNumber = model.RoomNumber;
                 reservation.Account = model.Account;
-                reservation.LengthOfStay = model.LengthOfStay;
                 reservation.FeePerNight = model.FeePerNight;
-                reservation.TotalAmount = model.TotalAmount;
+                reservation.LengthOfStay = (reservation.CheckOutDate - reservation.CheckInDate).Days;
+                reservation.TotalAmount = reservation.FeePerNight * reservation.LengthOfStay;
                 reservation.Adults = model.Adults;
                 reservation.Children = model.Children;
                 reservation.Source = model.Source;
@@ -206,21 +221,21 @@ namespace PMS.Areas.Dashboard.Controllers
                 // Create a new reservation
                 reservation = new Reservation
                 {
+                    ReservationNumber = GenerateReservationNumber(),
+                    FeePerNight = model.FeePerNight,
+                    LengthOfStay = (model.CheckOutDate - model.CheckInDate).Days,
+                    TotalAmount = model.FeePerNight * (model.CheckOutDate - model.CheckInDate).Days,
+                    ReservationStatus = model.ReservationStatus,
                     ReservationPackageID = model.ReservationPackageID,
                     Name = model.Name,
                     Description = model.Description,
                     CheckInDate = model.CheckInDate,
                     CheckOutDate = model.CheckOutDate,
-                    ReservationNumber = model.ReservationNumber,
                     RoomNumber = model.RoomNumber,
-                    Account = model.Account,
-                    LengthOfStay = model.LengthOfStay,
-                    FeePerNight = model.FeePerNight,
-                    TotalAmount = model.TotalAmount,
+                    Account = model.Account,              
                     Adults = model.Adults,
                     Children = model.Children,
                     Source = model.Source,
-                    ReservationStatus = model.ReservationStatus,
                     PaymentMethod = model.PaymentMethod,
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,

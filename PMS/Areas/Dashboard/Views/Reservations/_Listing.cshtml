@@ -361,7 +361,7 @@ else
             <strong>Payment Method:</strong> ${$(this).data('paymentmethod')}<br>
             <strong>Email:</strong> ${$(this).data('email')}<br>
             <strong>Phone Number:</strong> ${$(this).data('phonenumber')}<br>
-            <strong>Room Number:</strong> ${$(this).data('roomnumber')}<br>        
+            <strong>Room Number:</strong> ${$(this).data('roomnumber')}<br>
         `;
 
         // Populate the modal body
@@ -371,5 +371,90 @@ else
         $('#reservationModal').modal('show');
     });
 
+     $(document).ready(function () {
+    function adjustPriceBasedOnAvailability() {
+        $.ajax({
+            url: '@Url.Action("Listing", "Reservations")', // Adjust to your endpoint
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                var basePrice = parseFloat($("textarea[name='feepernight']").attr("data-base-price")) || 100; // Default base price
+                var availableRooms = data.availableRooms;
+                var totalRooms = data.totalRooms;
+                var occupancyRate = (totalRooms - availableRooms) / totalRooms;
+
+                var adjustedPrice = basePrice;
+
+                if (occupancyRate > 0.8) {
+                    adjustedPrice = basePrice * 1.5; // Increase by 50% if hotel is over 80% full
+                } else if (occupancyRate < 0.3) {
+                    adjustedPrice = basePrice * 0.8; // Decrease by 20% if hotel is less than 30% full
+                }
+
+                $("textarea[name='feepernight']").val(adjustedPrice.toFixed(2));
+                calculateTotalAmount();
+            }
+        });
+    }
+
+    function calculateTotalAmount() {
+        var checkInDate = new Date($("#CheckInDate").val());
+        var checkOutDate = new Date($("#CheckOutDate").val());
+        var feePerNight = parseFloat($("textarea[name='feepernight']").val()) || 0;
+
+        if (!isNaN(checkInDate) && !isNaN(checkOutDate) && feePerNight > 0) {
+            var timeDiff = checkOutDate - checkInDate;
+            var days = timeDiff / (1000 * 60 * 60 * 24);
+
+            if (days > 0) {
+                var totalAmount = days * feePerNight;
+                $("textarea[name='totalamount']").val(totalAmount.toFixed(2));
+            } else {
+                $("textarea[name='totalamount']").val('');
+            }
+        }
+    }
+
+    $("#CheckInDate, #CheckOutDate").change(function () {
+        adjustPriceBasedOnAvailability();
+        calculateTotalAmount();
+    });
+
+    $("textarea[name='FeePerNight']").keyup(calculateTotalAmount);
+
+    // Auto-generate reservation number if empty
+    if ($("input[name='ReservationNumber']").val().trim() === '') {
+        $("input[name='ReservationNumber']").val('RES' + Date.now());
+    }
+
+    adjustPriceBasedOnAvailability();
+ });
+
+$(document).ready(function () {
+    function getDynamicPrice(feePerNight) {
+        return (Math.random() * (100 - 50) + 50).toFixed(2); // Adjust logic if needed
+    }
+
+    function calculateTotalAmount() {
+        var checkInDate = new Date($("#CheckInDate").val());
+        var checkOutDate = new Date($("#CheckOutDate").val());
+
+        var baseFeePerNight = 50; // Default base price
+        var feePerNight = getDynamicPrice(baseFeePerNight); // Get dynamic price
+        $("textarea[name='FeePerNight']").val(feePerNight); // Populate Fee Per Night
+
+        if (!isNaN(checkInDate) && !isNaN(checkOutDate)) {
+            var timeDiff = checkOutDate - checkInDate;
+            var days = timeDiff / (1000 * 60 * 60 * 24);
+
+            if (days > 0) {
+                var totalAmount = days * feePerNight;
+                $("textarea[name='TotalAmount']").val(totalAmount.toFixed(2));
+            } else {
+                $("textarea[name='TotalAmount']").val('');
+            }
+        }
+    }
+});
 
 </script>
