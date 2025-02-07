@@ -25,7 +25,7 @@
                 <th scope="col">Description</th>
                 <th scope="col">Check-In Date</th>
                 <th scope="col">Check-Out Date</th>
-                <th scope="col">Reservation Number</th>              
+                <th scope="col">Reservation Number</th>
                 <th scope="col">Account</th>
                 <th scope="col">Length Of Stay</th>
                 <th scope="col">Fee Per Night</th>
@@ -47,104 +47,125 @@
         <tbody>
 
             @foreach (var reservation in Model.Reservations)
-                {
-            <tr>
-                <td>
-                    @reservation.Name
-                </td>
-                <td>
-                    @reservation.Description
-                </td>
-                <td>
-                    @reservation.CheckInDate
-                </td>
-                <td>
-                    @reservation.CheckOutDate
-                </td>
-                <td>
-                    @reservation.ReservationNumber
-                </td>              
-                <td>
-                    @reservation.Account
-                </td>
-                <td>
-                    @reservation.LengthOfStay
-                </td>
-                <td>
-                    @reservation.FeePerNight $
-                </td>
-                <td>
-                    @reservation.Adults
-                </td>
-                <td>
-                    @reservation.Children
-                </td>
-                <td>
-                    @reservation.Source
-                </td>
-                <td>
-                    @reservation.TotalAmount $
-                </td>
-                <td>
-                    @reservation.PaymentMethod
-                </td>
-                <td>
-                    @reservation.Email
-                </td>
-                <td>
-                    @reservation.PhoneNumber
-                </td>
-                <td>
-                    @if (reservation.Accommodation != null)
-                            {
-                    @reservation.Accommodation.Name
-                            }
-                </td>
-                <td>
-                    @if (reservation.ReservationStatus == "Checked-Out")
-                            {
-                    <span class="badge badge-success">Checked-Out</span>
-                            }
-                            else
-                            {
-                    <span class="badge badge-primary">@reservation.ReservationStatus</span>
-                            }
-                </td>
-                <td>
-                    @if (reservation.ReservationPackage != null)
-                            {
-                    @reservation.ReservationPackage.Name
-                            }
-                </td>
-                <td>
-                    <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
-                </td>
-                <td>
-                    <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
-                       class="btn btn-secondary action-button">
-                        <i class="fas fa-file-invoice mr-1"></i> Print Invoice
-                    </a>
-                </td>
-                <td>
-                    @if (reservation.ReservationStatus == "Checked-Out")
-                            {
-                    <button class="btn btn-outline-success btn-sm disabled">
-                        <i class="fas fa-check-circle mr-1"></i> Checked-Out
-                    </button>
-                            }
-                            else
-                            {
-                    <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
-                       class="btn btn-danger btn-sm action-button check-out-btn"
-                       onclick="markCheckedOut(this, event)">
-                        <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
-                    </a>
-                            }
-                </td>
-            </tr>
-                }
+            {
+                <tr>
+                    <td>
+                        <a href="#" class="reservation-link" data-id="@reservation.ID" data-name="@reservation.Name" data-description="@reservation.Description" data-checkin="@reservation.CheckInDate" data-checkout="@reservation.CheckOutDate" data-reservationnumber="@reservation.ReservationNumber" data-account="@reservation.Account" data-lengthofstay="@reservation.LengthOfStay" data-feepernight="@reservation.FeePerNight" data-adults="@reservation.Adults" data-children="@reservation.Children" data-source="@reservation.Source" data-totalamount="@reservation.TotalAmount" data-paymentmethod="@reservation.PaymentMethod" data-email="@reservation.Email" data-phonenumber="@reservation.PhoneNumber" data-roomnumber="@if (reservation.Accommodation != null) { @reservation.Accommodation.Name }">
+                            @reservation.Name
+                        </a>
+                    </td>
+                    <td>
+                        @reservation.Description
+                    </td>
+                    <td>
+                        @reservation.CheckInDate
+                    </td>
+                    <td>
+                        @reservation.CheckOutDate
+                    </td>
+                    <td>
+                        @reservation.ReservationNumber
+                    </td>
+                    <td>
+                        @reservation.Account
+                    </td>
+                    <td>
+                        @reservation.LengthOfStay
+                    </td>
+                    <td>
+                        @reservation.FeePerNight $
+                    </td>
+                    <td>
+                        @reservation.Adults
+                    </td>
+                    <td>
+                        @reservation.Children
+                    </td>
+                    <td>
+                        @reservation.Source
+                    </td>
+                    <td>
+                        @reservation.TotalAmount $
+                    </td>
+                    <td>
+                        @reservation.PaymentMethod
+                    </td>
+                    <td>
+                        @reservation.Email
+                    </td>
+                    <td>
+                        @reservation.PhoneNumber
+                    </td>
+                    <td>
+                        @if (reservation.Accommodation != null)
+                        {
+                            @reservation.Accommodation.Name
+                        }
+                    </td>
+                    <td>
+                        @if (reservation.ReservationStatus == "Checked-Out")
+                        {
+                            <span class="badge badge-success">Checked-Out</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-primary">@reservation.ReservationStatus</span>
+                        }
+                    </td>
+                    <td>
+                        @if (reservation.ReservationPackage != null)
+                        {
+                            @reservation.ReservationPackage.Name
+                        }
+                    </td>
+                    <td>
+                        <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
+                           class="btn btn-secondary action-button">
+                            <i class="fas fa-file-invoice mr-1"></i> Print Invoice
+                        </a>
+                    </td>
+                    <td>
+                        @if (reservation.ReservationStatus == "Checked-Out")
+                        {
+                            <button class="btn btn-outline-success btn-sm disabled">
+                                <i class="fas fa-check-circle mr-1"></i> Checked-Out
+                            </button>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
+                               class="btn btn-danger btn-sm action-button check-out-btn"
+                               onclick="markCheckedOut(this, event)">
+                                <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
+    <div class="modal fade" id="reservationModal" tabindex="-1" role="dialog" aria-labelledby="reservationModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reservationModalLabel">Reservation Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div id="reservationDetails"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
     if (Model.Pager.EndPage > 1)
     {
@@ -319,5 +340,36 @@ else
                 .catch(error => console.error('Error during check-out:', error));
         });
     });
+
+    $(document).on('click', '.reservation-link', function (e) {
+        e.preventDefault();
+
+        // Retrieve data from the clicked link
+        const reservationDetails = `
+            <strong>Name:</strong> ${$(this).data('name')}<br>
+            <strong>Description:</strong> ${$(this).data('description')}<br>
+            <strong>Check-In Date:</strong> ${$(this).data('checkin')}<br>
+            <strong>Check-Out Date:</strong> ${$(this).data('checkout')}<br>
+            <strong>Reservation Number:</strong> ${$(this).data('reservationnumber')}<br>
+            <strong>Account:</strong> ${$(this).data('account')}<br>
+            <strong>Length Of Stay:</strong> ${$(this).data('lengthofstay')}<br>
+            <strong>Fee Per Night:</strong> $${$(this).data('feepernight')}<br>
+            <strong>Adults:</strong> ${$(this).data('adults')}<br>
+            <strong>Children:</strong> ${$(this).data('children')}<br>
+            <strong>Source:</strong> ${$(this).data('source')}<br>
+            <strong>Total Amount:</strong> $${$(this).data('totalamount')}<br>
+            <strong>Payment Method:</strong> ${$(this).data('paymentmethod')}<br>
+            <strong>Email:</strong> ${$(this).data('email')}<br>
+            <strong>Phone Number:</strong> ${$(this).data('phonenumber')}<br>
+            <strong>Room Number:</strong> ${$(this).data('roomnumber')}<br>        
+        `;
+
+        // Populate the modal body
+        $('#reservationDetails').html(reservationDetails);
+
+        // Show the modal
+        $('#reservationModal').modal('show');
+    });
+
 
 </script>
