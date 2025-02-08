@@ -87,8 +87,6 @@ namespace PMS.Areas.Dashboard.Controllers
                 <p><strong>Check-in Date:</strong> {reservation.CheckInDate:MMMM dd, yyyy}</p>
                 <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
                 <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
-                <p><strong>Phone Number:</strong> {reservation.AccommodationType}</p>
-                <p><strong>Phone Number:</strong> {reservation.AccommodationPackage}</p>
                 <p><strong>Email:</strong> {reservation.Email}</p>
                 <p><strong>Fee Per Night:</strong> ${reservation.FeePerNight:0.00}</p>
                 <p><strong>Total Amount:</strong> ${reservation.TotalAmount:0.00}</p>
