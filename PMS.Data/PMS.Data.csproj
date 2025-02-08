@@ -416,6 +416,22 @@
     <Compile Include="Migrations\202502021821357_updatedphonenumbertostring.Designer.cs">
       <DependentUpon>202502021821357_updatedphonenumbertostring.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502081355486_addedacctypeandaccpackage.cs" />
+    <Compile Include="Migrations\202502081355486_addedacctypeandaccpackage.Designer.cs">
+      <DependentUpon>202502081355486_addedacctypeandaccpackage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202502081508441_newschemaacctypespackages.cs" />
+    <Compile Include="Migrations\202502081508441_newschemaacctypespackages.Designer.cs">
+      <DependentUpon>202502081508441_newschemaacctypespackages.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202502081540480_addedaccpackageidtoaccpackagemodelFIX.cs" />
+    <Compile Include="Migrations\202502081540480_addedaccpackageidtoaccpackagemodelFIX.Designer.cs">
+      <DependentUpon>202502081540480_addedaccpackageidtoaccpackagemodelFIX.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202502081551162_addedaccpackageidtoaccpackagemodelFIX2.cs" />
+    <Compile Include="Migrations\202502081551162_addedaccpackageidtoaccpackagemodelFIX2.Designer.cs">
+      <DependentUpon>202502081551162_addedaccpackageidtoaccpackagemodelFIX2.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -562,6 +578,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502021821357_updatedphonenumbertostring.resx">
       <DependentUpon>202502021821357_updatedphonenumbertostring.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502081355486_addedacctypeandaccpackage.resx">
+      <DependentUpon>202502081355486_addedacctypeandaccpackage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502081508441_newschemaacctypespackages.resx">
+      <DependentUpon>202502081508441_newschemaacctypespackages.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502081540480_addedaccpackageidtoaccpackagemodelFIX.resx">
+      <DependentUpon>202502081540480_addedaccpackageidtoaccpackagemodelFIX.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502081551162_addedaccpackageidtoaccpackagemodelFIX2.resx">
+      <DependentUpon>202502081551162_addedaccpackageidtoaccpackagemodelFIX2.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

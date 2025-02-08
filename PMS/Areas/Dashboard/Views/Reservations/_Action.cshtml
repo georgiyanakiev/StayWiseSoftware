@@ -133,7 +133,34 @@
                     }
                 </select>
             </div>
-
+            <div class="form-group">
+                <label>Room Type</label>
+                <select class="form-control" name="AccommodationTypeID">
+                    @if (Model.AccommodationTypes != null)
+                    {
+                        foreach (var accommodationType in Model.AccommodationTypes)
+                        {
+                            <option value="@accommodationType.ID" @(accommodationType.ID == Model.AccommodationTypeID ? "selected" : string.Empty)>
+                                @accommodationType.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Room Package</label>
+                <select class="form-control" name="AccommodationPackageID">
+                    @if (Model.AccommodationPackages != null)
+                    {
+                        foreach (var accommodationPackage in Model.AccommodationPackages)
+                        {
+                            <option value="@accommodationPackage.ID" @(accommodationPackage.ID == Model.AccommodationPackageID ? "selected" : string.Empty)>
+                                @accommodationPackage.Name
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
             <div class="form-group">
                 <label>Reservation Status</label>
                 <select class="form-control" name="ReservationStatus">

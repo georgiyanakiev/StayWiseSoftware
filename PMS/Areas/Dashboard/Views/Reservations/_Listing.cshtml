@@ -37,6 +37,8 @@
                 <th scope="col">Email</th>
                 <th scope="col">Phone Number</th>
                 <th scope="col">Room Number</th>
+                <th scope="col">Room Type</th>
+                <th scope="col">Room Package</th>
                 <th scope="col">Reservation Status</th>
                 <th scope="col">Reservation Package</th>
                 <th scope="col">Edit</th>
@@ -100,6 +102,18 @@
                         @if (reservation.Accommodation != null)
                         {
                             @reservation.Accommodation.Name
+                        }
+                    </td>
+                    <td>
+                        @if (reservation.AccommodationType != null)
+                        {
+                            @reservation.AccommodationType.Name
+                        }
+                    </td>
+                    <td>
+                        @if (reservation.AccommodationPackage != null)
+                        {
+                            @reservation.AccommodationPackage.Name
                         }
                     </td>
                     <td>

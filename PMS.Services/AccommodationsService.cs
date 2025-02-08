@@ -1,10 +1,10 @@
-﻿using PMS.Data;
-using PMS.Entities;
-using System;
-using System.Collections.Generic;
+﻿using System;
+using PMS.Data;
 using System.Linq;
 using System.Text;
+using PMS.Entities;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace PMS.Services
 {
@@ -97,6 +97,6 @@ namespace PMS.Services
             context.Entry(accommodation).State = System.Data.Entity.EntityState.Deleted;
 
             return context.SaveChanges() > 0;
-        }
+        }    
     }
 }

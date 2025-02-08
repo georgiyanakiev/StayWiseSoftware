@@ -17,7 +17,9 @@ namespace PMS.Areas.Dashboard.Controllers
         ReservationPackagesService reservationPackagesService = new ReservationPackagesService();
         ReservationsService reservationsService = new ReservationsService();
         AccommodationsService accommodationsService = new AccommodationsService();
-       
+        AccommodationTypesService accommodationsTypeService = new AccommodationTypesService();
+        AccommodationPackagesService accommodationsPackageService = new AccommodationPackagesService();
+
         private void SendReservationConfirmationEmail(Reservation reservation)
         {
             var message = new System.Net.Mail.MailMessage();
@@ -85,6 +87,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 <p><strong>Check-in Date:</strong> {reservation.CheckInDate:MMMM dd, yyyy}</p>
                 <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
                 <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
+                <p><strong>Phone Number:</strong> {reservation.AccommodationType}</p>
+                <p><strong>Phone Number:</strong> {reservation.AccommodationPackage}</p>
                 <p><strong>Email:</strong> {reservation.Email}</p>
                 <p><strong>Fee Per Night:</strong> ${reservation.FeePerNight:0.00}</p>
                 <p><strong>Total Amount:</strong> ${reservation.TotalAmount:0.00}</p>
@@ -119,6 +123,8 @@ namespace PMS.Areas.Dashboard.Controllers
             model.ReservationPackageID = reservationPackageID;
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
             model.Accommodation = accommodationsService.GetAllAccommodations();
+            model.AccommodationTypes = accommodationsTypeService.GetAllAccommodationTypes();
+            model.AccommodationPackages = accommodationsPackageService.GetAllAccommodationPackages();
 
             model.Reservations = reservationsService.SearchReservations(searchTerm, reservationPackageID, page.Value, recordSize);
             var totalRecords = reservationsService.SearchReservationsCount(searchTerm, reservationPackageID);
@@ -158,10 +164,14 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.Email = reservation.Email;
                 model.PhoneNumber = reservation.PhoneNumber;
                 model.AccommodationID = reservation.AccommodationID;
+                model.AccommodationTypeID = reservation.AccommodationTypeID;
+                model.AccommodationPackageID = (int)reservation.AccommodationPackageID;
 
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
+            model.AccommodationTypes = accommodationsTypeService.GetAllAccommodationTypes();
+            model.AccommodationPackages = accommodationsPackageService.GetAllAccommodationPackages();
             model.Accommodation = accommodationsService.GetAllAccommodations();
 
             TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
@@ -213,6 +223,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.Email = model.Email;
                 reservation.PhoneNumber = model.PhoneNumber;
                 reservation.AccommodationID = model.AccommodationID;
+                reservation.AccommodationTypeID = model.AccommodationTypeID;
+                reservation.AccommodationPackageID = (int)model.AccommodationPackageID;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -239,7 +251,9 @@ namespace PMS.Areas.Dashboard.Controllers
                     PaymentMethod = model.PaymentMethod,
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
-                    AccommodationID = model.AccommodationID
+                    AccommodationID = model.AccommodationID,
+                    AccommodationTypeID = model.AccommodationTypeID,
+                    AccommodationPackageID = model.AccommodationPackageID
                 };
 
                 result = reservationsService.SaveReservation(reservation);

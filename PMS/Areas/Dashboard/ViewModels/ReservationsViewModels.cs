@@ -10,7 +10,7 @@ namespace PMS.Areas.Dashboard.ViewModels
     public class ReservationViewModels
     {
         public IEnumerable<Reservation> Reservations { get; set; }
-
+        public AccommodationType AccommodationType { get; set; }
         public int? ReservationPackageID { get; set; }
         public IEnumerable<ReservationPackage> ReservationPackages { get; set; }
         public string SearchTerm { get; set; }
@@ -31,6 +31,8 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int? AccommodationPackageID { get; set; }
         public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
         public IEnumerable<Accommodation> Accommodation { get; set; }
+        public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
+        public int? AccommodationTypeID { get; set; }
 
     }
 
@@ -56,15 +58,16 @@ namespace PMS.Areas.Dashboard.ViewModels
         public decimal FeePerNight { get; set; }
         public string Source { get; set; }
         public string ReservationStatus { get; set; }
-        public decimal TotalAmount { get;  set; }
+        public decimal TotalAmount { get; set; }
         public string PaymentMethod { get; set; }
         public string Email { get; set; }
-        public string PhoneNumber { get; set; }
-        public int AccommodationPackageID { get; set; }
-        public AccommodationPackage AccommodationPackage { get; set; }
+        public string PhoneNumber { get; set; }     
         public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
+        public int? AccommodationPackageID { get; set; }
         public int? AccommodationID { get; set; }
         public IEnumerable<Accommodation> Accommodation { get; set; }
-
+        public int? AccommodationTypeID { get; set; }
+        public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
+        public string SearchTerm { get; set; }
+       }
     }
-}

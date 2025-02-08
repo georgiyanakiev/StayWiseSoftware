@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PMS.Entities
 {
@@ -33,6 +34,11 @@ namespace PMS.Entities
         public int? AccommodationID { get; set; }
         public virtual Accommodation Accommodation { get; set; }
         public int? AccommodationPackageID { get; set; }
+        public virtual AccommodationPackage AccommodationPackage { get; set; }
+        public int? AccommodationTypeID { get; set; }
+        public virtual AccommodationType AccommodationType { get; set; }
+        
+        
 
     }
 }
