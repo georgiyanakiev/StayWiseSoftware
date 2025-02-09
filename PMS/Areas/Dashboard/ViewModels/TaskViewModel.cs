@@ -1,9 +1,9 @@
-﻿using PMS.Entities;
-using PMS.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
 using System.Web;
+using System.Linq;
+using PMS.Entities;
+using PMS.ViewModels;
+using System.Collections.Generic;
 
 namespace PMS.Areas.Dashboard.ViewModels
 {
@@ -15,7 +15,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Priority { get; set; }
         public string Status { get; set; }
         public string Assignee { get; set; }
-        public DateTime Deadline { get; set; } = new DateTime(1753, 1, 1);
+        public DateTime Deadline { get; set; }
         public string SearchTerm { get; set; }
         public Pager Pager { get; set; }
         public IEnumerable<Task> Tasks { get; set; }
@@ -29,7 +29,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Priority { get; set; }
         public string Status { get; set; }
         public string Assignee { get; set; }
-        public DateTime Deadline { get; set; } = new DateTime(1753, 1, 1);
+        public DateTime Deadline { get; set; }
         public string SearchTerm { get; set; }
         public Pager Pager { get; set; }
 

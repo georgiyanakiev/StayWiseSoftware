@@ -14,7 +14,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int? ReservationPackageID { get; set; }
         public IEnumerable<ReservationPackage> ReservationPackages { get; set; }
         public string SearchTerm { get; set; }
-        public IEnumerable<Task> Tasks { get; set; }
+
         public Pager Pager { get; set; }
         public ReservationType ReservationType { get; set; }
         public int SelectedReservationPackageID { get; set; }
@@ -32,6 +32,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int Bookings { get; set; }
         public int NoShowReservations { get; set; }
         public string Content { get; set; }
-        public DateTime CreatedAt { get; set; }      
+        public DateTime CreatedAt { get; set; }
+        public IEnumerable<Task> Tasks { get; set; }
     }
 }
