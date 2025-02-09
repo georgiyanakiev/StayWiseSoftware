@@ -25,6 +25,7 @@ namespace PMS.Areas.Dashboard.Controllers
 
             TaskViewModel model = new TaskViewModel();
 
+
            // model.Tasks = tasksService.GetAllTask(); // Corrected method name
             model.SearchTerm = searchTerm;
 
@@ -32,6 +33,12 @@ namespace PMS.Areas.Dashboard.Controllers
             var totalRecords = tasksService.SearchTaskCount(searchTerm, taskId);
 
             model.Pager = new Pager(totalRecords, page, recordSize);
+
+            // Create a new ReportsViewModels instance to pass tasks
+            var reportsModel = new ReportsViewModels
+            {
+                Tasks = model.Tasks // Assign tasks to the ReportsViewModels
+            };
 
             return View(model);
         }

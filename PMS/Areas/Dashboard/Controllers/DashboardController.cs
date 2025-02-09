@@ -36,6 +36,9 @@ namespace PMS.Areas.Dashboard.Controllers
                 var noShowReservations = context.Reservations
                     .Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today && r.ReservationStatus == "Confirmed");
 
+                // Retrieve tasks for the notice board
+                var tasks = context.Tasks.ToList(); // Adjust the query as needed
+
                 var model = new ReportsViewModels
                 {
                     TodayCheckIns = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today),
@@ -46,6 +49,8 @@ namespace PMS.Areas.Dashboard.Controllers
                     AvailableRooms = totalRooms - occupiedRooms,
                     DirtyRooms = dirtyRooms,
                     NoShowReservations = noShowReservations,
+                    Tasks = tasks
+
                 };
 
                 return View(model); // Pass the model to the view
@@ -84,7 +89,8 @@ namespace PMS.Areas.Dashboard.Controllers
                     OccupiedRooms = occupiedRooms,
                     AvailableRooms = totalRooms - occupiedRooms,
                     DirtyRooms = dirtyRooms,
-                    NoShowReservations = noShowReservations
+                    NoShowReservations = noShowReservations,
+                    
                 };
 
                 return Json(reports, JsonRequestBehavior.AllowGet);
