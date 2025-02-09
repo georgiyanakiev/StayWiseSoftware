@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace PMS.Entities
 {
@@ -14,6 +14,6 @@ namespace PMS.Entities
         public string Priority { get; set; }
         public string Status { get; set; }
         public string Assignee { get; set; }
-        public DateTime Deadline { get; set; } = new DateTime(1753, 1, 1);
+        public DateTime Deadline { get; set; }
     }
 }

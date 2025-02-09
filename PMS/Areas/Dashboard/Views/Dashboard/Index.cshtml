@@ -45,6 +45,47 @@
                 color: #007bff;
             }
 
+        .noticeboard-list {
+            list-style-type: none; /* Remove default bullets */
+            padding: 0; /* Remove default padding */
+            margin: 0; /* Remove default margin */
+            background-color: #f9f9f9; /* Light background color */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            max-width: 100%; /* Responsive width */
+            overflow: hidden; /* Contain child elements */
+        }
+
+        .notice-item {
+            padding: 15px; /* Spacing inside list items */
+            border-bottom: 1px solid #e0e0e0; /* Divider between items */
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+
+            .notice-item:hover {
+                background-color: #f1f1f1; /* Change background on hover */
+            }
+
+        .task-details {
+            display: flex; /* Flexbox for layout */
+            flex-direction: column; /* Stack items vertically */
+        }
+
+        .task-name, .task-number, .task-priority, .task-assignee, .task-deadline, .task-status {
+            font-size: 14px; /* Set font size */
+            margin: 5px 0; /* Spacing between lines */
+            color: #333; /* Text color */
+        }
+
+        .task-status {
+            font-weight: bold; /* Bold for status */
+            color: #28a745; /* Green color for status */
+        }
+
+        .task-priority {
+            color: #ff5733; /* Red color for priority */
+        }
+
         footer {
             background: #343a40;
             color: #fff;
@@ -133,10 +174,33 @@
                         </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>NoticeBoard</h5>
-                                <p id="noticeboard">No updates available</p>
+                                <h5>Notice Board</h5>
+                                @if (Model.Tasks != null && Model.Tasks.Any())
+                                {
+                                    <ul id="noticeboard" class="noticeboard-list">
+                                        @foreach (var task in Model.Tasks)
+                                        {
+                                            <li class="notice-item">
+                                                <div class="task-details">
+                                                    <span class="task-name">Task: @task.TaskName</span>
+                                                    <span class="task-number">Number: @task.TaskNumber</span>
+                                                    <span class="task-priority">Priority: @task.Priority</span>
+                                                    <span class="task-assignee">Assignee: @task.Assignee</span>
+                                                    <span class="task-deadline">Deadline: @task.Deadline</span>
+                                                    <strong class="task-status">Status: @task.Status</strong>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
+
+                                }
+                                else
+                                {
+                                    <p>No updates available</p>
+                                }
                             </div>
                         </div>
+
                         <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>Current Date and Time</h5>
@@ -213,25 +277,10 @@ document.querySelectorAll('.checkOutButton').forEach(button => {
             const formattedDateTime = `${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
             document.getElementById("current-date-time").textContent = formattedDateTime;
         }
-
-        // Function to load noticeboard content
-        function loadNoticeboard() {
-            const noticeboardElement = document.getElementById("noticeboard");
-
-            // Simulate fetching data (replace with actual API call if needed)
-            const noticeboardData = ""; // Example: Replace this with your API logic
-
-            if (noticeboardData) {
-                noticeboardElement.textContent = noticeboardData;
-            } else {
-                noticeboardElement.textContent = "No updates available";
-            }
-        }
-
         // Update content on page load
         document.addEventListener("DOMContentLoaded", () => {
             updateDateTime();
-            loadNoticeboard();
+
         });
 
         // Update date and time every second
