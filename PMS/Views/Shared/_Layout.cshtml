@@ -170,6 +170,7 @@
                                 <li class="active"><a href="@Url.Action("Index","Amenities")">Amenities</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Contact")">Contact Us</a></li>
                                 <li class="active"><a href="@Url.Action("Index","BookADemo")">Book a Demo</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Tryit")">Try it</a></li>
                                 @if (!User.Identity.IsAuthenticated)
                                 {
                                     <li><a href="@Url.Action("Register", "Account")">Register</a></li>
@@ -209,16 +210,18 @@
                         </span>
                         <h2>Sign Up for Our Newsletter</h2>
                         <p>Get a 50% discount on every room. Book now!</p>
-                        <form class="form-inline qbstp-header-subscribe">
-                            <div class="row">
-                                <div class="col-md-12 col-md-offset-0">
-                                    <div class="form-group" style="max-width: 600px; margin: 0 auto;">
-                                        <input type="text" class="form-control" id="email" placeholder="Enter your email" style="border-radius: 25px 0 0 25px;">
-                                        <button type="submit" class="btn btn-primary">Subscribe</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
+                        <button class="btn-active" onclick="location.href='@Url.Action("Index","Subscribe")'" style="
+                           background-color: #007bff;
+                           color: white;
+                           border: none;
+                           padding: 10px 20px;
+                           font-size: 16px;
+                           border-radius: 25px;
+                           cursor: pointer;
+                           transition: background 0.3s;">
+                                                   Subscribe
+                        </button>
+
                     </div>
                 </div>
             </div>
@@ -237,7 +240,7 @@
                             <li><a href="#"><i class="icon-twitter"></i></a></li>
                             <li><a href="#"><i class="icon-facebook"></i></a></li>
                             <li><a href="#"><i class="icon-linkedin"></i></a></li>
-                            <li><a href="#"><i class="icon-dribbble"></i></a></li>
+                            <li><a href="#"><i class="icon-instagram"></i></a></li>
                         </ul>
                     </p>
                 </div>
