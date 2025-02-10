@@ -233,8 +233,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 {
                     ReservationNumber = GenerateReservationNumber(),
                     FeePerNight = model.FeePerNight,
-                    LengthOfStay = (model.CheckOutDate - model.CheckInDate).Days,
-                    TotalAmount = model.FeePerNight * (model.CheckOutDate - model.CheckInDate).Days,
+                    LengthOfStay = model.LengthOfStay,
+                    TotalAmount = model.TotalAmount,
                     ReservationStatus = model.ReservationStatus,
                     ReservationPackageID = model.ReservationPackageID,
                     Name = model.Name,
