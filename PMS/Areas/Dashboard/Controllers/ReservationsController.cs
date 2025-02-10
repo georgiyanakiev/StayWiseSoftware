@@ -23,7 +23,7 @@ namespace PMS.Areas.Dashboard.Controllers
         private void SendReservationConfirmationEmail(Reservation reservation)
         {
             var message = new System.Net.Mail.MailMessage();
-            message.From = new System.Net.Mail.MailAddress("yanakievmotivation@gmail.com");
+            message.From = new System.Net.Mail.MailAddress("StayWiseSoftware@gmail.com");
             message.To.Add(new System.Net.Mail.MailAddress(reservation.Email));
             message.Subject = "Reservation Confirmation - Your Stay with Us";
             message.Body = $@"
