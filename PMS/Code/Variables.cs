@@ -7,8 +7,8 @@ namespace PMS.Code
 {
     public class Variables
     {
-        public const string HotelFullName = "StayWise";
-        public const string HotelShortName = "StayWise";
-        public const string HotelNameAbbreviate = "StayWise";
+        public const string HotelFullName = "StayWiseSoftware";
+        public const string HotelShortName = "StayWiseSoftware";
+        public const string HotelNameAbbreviate = "StayWiseSoftware";
     }   
 }
