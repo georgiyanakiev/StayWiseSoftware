@@ -1,6 +1,5 @@
 ﻿@model PMS.Areas.Dashboard.ViewModels.ReservationActionModel
 
-
 @if (Model != null)
 {
     <div class="modal-content">
@@ -60,7 +59,7 @@
                 </div>
                 <div class="form-group">
                     <label>Length Of Stay</label>
-                    <textarea class="form-control" name="LengthOfStay" placeholder="Enter Length Of Stay.">@Model.LengthOfStay</textarea>
+                    <input type="number" class="form-control" name="LengthOfStay" id="LengthOfStay" placeholder="Enter Length Of Stay." value="@Model.LengthOfStay">
                 </div>
                 <div class="form-group">
                     <label>Fee Per Night</label>
@@ -76,7 +75,7 @@
                 </div>
                 <div class="form-group">
                     <label>Total Amount</label>
-                    <textarea class="form-control" name="TotalAmount" placeholder="Enter Total Amount.">@Model.TotalAmount</textarea>
+                    <input type="text" class="form-control" name="TotalAmount" id="TotalAmount" placeholder="Total Amount" readonly>
                 </div>
                 <div class="form-group">
                     <label>Payment Method</label>
@@ -141,5 +140,47 @@
 
         // Auto-generate fee per night
         $("#FeePerNight").val((Math.random() * (300 - 100) + 100).toFixed(2));
+    });
+
+     $(document).ready(function () {
+        $("#actionButton").click(function () {
+            $.ajax({
+                url: '@Url.Action("Action", "Reservations")',
+                type: "post",
+                data: $("#actionForm").serialize()
+            })
+            .done(function (response) {
+                if(response.Success) {
+                    location.reload();
+                } else {
+                    $(".errorDiv").html(response.Message);
+                }
+            });
+        });
+
+        // Auto-generate reservation number if empty
+        if ($("input[name='ReservationNumber']").val().trim() === '') {
+            $("input[name='ReservationNumber']").val('RES' + Date.now());
+        }
+
+        // Auto-generate fee per night if empty
+        if ($("#FeePerNight").val().trim() === '') {
+            $("#FeePerNight").val((Math.random() * (300 - 100) + 100).toFixed(2));
+        }
+
+        // Function to calculate the total amount
+        function calculateTotalAmount() {
+            let lengthOfStay = parseInt($("#LengthOfStay").val()) || 0;
+            let feePerNight = parseFloat($("#FeePerNight").val()) || 0;
+            let totalAmount = lengthOfStay * feePerNight;
+
+            $("#TotalAmount").val(totalAmount.toFixed(2));
+        }
+
+        // Recalculate when Length of Stay or Fee Per Night changes
+        $("#LengthOfStay, #FeePerNight").on("input", calculateTotalAmount);
+
+        // Initial Calculation on Page Load
+        calculateTotalAmount();
     });
 </script>
