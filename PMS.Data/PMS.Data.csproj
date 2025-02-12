@@ -436,6 +436,10 @@
     <Compile Include="Migrations\202502090111579_changeddeadlineproperty.Designer.cs">
       <DependentUpon>202502090111579_changeddeadlineproperty.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502120111121_addedhousekeepingreports.cs" />
+    <Compile Include="Migrations\202502120111121_addedhousekeepingreports.Designer.cs">
+      <DependentUpon>202502120111121_addedhousekeepingreports.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -599,6 +603,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502090111579_changeddeadlineproperty.resx">
       <DependentUpon>202502090111579_changeddeadlineproperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502120111121_addedhousekeepingreports.resx">
+      <DependentUpon>202502120111121_addedhousekeepingreports.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

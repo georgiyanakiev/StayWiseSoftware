@@ -23,16 +23,7 @@
             padding: 30px 15px;
             margin: 20px;
         }
-
-        .dashboard-card {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            text-align: center;
-        }
-
+    
             .dashboard-card h5 {
                 font-size: 1.25rem;
                 margin-bottom: 10px;
@@ -60,6 +51,7 @@
             padding: 15px; /* Spacing inside list items */
             border-bottom: 1px solid #e0e0e0; /* Divider between items */
             transition: background-color 0.3s; /* Smooth transition */
+            border-left: none;
         }
 
             .notice-item:hover {
@@ -85,6 +77,74 @@
         .task-priority {
             color: #ff5733; /* Red color for priority */
         }
+
+        .dashboard-card {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-top: 10px 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+        .housekeeping-list {
+            list-style-type: none; /* Remove default bullets */
+            padding: 0; /* Remove default padding */
+            margin: 0; /* Remove default margin */
+            background-color: #f9f9f9; /* Light background color */
+            border-radius: 8px; /* Rounded corners */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+            max-width: 100%; /* Responsive width */
+            overflow: hidden; /* Contain child elements */
+        }
+
+        .housekeeping-item {
+            padding: 15px; /* Spacing inside list items */
+            border-bottom: 1px solid #e0e0e0; /* Divider between items */
+            transition: background-color 0.3s; /* Smooth transition */
+        }
+
+            .housekeeping-item:hover {
+                background-color: #f1f1f1; /* Change background on hover */
+            }
+
+        .housekeeping-details {
+            display: flex; /* Flexbox for layout */
+            flex-direction: column; /* Stack items vertically */
+        }
+
+        .housekeeping-type,
+        .housekeeping-roomno,
+        .housekeeping-priority,
+        .housekeeping-assignee,
+        .housekeeping-deadline,
+        .housekeeping-status,
+        .housekeeping-RoomType,
+        .housekeeping-Status,
+        .housekeeping-Assignee,
+        .housekeeping-Layout,
+        .housekeeping-Articles,
+        .housekeeping-Services,
+        .housekeeping-Notes {
+            font-size: 14px; /* Set font size */
+            margin: 5px 0; /* Spacing between lines */
+            color: #333; /* Text color */
+        }
+
+        .housekeeping-status {
+            font-weight: bold; /* Bold for status */
+            color: #28a745; /* Green color for status */
+        }
+
+        .housekeeping-priority {
+            color: #ff5733; /* Red color for priority */
+        }
+
 
         footer {
             background: #343a40;
@@ -182,6 +242,7 @@
                         <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>Notice Board</h5>
+                                <p>(Tasks)</p>
                                 @if (Model.Tasks != null && Model.Tasks.Any())
                                 {
                                     <ul id="noticeboard" class="noticeboard-list">
@@ -207,11 +268,45 @@
                                 }
                             </div>
                         </div>
+                        <div class="col-md-6">
+                            <div class="dashboard-card">
+                                <h5>Housekeeping</h5>                            
+                                @if (Model.Housekeepings != null && Model.Housekeepings.Any())
+                                {
+                                    <ul id="housekeeping" class="housekeeping-list">
+                                        @foreach (var housekeeping in Model.Housekeepings)
+                                        {
+                                            <li class="housekeeping-item">
+                                                <div class="housekeeping-details">
+                                                    <span class="housekeeping-type">Type: @housekeeping.Type</span>
+                                                    <span class="housekeeping-roomno">RoomNo: @housekeeping.RoomNo</span>
+                                                    <span class="housekeeping-priority">Building: @housekeeping.Building</span>
+                                                    <span class="housekeeping-assignee">RoomNo: @housekeeping.RoomNo</span>
+                                                    <span class="housekeeping-deadline">Section: @housekeeping.Section</span>
+                                                    <span class="housekeeping-status">GuestStatus: @housekeeping.GuestStatus</span>
+                                                    <span class="housekeeping-RoomType">RoomType: @housekeeping.RoomType</span>
+                                                    <span class="housekeeping-Status">Status: @housekeeping.Status</span>
+                                                    <span class="housekeeping-Assignee">Assignee: @housekeeping.Assignee</span>
+                                                    <span class="housekeeping-Layout">RoomNo: @housekeeping.Layout</span>
+                                                    <span class="housekeeping-Articles">Articles: @housekeeping.Articles</span>
+                                                    <span class="housekeeping-Services">Services: @housekeeping.Services</span>
+                                                    <span class="housekeeping-Notes">Notes: @housekeeping.Notes</span>
+                                                </div>
+                                            </li>
+                                        }
+                                    </ul>
 
+                                }
+                                else
+                                {
+                                    <p>No updates available</p>
+                                }
+                            </div>
+                        </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
                                 <h5>Current Date and Time</h5>
-                                <p id="current-date-time"></p> <!-- Initially blank -->
+                                <p class="dashboard-card" id="current-date-time"></p> <!-- Initially blank -->
                             </div>
                         </div>
                     </div>

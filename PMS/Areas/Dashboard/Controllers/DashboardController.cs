@@ -39,6 +39,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 // Retrieve tasks for the notice board
                 var tasks = context.Tasks.ToList(); // Adjust the query as needed
 
+                // Retrieve tasks for the notice board
+                var housekeepings = context.Housekeepings.ToList(); // Adjust the query as needed
                 var model = new ReportsViewModels
                 {
                     TodayCheckIns = context.Reservations.Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today),
@@ -49,7 +51,8 @@ namespace PMS.Areas.Dashboard.Controllers
                     AvailableRooms = totalRooms - occupiedRooms,
                     DirtyRooms = dirtyRooms,
                     NoShowReservations = noShowReservations,
-                    Tasks = tasks
+                    Tasks = tasks,
+                    Housekeepings = housekeepings
 
                 };
 
@@ -81,6 +84,11 @@ namespace PMS.Areas.Dashboard.Controllers
                 // Count of no show reservations
                 var noShowReservations = context.Reservations
                     .Count(r => DbFunctions.TruncateTime(r.CheckInDate) == today && r.ReservationStatus == "Dirty");
+                // Retrieve tasks for the notice board
+                var tasks = context.Tasks.ToList(); // Adjust the query as needed
+
+                // Retrieve tasks for the notice board
+                var housekeepings = context.Housekeepings.ToList(); // Adjust the query as needed
 
                 var reports = new
                 {
@@ -90,7 +98,9 @@ namespace PMS.Areas.Dashboard.Controllers
                     AvailableRooms = totalRooms - occupiedRooms,
                     DirtyRooms = dirtyRooms,
                     NoShowReservations = noShowReservations,
-                    
+                    Tasks = tasks,
+                    Housekeepings = housekeepings
+
                 };
 
                 return Json(reports, JsonRequestBehavior.AllowGet);
