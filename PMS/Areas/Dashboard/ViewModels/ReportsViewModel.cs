@@ -34,5 +34,6 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Content { get; set; }
         public DateTime CreatedAt { get; set; }
         public IEnumerable<Task> Tasks { get; set; }
+        public IEnumerable<Housekeeping> Housekeepings { get; set; }
     }
 }
