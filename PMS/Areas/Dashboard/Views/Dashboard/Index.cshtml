@@ -227,13 +227,19 @@
                     </div>
 
                     <div class="row g-4 mt-4">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
+                            <div class="dashboard-card">
+                                <h5>Current Date and Time</h5>
+                                <p id="current-date-time"></p> <!-- Initially blank -->
+                            </div>
+                        </div>
+                        <div class="col-md-4">
                             <div class="dashboard-card">
                                 <h5>Occupied Rooms</h5>
                                 <p>@Model.OccupiedRooms</p>
                             </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <div class="dashboard-card">
                                 <h5>No-Show Reservations</h5>
                                 <p>@Model.NoShowReservations</p>
@@ -270,7 +276,7 @@
                         </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>Housekeeping</h5>                            
+                                <h5>Housekeeping</h5>
                                 @if (Model.Housekeepings != null && Model.Housekeepings.Any())
                                 {
                                     <ul id="housekeeping" class="housekeeping-list">
@@ -303,12 +309,7 @@
                                 }
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="dashboard-card">
-                                <h5>Current Date and Time</h5>
-                                <p class="dashboard-card" id="current-date-time"></p> <!-- Initially blank -->
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             </div>
