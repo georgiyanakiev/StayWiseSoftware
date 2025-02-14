@@ -1,6 +1,18 @@
 ﻿@model PMS.Areas.Dashboard.ViewModels.AccommodationViewModels
-    
 
+<style>
+    footer {
+        background: #343a40;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        margin-top: auto;
+    }
+
+        footer p {
+            margin: 0;
+        }
+</style>
 <div class="row">
     <div class="col col-lg-12">
         <h2>Accommodations</h2>
@@ -50,7 +62,13 @@
     <div class="modal-dialog" role="document">
     </div>
 </div>
-
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>Contact Us: staywisesoftware@gmail.com | +359883376666</p>
+        <p>&copy; 2025. All rights reserved.</p>
+    </div>
+</footer>
 <script>
     $(".data-btn").click(function () {
         $.ajax({

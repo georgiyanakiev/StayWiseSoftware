@@ -3,7 +3,19 @@
     ViewBag.Title = "Index";
 }
 
+<style>
+    footer {
+        background: #343a40;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        margin-top: auto;
+    }
 
+        footer p {
+            margin: 0;
+        }
+</style>
 <div class="row">
     <div class="col col-lg-12">
         <h2>Accommodation Types</h2>
@@ -16,15 +28,15 @@
         <form>
             <div class="input-group">
                 <input type="text" name="SearchTerm" class="form-control" placeholder="Search" value="@Model.SearchTerm">
-                    <div class="input-group-append">
-                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i>Search</button>
-                        <a class="btn btn-outline-secondary" href="@Url.Action("Index", "AccommodationTypes")"><i class="fas fa-redo mr-1"></i>Reset</a>
-                        <button data-href="@Url.Action("Action", "AccommodationTypes")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus-circle mr-1"></i>Create</button>
-                    </div>
+                <div class="input-group-append">
+                    <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i>Search</button>
+                    <a class="btn btn-outline-secondary" href="@Url.Action("Index", "AccommodationTypes")"><i class="fas fa-redo mr-1"></i>Reset</a>
+                    <button data-href="@Url.Action("Action", "AccommodationTypes")" class="data-btn btn btn-outline-success" type="button" data-toggle="modal" data-target="#actionModal"><i class="fas fa-plus-circle mr-1"></i>Create</button>
                 </div>
+            </div>
         </form>
     </div>
-  </div>   
+</div>
 
 
 <div class="row">
@@ -39,18 +51,24 @@
 
 <div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
-      
+
     </div>
 </div>
-
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>Contact Us: staywisesoftware@gmail.com | +359883376666</p>
+        <p>&copy; 2025. All rights reserved.</p>
+    </div>
+</footer>
 <script>
     $(".data-btn").click(function () {
         $.ajax({
             url: $(this).attr("data-href"),
-          })
+        })
             .done(function (response) {
                 $("#actionModal  .modal-dialog").html(response);
             });
     });
-   
+
 </script>

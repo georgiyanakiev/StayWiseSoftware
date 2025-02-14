@@ -63,66 +63,90 @@
             footer p {
                 margin: 0;
             }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            flex: 1;
+        }
+
+        footer {
+            background: #343a40;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: auto;
+        }
+
+            footer p {
+                margin: 0;
+            }
     </style>
 </head>
 
 <body>
-    <div class="container">
-        <div class="dashboard-section">
-            <h2 class="mb-4 text-center">CSL Dashboard</h2>
-            <div class="row g-4">
-                <!-- Corporate Revenue Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>Sales Revenue</h5>
-                        <div class="donut-chart"></div>
-                        <p>$150,000</p>
+    <div class="wrapper">
+        <div class="container">
+            <div class="dashboard-section">
+                <h2 class="mb-4 text-center">CSL Dashboard</h2>
+                <div class="row g-4">
+                    <!-- Corporate Revenue Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Sales Revenue</h5>
+                            <div class="donut-chart"></div>
+                            <p>$150,000</p>
+                        </div>
+                    </div>
+                    <!-- Top Accommodation Performed Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Top Salesperson</h5>
+                            <p>Jane Smith</p>
+                            <p>Revenue: $40,000</p>
+                        </div>
+                    </div>
+                    <!-- Noticeboard Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Noticeboard</h5>
+                            <p>Team meeting on Jan 5</p>
+                            <p>End-of-quarter report due Jan 10</p>
+                        </div>
                     </div>
                 </div>
-                <!-- Top Accommodation Performed Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>Top Salesperson</h5>
-                        <p>Jane Smith</p>
-                        <p>Revenue: $40,000</p>
-                    </div>
-                </div>
-                <!-- Noticeboard Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>Noticeboard</h5>
-                        <p>Team meeting on Jan 5</p>
-                        <p>End-of-quarter report due Jan 10</p>
-                    </div>
-                </div>
-            </div>
 
-            <div class="row g-4 mt-4">
-                <!-- My Task Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>My Tasks</h5>
-                        <ul style="text-align: left; padding-left: 0; list-style: none;">
-                            <li>✔ Call Client A</li>
-                            <li>✔ Follow up on Proposal</li>
-                            <li>✘ Prepare Quarterly Report</li>
-                        </ul>
+                <div class="row g-4 mt-4">
+                    <!-- My Task Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>My Tasks</h5>
+                            <ul style="text-align: left; padding-left: 0; list-style: none;">
+                                <li>✔ Call Client A</li>
+                                <li>✔ Follow up on Proposal</li>
+                                <li>✘ Prepare Quarterly Report</li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-                <!-- Follow-Up Lead Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>Follow-Up Lead</h5>
-                        <p>Lead: Alice Johnson</p>
-                        <p>Status: In Progress</p>
+                    <!-- Follow-Up Lead Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>Follow-Up Lead</h5>
+                            <p>Lead: Alice Johnson</p>
+                            <p>Status: In Progress</p>
+                        </div>
                     </div>
-                </div>
-                <!-- My Notes Card -->
-                <div class="col-md-4">
-                    <div class="dashboard-card">
-                        <h5>My Notes</h5>
-                        <p>Call John regarding contract renewal</p>
-                        <p>Prepare presentation for next sales pitch</p>
+                    <!-- My Notes Card -->
+                    <div class="col-md-4">
+                        <div class="dashboard-card">
+                            <h5>My Notes</h5>
+                            <p>Call John regarding contract renewal</p>
+                            <p>Prepare presentation for next sales pitch</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -132,13 +156,15 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>Contact Us: csl-support@example.com | +123 456 7890</p>
-            <p>&copy; 2024 CSL Dashboard. All rights reserved.</p>
+            <p>Contact Us: staywisesoftware@gmail.com | +359883376666</p>
+            <p>&copy; 2025. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
+
 
 </html>
