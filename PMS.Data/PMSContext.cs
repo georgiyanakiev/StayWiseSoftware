@@ -11,7 +11,7 @@ namespace PMS.Data
 {
     public class PMSContext : IdentityDbContext
     {
-        private DbSet<Reservation> reservations;
+        private DbSet<Reservation>  reservations;
         public DbSet<User> User { get; set; }
         public IQueryable<Reservation> GetReservations()
         {
@@ -50,6 +50,7 @@ namespace PMS.Data
         public DbSet<ReservationPackagePicture> ReservationPackagePictures { get; set; }
         public DbSet<Reservation> Reservations { get; set; }      
         public DbSet<RoomType> RoomTypes { get; set; }
+        public DbSet<RoomStatus> RoomStatus { get; set; } 
         public DbSet<Package> Packages { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
         public DbSet<Housekeeping> Housekeepings { get; set; }

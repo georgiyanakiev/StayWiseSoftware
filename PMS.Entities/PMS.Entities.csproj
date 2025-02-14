@@ -243,6 +243,7 @@
     <Compile Include="Event.cs" />
     <Compile Include="Housekeeping.cs" />
     <Compile Include="DemoRequest.cs" />
+    <Compile Include="RoomStatus.cs" />
     <Compile Include="Task.cs" />
     <Compile Include="User .cs" />
     <Compile Include="ReservationPicture .cs" />

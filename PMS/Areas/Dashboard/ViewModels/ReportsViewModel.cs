@@ -4,6 +4,7 @@ using System.Linq;
 using PMS.Entities;
 using PMS.ViewModels;
 using System.Collections.Generic;
+using PMS.Areas.Dashboard.Controllers;
 
 namespace PMS.Areas.Dashboard.ViewModels
 {
@@ -28,6 +29,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int TodayCheckOuts { get; set; }
         public int AvailableRooms { get; set; }
         public int DirtyRooms { get; set; }
+        public string RoomStatus { get; set; }
         public int OccupiedRooms { get; set; }
         public int Bookings { get; set; }
         public int NoShowReservations { get; set; }
@@ -35,5 +37,7 @@ namespace PMS.Areas.Dashboard.ViewModels
         public DateTime CreatedAt { get; set; }
         public IEnumerable<Task> Tasks { get; set; }
         public IEnumerable<Housekeeping> Housekeepings { get; set; }
+        public int Count { get; set; }
     }
+
 }

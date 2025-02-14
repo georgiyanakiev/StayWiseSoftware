@@ -27,12 +27,12 @@ namespace PMS.Areas.Dashboard.ViewModels
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
         public int ID { get; set; }
-        public IEnumerable<Accommodation> Accommodations { get; set; }
         public int? AccommodationPackageID { get; set; }
         public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
-        public IEnumerable<Accommodation> Accommodation { get; set; }
+        public IEnumerable<Accommodation> Accommodations { get; set; }
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public int? AccommodationTypeID { get; set; }
+        public string RoomStatus { get; set; }
 
     }
 
@@ -69,5 +69,6 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int? AccommodationTypeID { get; set; }
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public string SearchTerm { get; set; }
-       }
+        public virtual RoomStatus RoomStatus { get; set; }
+    }
     }

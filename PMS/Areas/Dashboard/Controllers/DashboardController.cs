@@ -5,6 +5,7 @@ using PMS.Entities;
 using PMS.Services;
 using System.Web.Mvc;
 using System.Data.Entity;
+using System.Collections.Generic;
 using PMS.Areas.Dashboard.ViewModels;
 
 namespace PMS.Areas.Dashboard.Controllers
@@ -48,9 +49,9 @@ namespace PMS.Areas.Dashboard.Controllers
                     Adults = context.Reservations.Sum(r => r.Adults),
                     Children = context.Reservations.Sum(r => r.Children),
                     OccupiedRooms = occupiedRooms,
-                    AvailableRooms = totalRooms - occupiedRooms,
-                    DirtyRooms = dirtyRooms,
+                    AvailableRooms = totalRooms - occupiedRooms,                 
                     NoShowReservations = noShowReservations,
+                    DirtyRooms = dirtyRooms,
                     Tasks = tasks,
                     Housekeepings = housekeepings
 
@@ -78,7 +79,7 @@ namespace PMS.Areas.Dashboard.Controllers
                     .Distinct()
                     .Count(); // Count distinct booked rooms
 
-                // Count of dirty rooms
+                 // Count of dirty rooms (Assuming you have a property for room status)
                 var dirtyRooms = context.Reservations.Count(r => r.ReservationStatus == "Dirty");
 
                 // Count of no show reservations

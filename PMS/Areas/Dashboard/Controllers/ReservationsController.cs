@@ -6,6 +6,8 @@ using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
 using System.Web.Mvc;
+using System.Data.Entity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNet.Identity;
 using System.Collections.Generic;
 using PMS.Areas.Dashboard.ViewModels;
@@ -121,7 +123,7 @@ namespace PMS.Areas.Dashboard.Controllers
             model.SearchTerm = searchTerm;
             model.ReservationPackageID = reservationPackageID;
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
-            model.Accommodation = accommodationsService.GetAllAccommodations();
+            model.Accommodations = accommodationsService.GetAllAccommodations();
             model.AccommodationTypes = accommodationsTypeService.GetAllAccommodationTypes();
             model.AccommodationPackages = accommodationsPackageService.GetAllAccommodationPackages();
 
@@ -162,9 +164,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.PaymentMethod = reservation.PaymentMethod;
                 model.Email = reservation.Email;
                 model.PhoneNumber = reservation.PhoneNumber;
+                model.RoomStatus = reservation.RoomStatus;
                 model.AccommodationID = reservation.AccommodationID;
                 model.AccommodationTypeID = reservation.AccommodationTypeID;
-                model.AccommodationPackageID = (int)reservation.AccommodationPackageID;
+                model.AccommodationPackageID = reservation.AccommodationPackageID;
 
             }
 
@@ -176,6 +179,39 @@ namespace PMS.Areas.Dashboard.Controllers
             TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
             return PartialView("_Action", model);
         }
+
+        // ...
+
+        [HttpPost]
+        public ActionResult UpdateRoomStatus(int id, string roomStatus)
+        {
+            if (string.IsNullOrEmpty(roomStatus))
+            {
+                return Json(new { success = false, message = "Room status cannot be empty." });
+            }
+
+            using (var db = new PMSContext())
+            {
+                var reservation = db.Reservations.FirstOrDefault(r => r.ID == id);
+                if (reservation == null)
+                {
+                    return Json(new { success = false, message = "Reservation not found." });
+                }
+
+                var status = db.RoomStatus.FirstOrDefault(s => s.Name == roomStatus);
+                if (status == null)
+                {
+                    return Json(new { success = false, message = "Invalid room status selected." });
+                }
+
+                reservation.RoomStatus = status; // ✅ Assign the correct object
+                db.SaveChanges();
+
+                return Json(new { success = true, message = "Room status updated successfully." });
+            }
+        }
+
+
 
         private string GenerateReservationNumber()
         {
@@ -221,9 +257,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 reservation.PaymentMethod = model.PaymentMethod;
                 reservation.Email = model.Email;
                 reservation.PhoneNumber = model.PhoneNumber;
+                reservation.RoomStatus = model.RoomStatus;
                 reservation.AccommodationID = model.AccommodationID;
                 reservation.AccommodationTypeID = model.AccommodationTypeID;
-                reservation.AccommodationPackageID = (int)model.AccommodationPackageID;
+                reservation.AccommodationPackageID = model.AccommodationPackageID;
 
                 result = reservationsService.UpdateReservation(reservation);
             }
@@ -250,6 +287,7 @@ namespace PMS.Areas.Dashboard.Controllers
                     PaymentMethod = model.PaymentMethod,
                     Email = model.Email,
                     PhoneNumber = model.PhoneNumber,
+                    RoomStatus = model.RoomStatus,
                     AccommodationID = model.AccommodationID,
                     AccommodationTypeID = model.AccommodationTypeID,
                     AccommodationPackageID = model.AccommodationPackageID
