@@ -2,272 +2,272 @@
 
 @if (TempData["SuccessMessage"] != null)
 {
-<div class="alert alert-success" role="alert">
-    @TempData["SuccessMessage"]
-</div>
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
 }
 
 @if (TempData["ErrorMessage"] != null)
 {
-<div class="alert alert-danger" role="alert">
-    @TempData["ErrorMessage"]
-</div>
+    <div class="alert alert-danger" role="alert">
+        @TempData["ErrorMessage"]
+    </div>
 }
 
 
 
 @if (Model != null && Model.Reservations != null && Model.Reservations.Count() > 0)
 {
-<div class="table-responsive">
-    <table class="table table-bordered table-hover table-striped text-center">
-        <thead class="thead-dark">
-            <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Description</th>
-                <th scope="col">Check-In Date</th>
-                <th scope="col">Check-Out Date</th>
-                <th scope="col">Reservation Number</th>
-                <th scope="col">Account</th>
-                <th scope="col">Length Of Stay</th>
-                <th scope="col">Fee Per Night</th>
-                <th scope="col">Adults</th>
-                <th scope="col">Children</th>
-                <th scope="col">Source</th>
-                <th scope="col">Total Amount</th>
-                <th scope="col">Payment Method</th>
-                <th scope="col">Email</th>
-                <th scope="col">Phone Number</th>
-                <th scope="col">Room Number</th>
-                <th scope="col">Room Type</th>
-                <th scope="col">Room Package</th>
-                <th scope="col">Reservation Status</th>
-                <th scope="col">Reservation Package</th>
-                <th scope="col">Room Status</th>
-                <th scope="col">Edit</th>
-                <th scope="col">Print Invoice</th>
-                <th scope="col">Check-Out</th>
-            </tr>
-        </thead>
-        <tbody>
-
-            @foreach (var reservation in Model.Reservations)
-            {
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped text-center">
+            <thead class="thead-dark">
                 <tr>
-                    <td>
-                        <a href="#" class="reservation-link" data-id="@reservation.ID" data-name="@reservation.Name" data-description="@reservation.Description" data-checkin="@reservation.CheckInDate" data-checkout="@reservation.CheckOutDate" data-reservationnumber="@reservation.ReservationNumber" data-account="@reservation.Account" data-lengthofstay="@reservation.LengthOfStay" data-feepernight="@reservation.FeePerNight" data-adults="@reservation.Adults" data-children="@reservation.Children" data-source="@reservation.Source" data-totalamount="@reservation.TotalAmount" data-paymentmethod="@reservation.PaymentMethod" data-email="@reservation.Email" data-phonenumber="@reservation.PhoneNumber" data-roomnumber="@if (reservation.Accommodation != null) { @reservation.Accommodation.Name }">
-                            @reservation.Name
-                        </a>
-                    </td>
-                    <td>
-                        @reservation.Description
-                    </td>
-                    <td>
-                        @reservation.CheckInDate
-                    </td>
-                    <td>
-                        @reservation.CheckOutDate
-                    </td>
-                    <td>
-                        @reservation.ReservationNumber
-                    </td>
-                    <td>
-                        @reservation.Account
-                    </td>
-                    <td>
-                        @reservation.LengthOfStay
-                    </td>
-                    <td>
-                        @reservation.FeePerNight $
-                    </td>
-                    <td>
-                        @reservation.Adults
-                    </td>
-                    <td>
-                        @reservation.Children
-                    </td>
-                    <td>
-                        @reservation.Source
-                    </td>
-                    <td>
-                        @reservation.TotalAmount $
-                    </td>
-                    <td>
-                        @reservation.PaymentMethod
-                    </td>
-                    <td>
-                        @reservation.Email
-                    </td>
-                    <td>
-                        @reservation.PhoneNumber
-                    </td>
-                    <td>
-                        <select class="form-control accommodation-dropdown" name="AccommodationID" data-id="@reservation.ID">
-                            @if (Model.Accommodations != null && Model.Accommodations.Any())
-                            {
-                                foreach (var accommodation in Model.Accommodations)
-                                {
-                                    <option value="@accommodation.ID" @(reservation.AccommodationID == accommodation.ID ? "selected" : "")>
-                                        @accommodation.Name
-                                    </option>
-                                }
-                            }
-                        </select>
-                    </td>
-                    <td>
-                        <select class="form-control accommodationType-dropdown" name="AccommodationTypesID" data-id="@reservation.ID">
-                            @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
-                            {
-                                foreach (var accommodationType in Model.AccommodationTypes)
-                                {
-                                    <option value="@accommodationType.ID" @(accommodationType.ID == accommodationType.ID ? "selected" : "")>
-                                        @accommodationType.Name
-                                    </option>
-                                }
-                            }
-                        </select>
-                    </td>
-                    <td>
-                        <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID">
-                            @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
-                            {
-                                foreach (var accommodationPackage in Model.AccommodationPackages)
-                                {
-                                    <option value="@accommodationPackage.ID" @(accommodationPackage.ID == accommodationPackage.ID ? "selected" : "")>
-                                        @accommodationPackage.Name
-                                    </option>
-                                }
-                            }
-                        </select>
-                    </td>
-
-                    <td>
-                        @if (reservation.ReservationStatus == "Checked-Out")
-                        {
-                            <span class="badge badge-success">Checked-Out</span>
-                        }
-                        else
-                        {
-                            <span class="badge badge-primary">@reservation.ReservationStatus</span>
-                        }
-                    </td>
-                    <td>
-                        <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID">
-                            @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
-                            {
-                                foreach (var reservationPackage in Model.ReservationPackages)
-                                {
-                                    <option value="@reservationPackage.ID" @(reservationPackage.ID == reservationPackage.ID ? "selected" : "")>
-                                        @reservationPackage.Name
-                                    </option>
-                                }
-                            }
-                        </select>
-                    </td>
-                    <td>
-                        <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID">
-                            <option value="Dirty Room" @(reservation.RoomStatus?.Name == "Dirty Room" ? "selected" : "")>Dirty Room</option>
-                            <option value="Occupied Room" @(reservation.RoomStatus?.Name == "Occupied Room" ? "selected" : "")>Occupied Room</option>
-                            <option value="Clean Room" @(reservation.RoomStatus?.Name == "Clean Room" ? "selected" : "")>Clean Room</option>
-                            <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option> <!-- Example additional status -->
-                            <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option> <!-- Example additional status -->
-                        </select>
-                    </td>
-                    <td>
-                        <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
-                    </td>
-                    <td>
-                        <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
-                           class="btn btn-secondary action-button">
-                            <i class="fas fa-file-invoice mr-1"></i> Print Invoice
-                        </a>
-                    </td>
-                    <td>
-                        @if (reservation.ReservationStatus == "Checked-Out")
-                        {
-                            <button class="btn btn-outline-success btn-sm disabled">
-                                <i class="fas fa-check-circle mr-1"></i> Checked-Out
-                            </button>
-                        }
-                        else
-                        {
-                            <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
-                               class="btn btn-danger btn-sm action-button check-out-btn"
-                               onclick="markCheckedOut(this, event)">
-                                <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
-                            </a>
-                        }
-                    </td>
+                    <th scope="col">Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Check-In Date</th>
+                    <th scope="col">Check-Out Date</th>
+                    <th scope="col">Reservation Number</th>
+                    <th scope="col">Account</th>
+                    <th scope="col">Length Of Stay</th>
+                    <th scope="col">Fee Per Night</th>
+                    <th scope="col">Adults</th>
+                    <th scope="col">Children</th>
+                    <th scope="col">Source</th>
+                    <th scope="col">Total Amount</th>
+                    <th scope="col">Payment Method</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Phone Number</th>
+                    <th scope="col">Room Number</th>
+                    <th scope="col">Room Type</th>
+                    <th scope="col">Room Package</th>
+                    <th scope="col">Reservation Status</th>
+                    <th scope="col">Reservation Package</th>
+                    <th scope="col">Room Status</th>
+                    <th scope="col">Edit</th>
+                    <th scope="col">Print Invoice</th>
+                    <th scope="col">Check-Out</th>
                 </tr>
-            }
-        </tbody>
-    </table>
-    <div class="modal fade" id="reservationModal" tabindex="-1" role="dialog" aria-labelledby="reservationModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="reservationModalLabel">Reservation Details</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div id="reservationDetails"></div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </thead>
+            <tbody>
+
+                @foreach (var reservation in Model.Reservations)
+                {
+                    <tr>
+                        <td>
+                            <a href="#" class="reservation-link" data-id="@reservation.ID" data-name="@reservation.Name" data-description="@reservation.Description" data-checkin="@reservation.CheckInDate" data-checkout="@reservation.CheckOutDate" data-reservationnumber="@reservation.ReservationNumber" data-account="@reservation.Account" data-lengthofstay="@reservation.LengthOfStay" data-feepernight="@reservation.FeePerNight" data-adults="@reservation.Adults" data-children="@reservation.Children" data-source="@reservation.Source" data-totalamount="@reservation.TotalAmount" data-paymentmethod="@reservation.PaymentMethod" data-email="@reservation.Email" data-phonenumber="@reservation.PhoneNumber" data-roomnumber="@if (reservation.Accommodation != null) { @reservation.Accommodation.Name }">
+                                @reservation.Name
+                            </a>
+                        </td>
+                        <td>
+                            @reservation.Description
+                        </td>
+                        <td>
+                            @reservation.CheckInDate
+                        </td>
+                        <td>
+                            @reservation.CheckOutDate
+                        </td>
+                        <td>
+                            @reservation.ReservationNumber
+                        </td>
+                        <td>
+                            @reservation.Account
+                        </td>
+                        <td>
+                            @reservation.LengthOfStay
+                        </td>
+                        <td>
+                            @reservation.FeePerNight $
+                        </td>
+                        <td>
+                            @reservation.Adults
+                        </td>
+                        <td>
+                            @reservation.Children
+                        </td>
+                        <td>
+                            @reservation.Source
+                        </td>
+                        <td>
+                            @reservation.TotalAmount $
+                        </td>
+                        <td>
+                            @reservation.PaymentMethod
+                        </td>
+                        <td>
+                            @reservation.Email
+                        </td>
+                        <td>
+                            @reservation.PhoneNumber
+                        </td>
+                        <td>
+                            <select class="form-control accommodation-dropdown" name="AccommodationID" data-id="@reservation.ID">
+                                @if (Model.Accommodations != null && Model.Accommodations.Any())
+                                {
+                                    foreach (var accommodation in Model.Accommodations)
+                                    {
+                                        <option value="@accommodation.ID" @(reservation.AccommodationID == accommodation.ID ? "selected" : "")>
+                                            @accommodation.Name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <select class="form-control accommodationType-dropdown" name="AccommodationTypesID" data-id="@reservation.ID">
+                                @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
+                                {
+                                    foreach (var accommodationType in Model.AccommodationTypes)
+                                    {
+                                        <option value="@accommodationType.ID" @(accommodationType.ID == accommodationType.ID ? "selected" : "")>
+                                            @accommodationType.Name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID">
+                                @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
+                                {
+                                    foreach (var accommodationPackage in Model.AccommodationPackages)
+                                    {
+                                        <option value="@accommodationPackage.ID" @(accommodationPackage.ID == accommodationPackage.ID ? "selected" : "")>
+                                            @accommodationPackage.Name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+
+                        <td>
+                            @if (reservation.ReservationStatus == "Checked-Out")
+                            {
+                                <span class="badge badge-success">Checked-Out</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">@reservation.ReservationStatus</span>
+                            }
+                        </td>
+                        <td>
+                            <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID">
+                                @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
+                                {
+                                    foreach (var reservationPackage in Model.ReservationPackages)
+                                    {
+                                        <option value="@reservationPackage.ID" @(reservationPackage.ID == reservationPackage.ID ? "selected" : "")>
+                                            @reservationPackage.Name
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID">
+                                <option value="Dirty Room" @(reservation.RoomStatus?.Name == "Dirty Room" ? "selected" : "")>Dirty Room</option>
+                                <option value="Occupied Room" @(reservation.RoomStatus?.Name == "Occupied Room" ? "selected" : "")>Occupied Room</option>
+                                <option value="Clean Room" @(reservation.RoomStatus?.Name == "Clean Room" ? "selected" : "")>Clean Room</option>
+                                <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option> <!-- Example additional status -->
+                                <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option> <!-- Example additional status -->
+                            </select>
+                        </td>
+                        <td>
+                            <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
+                               class="btn btn-secondary action-button">
+                                <i class="fas fa-file-invoice mr-1"></i> Print Invoice
+                            </a>
+                        </td>
+                        <td>
+                            @if (reservation.ReservationStatus == "Checked-Out")
+                            {
+                                <button class="btn btn-outline-success btn-sm disabled">
+                                    <i class="fas fa-check-circle mr-1"></i> Checked-Out
+                                </button>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
+                                   class="btn btn-danger btn-sm action-button check-out-btn"
+                                   onclick="markCheckedOut(this, event)">
+                                    <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="modal fade" id="reservationModal" tabindex="-1" role="dialog" aria-labelledby="reservationModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="reservationModalLabel">Reservation Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="reservationDetails"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-</div>
+    </div>
     if (Model.Pager.EndPage > 1)
     {
-<nav>
-    <ul class="pagination">
-        @if (Model.Pager.CurrentPage > 1)
+        <nav>
+            <ul class="pagination">
+                @if (Model.Pager.CurrentPage > 1)
                 {
-        <li class="page-item">
-            <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID }))">
-                <i class="fas fa-angle-double-left"></i>
-            </a>
-        </li>
-        <li class="page-item">
-            <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                <i class="fas fa-angle-left"></i>
-            </a>
-        </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID }))">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
                 }
 
-        @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
+                @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
                 {
-        <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
-            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = page, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">@page</a>
-        </li>
+                    <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = page, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">@page</a>
+                    </li>
                 }
 
-        @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
+                @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
                 {
-        <li class="page-item">
-            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                <i class="fas fa-angle-right"></i>
-            </a>
-        </li>
-        <li class="page-item">
-            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                <i class="fas fa-angle-double-right"></i>
-            </a>
-        </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
                 }
-    </ul>
-</nav>
+            </ul>
+        </nav>
     }
 }
 else
 {
-<div class="alert alert-warning" role="alert">
-    Sorry! No records exist.
-</div>
+    <div class="alert alert-warning" role="alert">
+        Sorry! No records exist.
+    </div>
 }
 
 <style>
@@ -339,8 +339,14 @@ else
     }
 </style>
 
+<!-- jQuery (must be before Bootstrap JS) -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Bootstrap 4 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
+
     function markCheckedOut(button, event) {
         // Prevent the default action to handle UI update
         event.preventDefault();
@@ -396,56 +402,44 @@ else
         });
     });
 
-    $(document).on('click', '.reservation-link', function (e) {
-        e.preventDefault();
+    $(function () {
+        $('.reservation-link').click(function (e) {
+            e.preventDefault();
 
-        // Retrieve data from the clicked link
-        const reservationDetails = `
-            <strong>Name:</strong> ${$(this).data('name')}<br>
-            <strong>Description:</strong> ${$(this).data('description')}<br>
-            <strong>Check-In Date:</strong> ${$(this).data('checkin')}<br>
-            <strong>Check-Out Date:</strong> ${$(this).data('checkout')}<br>
-            <strong>Reservation Number:</strong> ${$(this).data('reservationnumber')}<br>
-            <strong>Account:</strong> ${$(this).data('account')}<br>
-            <strong>Length Of Stay:</strong> ${$(this).data('lengthofstay')}<br>
-            <strong>Fee Per Night:</strong> $${$(this).data('feepernight')}<br>
-            <strong>Adults:</strong> ${$(this).data('adults')}<br>
-            <strong>Children:</strong> ${$(this).data('children')}<br>
-            <strong>Source:</strong> ${$(this).data('source')}<br>
-            <strong>Total Amount:</strong> $${$(this).data('totalamount')}<br>
-            <strong>Payment Method:</strong> ${$(this).data('paymentmethod')}<br>
-            <strong>Email:</strong> ${$(this).data('email')}<br>
-            <strong>Phone Number:</strong> ${$(this).data('phonenumber')}<br>
-            <strong>Room Number:</strong> ${$(this).data('roomnumber')}<br>
+            console.log($(this).data()); // Debugging step
+
+            const reservationDetails = `
+            <strong>Name:</strong> ${$(this).data('name') || 'N/A'}<br>
+            <strong>Description:</strong> ${$(this).data('description') || 'N/A'}<br>
+            <strong>Check-In Date:</strong> ${$(this).data('checkin') || 'N/A'}<br>
+            <strong>Check-Out Date:</strong> ${$(this).data('checkout') || 'N/A'}<br>
+            <strong>Reservation Number:</strong> ${$(this).data('reservationnumber') || 'N/A'}<br>
+            <strong>Account:</strong> ${$(this).data('account') || 'N/A'}<br>
+            <strong>Length Of Stay:</strong> ${$(this).data('lengthofstay') || 'N/A'}<br>
+            <strong>Fee Per Night:</strong> $${$(this).data('feepernight') || '0'}<br>
+            <strong>Adults:</strong> ${$(this).data('adults') || '0'}<br>
+            <strong>Children:</strong> ${$(this).data('children') || '0'}<br>
+            <strong>Source:</strong> ${$(this).data('source') || 'N/A'}<br>
+            <strong>Total Amount:</strong> $${$(this).data('totalamount') || '0'}<br>
+            <strong>Payment Method:</strong> ${$(this).data('paymentmethod') || 'N/A'}<br>
+            <strong>Email:</strong> ${$(this).data('email') || 'N/A'}<br>
+            <strong>Phone Number:</strong> ${$(this).data('phonenumber') || 'N/A'}<br>
+            <strong>Room Number:</strong> ${$(this).data('roomnumber') || 'N/A'}<br>
         `;
 
-        // Populate the modal body
-        $('#reservationDetails').html(reservationDetails);
-
-        // Show the modal
-        $('#reservationModal').modal('show');
+            $('#reservationDetails').html(reservationDetails);
+            $('#reservationModal').modal('show');
+        });
     });
+
 
     // Auto-generate reservation number if empty
     if ($("input[name='ReservationNumber']").val().trim() === '') {
         $("input[name='ReservationNumber']").val('RES' + Date.now());
     }
 
-    $(document).on("change", ".room-status-dropdown", function () {
-        let reservationId = $(this).data("id");
-        let newStatus = $(this).val();
-
-        $.ajax({
-            url: "/Reservation/UpdateRoomStatus",
-            type: "POST",
-            data: { id: reservationId, status: newStatus },
-            success: function (response) {
-                alert("Room status updated successfully!");
-            },
-            error: function () {
-                alert("Failed to update room status.");
-            }
-        });
+    $(document).on('click', '[data-dismiss="modal"]', function () {
+        $('#reservationModal').modal('hide');
     });
 
 
