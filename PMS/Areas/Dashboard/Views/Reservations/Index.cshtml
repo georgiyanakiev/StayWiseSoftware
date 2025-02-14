@@ -1,5 +1,19 @@
 ﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 
+
+<style>
+    footer {
+        background: #343a40;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        margin-top: auto;
+    }
+
+        footer p {
+            margin: 0;
+        }
+</style>
 <div class="row">
     <div class="col col-lg-12">
         <h2>Reservation</h2>
@@ -15,17 +29,17 @@
 
                 @if (Model.ReservationPackages != null && Model.ReservationPackages.Count() > 0)
                 {
-                <select name="ReservationPackageID" class="form-control">
-                    <option value="0">
-                        Select Reservation Package
-                    </option>
-                    @foreach (var reservationPackage in Model.ReservationPackages)
+                    <select name="ReservationPackageID" class="form-control">
+                        <option value="0">
+                            Select Reservation Package
+                        </option>
+                        @foreach (var reservationPackage in Model.ReservationPackages)
                         {
-                    <option value="@reservationPackage.ID" @(reservationPackage.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
-                        @reservationPackage.Name
-                    </option>
+                            <option value="@reservationPackage.ID" @(reservationPackage.ID == Model.ReservationPackageID ? "selected" : string.Empty)>
+                                @reservationPackage.Name
+                            </option>
                         }
-                </select>
+                    </select>
                 }
                 <div class="input-group-append">
                     <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search mr-1"></i> Search</button>
@@ -49,7 +63,13 @@
     <div class="modal-dialog" role="document">
     </div>
 </div>
-
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>Contact Us: staywisesoftware@gmail.com | +359883376666</p>
+        <p>&copy; 2025. All rights reserved.</p>
+    </div>
+</footer>
 <script>
     $(".data-btn").click(function () {
         $.ajax({

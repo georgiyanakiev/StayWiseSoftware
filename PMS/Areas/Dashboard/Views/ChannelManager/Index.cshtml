@@ -15,6 +15,18 @@
             margin: 15px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
+
+        footer {
+            background: #343a40;
+            color: #fff;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -48,71 +60,79 @@
     </div>
 
     <script>
-    let channels = []; // Array to store channels
-    let editIndex = -1; // To track the index of the channel being edited
+        let channels = []; // Array to store channels
+        let editIndex = -1; // To track the index of the channel being edited
 
-    // Function to render channels
-    function renderChannels() {
-        const channelsList = document.getElementById('channelsList');
-        channelsList.innerHTML = ''; // Clear the current list
-        channels.forEach((channel, index) => {
-            const col = document.createElement('div');
-            col.className = 'col-md-4';
-            col.innerHTML = `
-                <div class="card">
-                    <div class="card-body">
-                        <h5 class="card-title">${channel.name}</h5>
-                        <h6 class="card-subtitle mb-2 text-muted">Type: ${channel.type}</h6>
-                        <p class="card-text">${channel.description}</p>
-                        <button class="btn btn-warning" onclick="editChannel(${index})">Edit</button>
-                        <button class="btn btn-danger" onclick="deleteChannel(${index})">Delete</button>
+        // Function to render channels
+        function renderChannels() {
+            const channelsList = document.getElementById('channelsList');
+            channelsList.innerHTML = ''; // Clear the current list
+            channels.forEach((channel, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-md-4';
+                col.innerHTML = `
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">${channel.name}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Type: ${channel.type}</h6>
+                            <p class="card-text">${channel.description}</p>
+                            <button class="btn btn-warning" onclick="editChannel(${index})">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteChannel(${index})">Delete</button>
+                        </div>
                     </div>
-                </div>
-            `;
-            channelsList.appendChild(col);
-        });
-    }
-
-    // Function to handle form submission
-    document.getElementById('channelForm').onsubmit = function (event) {
-        event.preventDefault(); // Prevent form submission
-
-        const name = document.getElementById('channelName').value;
-        const type = document.getElementById('channelType').value;
-        const description = document.getElementById('channelDescription').value;
-
-        if (editIndex === -1) {
-            // Create new channel
-            channels.push({ name, type, description });
-        } else {
-            // Update existing channel
-            channels[editIndex] = { name, type, description };
-            editIndex = -1; // Reset edit index
+                `;
+                channelsList.appendChild(col);
+            });
         }
 
-        // Clear form fields
-        document.getElementById('channelForm').reset();
-        renderChannels(); // Re-render the channels list
-    };
+        // Function to handle form submission
+        document.getElementById('channelForm').onsubmit = function (event) {
+            event.preventDefault(); // Prevent form submission
 
-    // Function to edit a channel
-    function editChannel(index) {
-        editIndex = index;
-        const channel = channels[index];
-        document.getElementById('channelName').value = channel.name;
-        document.getElementById('channelType').value = channel.type;
-        document.getElementById('channelDescription').value = channel.description;
-    }
+            const name = document.getElementById('channelName').value;
+            const type = document.getElementById('channelType').value;
+            const description = document.getElementById('channelDescription').value;
 
-    // Function to delete a channel
-    function deleteChannel(index) {
-        channels.splice(index, 1); // Remove the channel from the array
-        renderChannels(); // Re-render the channels list
-    }
+            if (editIndex === -1) {
+                // Create new channel
+                channels.push({ name, type, description });
+            } else {
+                // Update existing channel
+                channels[editIndex] = { name, type, description };
+                editIndex = -1; // Reset edit index
+            }
+
+            // Clear form fields
+            document.getElementById('channelForm').reset();
+            renderChannels(); // Re-render the channels list
+        };
+
+        // Function to edit a channel
+        function editChannel(index) {
+            editIndex = index;
+            const channel = channels[index];
+            document.getElementById('channelName').value = channel.name;
+            document.getElementById('channelType').value = channel.type;
+            document.getElementById('channelDescription').value = channel.description;
+        }
+
+        // Function to delete a channel
+        function deleteChannel(index) {
+            channels.splice(index, 1); // Remove the channel from the array
+            renderChannels(); // Re-render the channels list
+        }
     </script>
 
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Contact Us: staywisesoftware@gmail.com | +359883376666</p>
+            <p>&copy; 2025. All rights reserved.</p>
+        </div>
+    </footer>
 </body>
 </html>
 
