@@ -15,6 +15,7 @@
 }
 
 
+
 @if (Model != null && Model.Reservations != null && Model.Reservations.Count() > 0)
 {
 <div class="table-responsive">
@@ -41,6 +42,7 @@
                 <th scope="col">Room Package</th>
                 <th scope="col">Reservation Status</th>
                 <th scope="col">Reservation Package</th>
+                <th scope="col">Room Status</th>
                 <th scope="col">Edit</th>
                 <th scope="col">Print Invoice</th>
                 <th scope="col">Check-Out</th>
@@ -99,23 +101,45 @@
                         @reservation.PhoneNumber
                     </td>
                     <td>
-                        @if (reservation.Accommodation != null)
-                        {
-                            @reservation.Accommodation.Name
-                        }
+                        <select class="form-control accommodation-dropdown" name="AccommodationID" data-id="@reservation.ID">
+                            @if (Model.Accommodations != null && Model.Accommodations.Any())
+                            {
+                                foreach (var accommodation in Model.Accommodations)
+                                {
+                                    <option value="@accommodation.ID" @(reservation.AccommodationID == accommodation.ID ? "selected" : "")>
+                                        @accommodation.Name
+                                    </option>
+                                }
+                            }
+                        </select>
                     </td>
                     <td>
-                        @if (reservation.AccommodationType != null)
-                        {
-                            @reservation.AccommodationType.Name
-                        }
+                        <select class="form-control accommodationType-dropdown" name="AccommodationTypesID" data-id="@reservation.ID">
+                            @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
+                            {
+                                foreach (var accommodationType in Model.AccommodationTypes)
+                                {
+                                    <option value="@accommodationType.ID" @(accommodationType.ID == accommodationType.ID ? "selected" : "")>
+                                        @accommodationType.Name
+                                    </option>
+                                }
+                            }
+                        </select>
                     </td>
                     <td>
-                        @if (reservation.AccommodationPackage != null)
-                        {
-                            @reservation.AccommodationPackage.Name
-                        }
+                        <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID">
+                            @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
+                            {
+                                foreach (var accommodationPackage in Model.AccommodationPackages)
+                                {
+                                    <option value="@accommodationPackage.ID" @(accommodationPackage.ID == accommodationPackage.ID ? "selected" : "")>
+                                        @accommodationPackage.Name
+                                    </option>
+                                }
+                            }
+                        </select>
                     </td>
+
                     <td>
                         @if (reservation.ReservationStatus == "Checked-Out")
                         {
@@ -127,10 +151,26 @@
                         }
                     </td>
                     <td>
-                        @if (reservation.ReservationPackage != null)
-                        {
-                            @reservation.ReservationPackage.Name
-                        }
+                        <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID">
+                            @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
+                            {
+                                foreach (var reservationPackage in Model.ReservationPackages)
+                                {
+                                    <option value="@reservationPackage.ID" @(reservationPackage.ID == reservationPackage.ID ? "selected" : "")>
+                                        @reservationPackage.Name
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID">
+                            <option value="Dirty Room" @(reservation.RoomStatus?.Name == "Dirty Room" ? "selected" : "")>Dirty Room</option>
+                            <option value="Occupied Room" @(reservation.RoomStatus?.Name == "Occupied Room" ? "selected" : "")>Occupied Room</option>
+                            <option value="Clean Room" @(reservation.RoomStatus?.Name == "Clean Room" ? "selected" : "")>Clean Room</option>
+                            <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option> <!-- Example additional status -->
+                            <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option> <!-- Example additional status -->
+                        </select>
                     </td>
                     <td>
                         <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
@@ -299,6 +339,7 @@ else
     }
 </style>
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
     function markCheckedOut(button, event) {
         // Prevent the default action to handle UI update
@@ -389,5 +430,23 @@ else
     if ($("input[name='ReservationNumber']").val().trim() === '') {
         $("input[name='ReservationNumber']").val('RES' + Date.now());
     }
+
+    $(document).on("change", ".room-status-dropdown", function () {
+        let reservationId = $(this).data("id");
+        let newStatus = $(this).val();
+
+        $.ajax({
+            url: "/Reservation/UpdateRoomStatus",
+            type: "POST",
+            data: { id: reservationId, status: newStatus },
+            success: function (response) {
+                alert("Room status updated successfully!");
+            },
+            error: function () {
+                alert("Failed to update room status.");
+            }
+        });
+    });
+
 
 </script>
