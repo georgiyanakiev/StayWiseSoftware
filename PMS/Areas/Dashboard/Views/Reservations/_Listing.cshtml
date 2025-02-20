@@ -162,7 +162,8 @@
                             @reservation.PhoneNumber
                         </td>
                         <td>
-                            <select class="form-control accommodation-dropdown" name="AccommodationID" data-id="@reservation.ID">
+                            <select class="form-control accommodation-dropdown" name="AccommodationID"
+                                    data-id="@reservation.ID" onchange="assignRoom(this)">
                                 @if (Model.Accommodations != null && Model.Accommodations.Any())
                                 {
                                     foreach (var accommodation in Model.Accommodations)
@@ -568,6 +569,30 @@ else
         showingCheckedIn = !showingCheckedIn;
     }
 
-   
+    function assignRoom(selectElement) {
+        const reservationId = selectElement.getAttribute("data-id");
+        const accommodationId = selectElement.value;
+
+        fetch('/Reservations/AssignRoom', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ ReservationId: reservationId, AccommodationId: accommodationId })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room assigned successfully!");
+                } else {
+                    alert("Failed to assign room: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room.");
+            });
+    }
+
 
 </script>

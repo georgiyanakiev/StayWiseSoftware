@@ -1,13 +1,16 @@
 ﻿using System;
 using PMS.Data;
+using System.IO;
 using System.Web;
 using System.Linq;
 using PMS.Entities;
 using PMS.Services;
 using PMS.ViewModels;
 using System.Web.Mvc;
+using Newtonsoft.Json;
 using System.Data.Entity;
 using Microsoft.AspNetCore.Mvc;
+using System.Web.Configuration;
 using Microsoft.AspNet.Identity;
 using System.Collections.Generic;
 using PMS.Areas.Dashboard.ViewModels;
@@ -406,5 +409,42 @@ namespace PMS.Areas.Dashboard.Controllers
             return RedirectToAction("Index", "Home", new { area = "" });
 
         }
+
+        [HttpPost]
+        public JsonResult AssignRoom()
+        {
+            try
+            {
+                // Read the request body
+                using (var reader = new StreamReader(Request.InputStream))
+                {
+                    var requestBody = reader.ReadToEnd();
+                    var model = JsonConvert.DeserializeObject<AssignRoomModel>(requestBody);
+
+                    if (model == null || model.ReservationId <= 0 || model.AccommodationId <= 0)
+                    {
+                        return Json(new { success = false, message = "Invalid data received." });
+                    }
+
+                    using (var context = new PMSContext())
+                    {
+                        var reservation = context.Reservations.FirstOrDefault(r => r.ID == model.ReservationId);
+                        if (reservation != null)
+                        {
+                            reservation.AccommodationID = model.AccommodationId; // Assign new room
+                            context.SaveChanges(); // Save changes to database
+
+                            return Json(new { success = true });
+                        }
+                        return Json(new { success = false, message = "Reservation not found." });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
     }
 }
