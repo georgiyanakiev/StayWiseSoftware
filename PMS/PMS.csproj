@@ -351,6 +351,7 @@
     <Compile Include="Areas\Dashboard\Controllers\AccommodationPackagesController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationsController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\AccommodationTypesController.cs" />
+    <Compile Include="Areas\Dashboard\ViewModels\AssignRoomModel.cs" />
     <Compile Include="Areas\Dashboard\Controllers\SubscribeController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\TryitController.cs" />
     <Compile Include="Areas\Dashboard\Controllers\BookADemoControllerr.cs" />
@@ -2736,7 +2737,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
