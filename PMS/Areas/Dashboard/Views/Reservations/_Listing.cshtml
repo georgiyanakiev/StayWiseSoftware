@@ -14,6 +14,67 @@
     </div>
 }
 
+<style>
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 60px; /* Width of the toggle switch */
+        height: 34px; /* Height of the toggle switch */
+    }
+
+        .switch input {
+            opacity: 0; /* Hide the checkbox */
+            width: 0;
+            height: 0;
+        }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc; /* Gray background */
+        transition: .4s; /* Transition effect */
+        border-radius: 34px; /* Rounded corners */
+    }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px; /* Height of the toggle circle */
+            width: 26px; /* Width of the toggle circle */
+            left: 4px; /* Initial position of the circle */
+            bottom: 4px; /* Align to the bottom */
+            background-color: white; /* Circle color */
+            transition: .4s; /* Transition effect */
+            border-radius: 50%; /* Make it circular */
+        }
+
+    input:checked + .slider {
+        background-color: #4cd964; /* Green background when checked */
+    }
+
+        input:checked + .slider:before {
+            transform: translateX(26px); /* Move circle to the right when checked */
+        }
+
+    .button-text {
+        display: inline-block;
+        vertical-align: middle; /* Align text vertically */
+        margin-left: 10px; /* Spacing between toggle and text */
+        color: #333; /* Text color */
+        font-size: 14px; /* Font size */
+    }
+
+</style>
+
+<label class="switch">
+    <input type="checkbox" id="filterCheckInBtn" onclick="filterCheckedInReservations(this)">
+    <span class="slider"></span>
+    <span class="button-text"> Show</span>
+</label>
 
 
 @if (Model != null && Model.Reservations != null && Model.Reservations.Count() > 0)
@@ -442,5 +503,71 @@ else
         $('#reservationModal').modal('hide');
     });
 
+    let showingCheckedIn = false; // State to track whether we're showing checked-in reservations
+
+    function filterCheckedInReservations(checkbox) {
+        const buttonText = document.querySelector('.button-text');
+        // Get the current date
+        const currentDate = new Date().toISOString().split('T')[0];
+
+        // Get all rows in the table and convert NodeList to an array for filtering
+        const rows = Array.from(document.querySelectorAll('table tbody tr'));
+
+        if (checkbox.checked) {
+            // Filter rows to get only checked-in reservations
+            const checkedInRows = rows.filter(row => {
+                const checkOutDate = row.querySelector('td:nth-child(4)').textContent.trim(); // Check-Out Date column
+                return new Date(checkOutDate) >= new Date(currentDate);
+            });
+
+            // Clear the table body before displaying filtered rows
+            const tableBody = document.querySelector('table tbody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            // Sort the checked-in rows
+            checkedInRows.sort((a, b) => {
+                const aCheckInDate = new Date(a.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
+                const bCheckInDate = new Date(b.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
+                return aCheckInDate - bCheckInDate; // Ascending order
+            });
+
+            // Append filtered and sorted rows back to the table body
+            checkedInRows.forEach(row => {
+                tableBody.appendChild(row);
+                row.style.display = ''; // Ensure the row is visible
+            });
+
+            // Update pagination for checked-in reservations
+            const reservationsPerPage = 10; // Define number of reservations per page
+            const totalCheckedIn = checkedInRows.length;
+            handlePagination(totalCheckedIn, reservationsPerPage);
+
+            // Update button text
+            buttonText.textContent = 'Show All Reservations';
+        } else {
+            // If not showing checked-in reservations, show all reservations
+            const tableBody = document.querySelector('table tbody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            // Append all rows back to the table body
+            rows.forEach(row => {
+                tableBody.appendChild(row);
+                row.style.display = ''; // Ensure the row is visible
+            });
+
+            // Reset pagination for all reservations
+            const reservationsPerPage = 10; // Define number of reservations per page
+            const totalReservations = rows.length;
+            handlePagination(totalReservations, reservationsPerPage);
+
+            // Update button text
+            buttonText.textContent = 'Show Checked-In Reservations';
+        }
+
+        // Toggle the showing state
+        showingCheckedIn = !showingCheckedIn;
+    }
+
+   
 
 </script>
