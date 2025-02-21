@@ -446,53 +446,5 @@ namespace PMS.Areas.Dashboard.Controllers
             }
         }
 
-        [HttpPost]
-        public JsonResult UpdateRoomStatus()
-        {
-            try
-            {
-                using (var reader = new StreamReader(Request.InputStream))
-                {
-                    var requestBody = reader.ReadToEnd();
-                    System.Diagnostics.Debug.WriteLine("Received JSON: " + requestBody); // Debugging
-
-                    var model = JsonConvert.DeserializeObject<UpdateRoomStatusModel>(requestBody);
-                    if (model == null || model.ReservationId <= 0 || string.IsNullOrEmpty(model.RoomStatuses))
-                    {
-                        return Json(new { success = false, message = "Invalid data received." });
-                    }
-
-                    using (var context = new PMSContext())
-                    {
-                        // Find the reservation
-                        var reservation = context.Reservations.FirstOrDefault(r => r.ID == model.ReservationId);
-                        if (reservation != null)
-                        {
-                            // Find the corresponding RoomStatus entity
-                            var roomStatusEntity = context.RoomStatus.FirstOrDefault(rs => rs.Name == model.RoomStatuses);
-                            if (roomStatusEntity == null)
-                            {
-                                return Json(new { success = false, message = "Invalid Room Status." });
-                            }
-
-                            // Assign the RoomStatus entity to the reservation
-                            reservation.RoomStatus = roomStatusEntity;
-                            context.SaveChanges(); // Save changes to database
-
-                            return Json(new { success = true });
-                        }
-                        return Json(new { success = false, message = "Reservation not found." });
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine("Error: " + ex.Message); // Debug log
-                return Json(new { success = false, message = "An error occurred: " + ex.Message });
-            }
-        }
-
-
-
     }
 }
