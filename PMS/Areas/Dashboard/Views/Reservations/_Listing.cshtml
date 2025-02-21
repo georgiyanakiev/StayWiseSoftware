@@ -226,12 +226,12 @@
                             </select>
                         </td>
                         <td>
-                            <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID">
+                            <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID" onchange="updateRoomStatus(this)">
                                 <option value="Dirty Room" @(reservation.RoomStatus?.Name == "Dirty Room" ? "selected" : "")>Dirty Room</option>
                                 <option value="Occupied Room" @(reservation.RoomStatus?.Name == "Occupied Room" ? "selected" : "")>Occupied Room</option>
                                 <option value="Clean Room" @(reservation.RoomStatus?.Name == "Clean Room" ? "selected" : "")>Clean Room</option>
-                                <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option> <!-- Example additional status -->
-                                <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option> <!-- Example additional status -->
+                                <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option>
+                                <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option>
                             </select>
                         </td>
                         <td>

@@ -454,7 +454,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 using (var reader = new StreamReader(Request.InputStream))
                 {
                     var requestBody = reader.ReadToEnd();
-                    System.Diagnostics.Debug.WriteLine("Received JSON: " + requestBody); // Debugging
+                   
 
                     var model = JsonConvert.DeserializeObject<UpdateRoomStatusModel>(requestBody);
                     if (model == null || model.ReservationId <= 0 || string.IsNullOrEmpty(model.RoomStatuses))
