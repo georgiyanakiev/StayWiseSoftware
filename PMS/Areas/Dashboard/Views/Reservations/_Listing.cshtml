@@ -594,5 +594,37 @@ else
             });
     }
 
+    document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".room-status-dropdown").forEach(select => {
+        select.addEventListener("change", function () {
+            updateRoomStatus(this);
+        });
+    });
+});
+
+function updateRoomStatus(selectElement) {
+    const reservationId = selectElement.getAttribute("data-id");
+    const newRoomStatus = selectElement.value;
+
+    fetch('/Reservations/UpdateRoomStatus', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ReservationId: reservationId, RoomStatus: newRoomStatus })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Room status updated successfully!");
+        } else {
+            alert("Failed to update room status: " + data.message);
+        }
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("An error occurred while updating the room status.");
+    });
+}
 
 </script>
