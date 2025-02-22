@@ -27,6 +27,8 @@ namespace PMS.Data
         {
             Database.SetInitializer<PMSContext>(null);
             modelBuilder.Entity<Reservation>().ToTable("Reservations");
+            modelBuilder.Entity<Housekeeping>().ToTable("Housekeepings");
+
             base.OnModelCreating(modelBuilder);
         }
         public PMSContext() : base("PMSConnectionString")
@@ -50,7 +52,7 @@ namespace PMS.Data
         public DbSet<ReservationPackagePicture> ReservationPackagePictures { get; set; }
         public DbSet<Reservation> Reservations { get; set; }      
         public DbSet<RoomType> RoomTypes { get; set; }
-        public DbSet<RoomStatus> RoomStatus { get; set; } 
+        public RoomStatus RoomStatus { get; set; }
         public DbSet<Package> Packages { get; set; }
         public DbSet<ReservationPicture> ReservationPictures { get; set; }
         public DbSet<Housekeeping> Housekeepings { get; set; }

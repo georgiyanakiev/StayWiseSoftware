@@ -210,6 +210,44 @@ namespace PMS.Areas.Dashboard.Controllers
         }
 
         [HttpPost]
+        public JsonResult UpdateRoomStatus(UpdateRoomStatusModel model)
+        {
+            if (model == null || model.HousekeepingId <= 0 || string.IsNullOrEmpty(model.RoomStatus))
+            {
+                return Json(new { success = false, message = "Invalid data received." });
+            }
+
+            try
+            {
+                using (var db = new PMSContext()) // Ensure you use your DbContext
+                {
+                    var housekeeping = db.Housekeepings.Find(model.HousekeepingId);
+                    if (housekeeping == null)
+                    {
+                        return Json(new { success = false, message = "Housekeeping entry not found." });
+                    }
+
+                    // ✅ Convert the received string to an Enum
+                    if (Enum.TryParse(model.RoomStatus, true, out RoomStatus parsedStatus))
+                    {
+                        housekeeping.RoomStatus = parsedStatus;  // ✅ Ensure property exists in entity
+                        db.SaveChanges();
+                        return Json(new { success = true });
+                    }
+                    else
+                    {
+                        return Json(new { success = false, message = "Invalid room status value." });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+
+        [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult LogOff()
         {

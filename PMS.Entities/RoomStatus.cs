@@ -1,8 +1,11 @@
 ﻿namespace PMS.Entities
 {
-    public class RoomStatus
+    public enum RoomStatus
     {
-        public int ID { get; set; }
-        public string Name { get; set; }  // "Dirty Room", "Occupied Room", etc.
+        Available,
+        Occupied,
+        Clean, 
+        Dirty,
+        OutofOrder
     }
 }
