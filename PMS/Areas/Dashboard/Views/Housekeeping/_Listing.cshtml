@@ -300,20 +300,23 @@ else
     }
 
     function updateRoomStatus(selectElement) {
-        const reservationId = selectElement.getAttribute("data-id");
+        const housekeepingId = selectElement.getAttribute("data-id"); // Housekeeping ID instead of Reservation ID
         const newRoomStatus = selectElement.value;
 
-        if (!reservationId) {
-            alert("Error: Reservation ID is missing.");
+        if (!housekeepingId) {
+            alert("Error: Housekeeping ID is missing.");
             return;
         }
 
-        fetch('/Reservations/UpdateRoomStatus', {
+        fetch('/Housekeeping/UpdateRoomStatus', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ ReservationId: reservationId, RoomStatus: newRoomStatus })
+            body: JSON.stringify({
+                HousekeepingId: Number(housekeepingId),  // Ensure ID is a number
+                RoomStatus: newRoomStatus
+            })
         })
             .then(response => response.json())
             .then(data => {
@@ -328,5 +331,6 @@ else
                 alert("An error occurred while updating the room status.");
             });
     }
+
 
 </script>

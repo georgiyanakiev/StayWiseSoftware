@@ -1,8 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace PMS.Entities
 {
@@ -14,7 +14,6 @@ namespace PMS.Entities
         public string Floor { get; set; }
         public string Section { get; set; }
         public string GuestStatus { get; set; }
-        public RoomStatus RoomStatus { get; set; }
         public string RoomType { get; set; }
         public string Status { get; set; }
         public string Assignee { get; set; }
@@ -24,5 +23,6 @@ namespace PMS.Entities
         public string Notes { get; set; }
         public int ID { get; set; }
         public int housekeepingID { get; set; }
+        public RoomStatus RoomStatus { get; set; }
     }
 }
