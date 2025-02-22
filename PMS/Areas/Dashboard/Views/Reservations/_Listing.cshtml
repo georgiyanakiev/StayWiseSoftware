@@ -102,8 +102,7 @@
                     <th scope="col">Room Type</th>
                     <th scope="col">Room Package</th>
                     <th scope="col">Reservation Status</th>
-                    <th scope="col">Reservation Package</th>
-                    <th scope="col">Room Status</th>
+                    <th scope="col">Reservation Package</th>                 
                     <th scope="col">Edit</th>
                     <th scope="col">Print Invoice</th>
                     <th scope="col">Check-Out</th>
@@ -176,12 +175,12 @@
                             </select>
                         </td>
                         <td>
-                            <select class="form-control accommodationType-dropdown" name="AccommodationTypesID" data-id="@reservation.ID">
+                            <select class="form-control accommodationType-dropdown" name="AccommodationTypeID" data-id="@reservation.ID" onchange="assignRoomType(this)">
                                 @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
                                 {
                                     foreach (var accommodationType in Model.AccommodationTypes)
                                     {
-                                        <option value="@accommodationType.ID" @(accommodationType.ID == accommodationType.ID ? "selected" : "")>
+                                        <option value="@accommodationType.ID" @(accommodationType.ID == reservation.AccommodationTypeID ? "selected" : "")>
                                             @accommodationType.Name
                                         </option>
                                     }
@@ -224,7 +223,7 @@
                                     }
                                 }
                             </select>
-                        </td>                      
+                        </td>
                         <td>
                             <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
                         </td>
@@ -592,5 +591,38 @@ else
         });
     });
 });
+
+    function assignRoomType(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const accommodationTypeId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !accommodationTypeId) {
+            alert("Error: Missing reservation or accommodation type ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignRoomType', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                AccommodationTypeId: accommodationTypeId
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room Type assigned successfully!");
+                } else {
+                    alert("Failed to assign room type: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room.");
+            });
+    }
 
 </script>
