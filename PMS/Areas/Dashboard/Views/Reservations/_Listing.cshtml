@@ -224,16 +224,7 @@
                                     }
                                 }
                             </select>
-                        </td>
-                        <td>
-                            <select class="form-control room-status-dropdown" name="RoomStatusID" data-id="@reservation.ID" onchange="updateRoomStatus(this)">
-                                <option value="Dirty Room" @(reservation.RoomStatus?.Name == "Dirty Room" ? "selected" : "")>Dirty Room</option>
-                                <option value="Occupied Room" @(reservation.RoomStatus?.Name == "Occupied Room" ? "selected" : "")>Occupied Room</option>
-                                <option value="Clean Room" @(reservation.RoomStatus?.Name == "Clean Room" ? "selected" : "")>Clean Room</option>
-                                <option value="Available" @(reservation.RoomStatus?.Name == "Available" ? "selected" : "")>Available</option>
-                                <option value="Out of Order" @(reservation.RoomStatus?.Name == "Out of Order" ? "selected" : "")>Out of Order</option>
-                            </select>
-                        </td>
+                        </td>                      
                         <td>
                             <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
                         </td>
@@ -601,30 +592,5 @@ else
         });
     });
 });
-
-function updateRoomStatus(selectElement) {
-    const reservationId = selectElement.getAttribute("data-id");
-    const newRoomStatus = selectElement.value;
-
-    fetch('/Reservations/UpdateRoomStatus', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ ReservationId: reservationId, RoomStatus: newRoomStatus })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            alert("Room status updated successfully!");
-        } else {
-            alert("Failed to update room status: " + data.message);
-        }
-    })
-    .catch(error => {
-        console.error("Error:", error);
-        alert("An error occurred while updating the room status.");
-    });
-}
 
 </script>

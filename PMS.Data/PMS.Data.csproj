@@ -448,6 +448,10 @@
     <Compile Include="Migrations\202502202339589_addedAssignRoomModel.Designer.cs">
       <DependentUpon>202502202339589_addedAssignRoomModel.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502221609445_UpdateRoomStatusField.cs" />
+    <Compile Include="Migrations\202502221609445_UpdateRoomStatusField.Designer.cs">
+      <DependentUpon>202502221609445_UpdateRoomStatusField.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -620,6 +624,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502202339589_addedAssignRoomModel.resx">
       <DependentUpon>202502202339589_addedAssignRoomModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502221609445_UpdateRoomStatusField.resx">
+      <DependentUpon>202502221609445_UpdateRoomStatusField.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

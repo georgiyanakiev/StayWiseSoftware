@@ -1,8 +1,8 @@
-﻿namespace PMS.Areas.Dashboard.Controllers
+﻿namespace PMS.Areas.Dashboard.ViewModels
 {
     public class UpdateRoomStatusModel
     {
-        public int ReservationId { get; set; }
-        public string RoomStatuses { get; set; }
+        public int HousekeepingId { get; set; }
+        public string RoomStatus { get; set; }
     }
 }
