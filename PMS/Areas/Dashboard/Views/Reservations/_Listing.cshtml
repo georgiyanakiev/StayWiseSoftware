@@ -188,7 +188,7 @@
                             </select>
                         </td>
                         <td>
-                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID" onchange="assignRoomPackage(this)" >
+                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID" onchange="assignRoomPackage(this)">
                                 @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
                                 {
                                     foreach (var accommodationPackage in Model.AccommodationPackages)
@@ -212,12 +212,12 @@
                             }
                         </td>
                         <td>
-                            <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID">
+                            <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID" onchange="assignReservationPackage(this)">
                                 @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
                                 {
                                     foreach (var reservationPackage in Model.ReservationPackages)
                                     {
-                                        <option value="@reservationPackage.ID" @(reservationPackage.ID == reservationPackage.ID ? "selected" : "")>
+                                        <option value="@reservationPackage.ID" @(reservationPackage.ID == reservation.ReservationPackageID ? "selected" : "")>
                                             @reservationPackage.Name
                                         </option>
                                     }
@@ -649,13 +649,52 @@ else
                 if (data.success) {
                     alert("Room Package assigned successfully!");
                 } else {
-                    alert("Failed to assign room type: " + data.message);
+                    alert("Failed to assign room package: " + data.message);
                 }
             })
             .catch(error => {
                 console.error("Error:", error);
-                alert("An error occurred while assigning the room.");
+                alert("An error occurred while assigning the room package.");
             });
     }
+
+    function assignReservationPackage(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const reservationPackageId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !reservationPackageId) {
+            alert("Error: Missing reservation or reservation package ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignReservationPackage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                ReservationPackageId: reservationPackageId
+            })
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert("Reservation Package assigned successfully!");
+                } else {
+                    alert("Failed to assign Reservation package: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the Reservation package: " + error.message);
+            });
+    }
+
 
 </script>

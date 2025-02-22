@@ -460,6 +460,10 @@
     <Compile Include="Migrations\202502221809584_UpdateRoomPackageDropDown.Designer.cs">
       <DependentUpon>202502221809584_UpdateRoomPackageDropDown.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502221828067_AssignReservationPackageModel.cs" />
+    <Compile Include="Migrations\202502221828067_AssignReservationPackageModel.Designer.cs">
+      <DependentUpon>202502221828067_AssignReservationPackageModel.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -641,6 +645,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502221809584_UpdateRoomPackageDropDown.resx">
       <DependentUpon>202502221809584_UpdateRoomPackageDropDown.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502221828067_AssignReservationPackageModel.resx">
+      <DependentUpon>202502221828067_AssignReservationPackageModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

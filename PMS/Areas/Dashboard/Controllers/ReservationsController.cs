@@ -511,5 +511,60 @@ namespace PMS.Areas.Dashboard.Controllers
             }
         }
 
+        [HttpPost]
+        public JsonResult AssignReservationPackage()
+        {
+            try
+            {
+                // Read the request body
+                using (var reader = new StreamReader(Request.InputStream))
+                {
+                    var requestBody = reader.ReadToEnd();
+                    var model = JsonConvert.DeserializeObject<AssignReservationPackageModel>(requestBody);
+
+                    // Validate model data
+                    if (model == null || model.ReservationId <= 0 || model.ReservationPackageId <= 0)
+                    {
+                        return Json(new { success = false, message = "Invalid data received." });
+                    }
+
+                    using (var context = new PMSContext())
+                    {
+                        // Fetch the reservation entry
+                        var reservation = context.Reservations.FirstOrDefault(r => r.ID == model.ReservationId);
+                        if (reservation == null)
+                        {
+                            return Json(new { success = false, message = "Reservation not found." });
+                        }
+
+                        // Update the Reservation Package
+                        reservation.ReservationPackageID = model.ReservationPackageId;
+
+                        // Attempt to save changes to the database
+                        int affectedRows = context.SaveChanges();
+                        if (affectedRows > 0)
+                        {
+                            return Json(new { success = true });
+                        }
+                        else
+                        {
+                            return Json(new { success = false, message = "No changes were made to the reservation." });
+                        }
+                    }
+                }
+            }
+            catch (JsonException jsonEx)
+            {
+                // Handle JSON deserialization errors
+                return Json(new { success = false, message = "Invalid JSON format: " + jsonEx.Message });
+            }
+            catch (Exception ex)
+            {
+                // Log the exception details (consider using a logging framework)
+                return Json(new { success = false, message = "An error occurred: " + ex.Message });
+            }
+        }
+
+
     }
 }
