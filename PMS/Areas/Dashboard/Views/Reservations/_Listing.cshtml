@@ -188,12 +188,12 @@
                             </select>
                         </td>
                         <td>
-                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID">
+                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID" onchange="assignRoomPackage(this)" >
                                 @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
                                 {
                                     foreach (var accommodationPackage in Model.AccommodationPackages)
                                     {
-                                        <option value="@accommodationPackage.ID" @(accommodationPackage.ID == accommodationPackage.ID ? "selected" : "")>
+                                        <option value="@accommodationPackage.ID" @(accommodationPackage.ID == reservation.AccommodationPackageID ? "selected" : "")>
                                             @accommodationPackage.Name
                                         </option>
                                     }
@@ -615,6 +615,39 @@ else
             .then(data => {
                 if (data.success) {
                     alert("Room Type assigned successfully!");
+                } else {
+                    alert("Failed to assign room type: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room.");
+            });
+    }
+
+    function assignRoomPackage(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const accommodationPackageId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !accommodationPackageId) {
+            alert("Error: Missing reservation or accommodation package ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignRoomPackage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                AccommodationPackageId: accommodationPackageId
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room Package assigned successfully!");
                 } else {
                     alert("Failed to assign room type: " + data.message);
                 }

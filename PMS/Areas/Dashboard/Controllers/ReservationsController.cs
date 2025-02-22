@@ -462,5 +462,54 @@ namespace PMS.Areas.Dashboard.Controllers
             }
         }
 
+        [HttpPost]
+        public JsonResult AssignRoomPackage()
+        {
+            try
+            {
+                // Read the request body
+                using (var reader = new StreamReader(Request.InputStream))
+                {
+                    var requestBody = reader.ReadToEnd();
+                    var model = JsonConvert.DeserializeObject<AssignRoomPackageModel>(requestBody);
+
+                    // Validate model data
+                    if (model == null || model.ReservationId <= 0 || model.AccommodationPackageId <= 0)
+                    {
+                        return Json(new { success = false, message = "Invalid data received." });
+                    }
+
+                    using (var context = new PMSContext())
+                    {
+                        // Fetch the reservation entry
+                        var reservation = context.Reservations.FirstOrDefault(r => r.ID == model.ReservationId);
+                        if (reservation == null)
+                        {
+                            return Json(new { success = false, message = "Reservation not found." });
+                        }
+
+                        // Update the accommodation Package
+                        reservation.AccommodationPackageID = model.AccommodationPackageId;
+
+                        // Attempt to save changes to the database
+                        int affectedRows = context.SaveChanges();
+                        if (affectedRows > 0)
+                        {
+                            return Json(new { success = true });
+                        }
+                        else
+                        {
+                            return Json(new { success = false, message = "No changes were made to the reservation." });
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log the exception details (consider using a logging framework)
+                return Json(new { success = false, message = "An error occurred: " + ex.Message });
+            }
+        }
+
     }
 }
