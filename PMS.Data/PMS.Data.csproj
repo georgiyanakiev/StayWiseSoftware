@@ -452,6 +452,10 @@
     <Compile Include="Migrations\202502221609445_UpdateRoomStatusField.Designer.cs">
       <DependentUpon>202502221609445_UpdateRoomStatusField.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202502221710126_UpdateRoomTypeDropDown.cs" />
+    <Compile Include="Migrations\202502221710126_UpdateRoomTypeDropDown.Designer.cs">
+      <DependentUpon>202502221710126_UpdateRoomTypeDropDown.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -627,6 +631,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202502221609445_UpdateRoomStatusField.resx">
       <DependentUpon>202502221609445_UpdateRoomStatusField.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202502221710126_UpdateRoomTypeDropDown.resx">
+      <DependentUpon>202502221710126_UpdateRoomTypeDropDown.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
