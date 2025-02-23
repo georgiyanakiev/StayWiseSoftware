@@ -70,33 +70,35 @@
                 <a href="@Url.Action("Index","ReservationPackages")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-project-diagram mr-2"></i>Reservation Packages
                 </a>
-                <a href="@Url.Action("Index","Rates")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-dollar-sign mr-2"></i>Rates
-                </a>
+                <!--     <a href="@Url.Action("Index","Rates")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-dollar-sign mr-2"></i>Rates
+    </a>
                 <a href="@Url.Action("Index","CRM")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-users mr-2"></i>CRM
                 </a>
                 <a href="@Url.Action("Index","CSL")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-comments mr-2"></i>CSL
-                </a>
+                </a> -->
                 <a href="@Url.Action("Index","Housekeeping")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-bed mr-2"></i>Housekeeping
                 </a>
-                <a href="@Url.Action("Index","Nightaudit")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-file-contract mr-2"></i>Night Audit
-                </a>
+                <!--    <a href="@Url.Action("Index","Nightaudit")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-file-contract mr-2"></i>Night Audit
+    </a> -->
                 <a href="@Url.Action("Index","Tasks")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-tasks mr-2"></i>Tasks
                 </a>
-                <a href="@Url.Action("Index","HouseAccounts")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-home mr-2"></i>House Accounts
-                </a>
+                <!--   <a href="@Url.Action("Index","HouseAccounts")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-home mr-2"></i>House Accounts
+    </a> -->
                 <a href="@Url.Action("Index","Events")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-calendar-alt mr-2"></i>Events
                 </a>
-                <a href="@Url.Action("Index","ChannelManager")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-network-wired mr-2"></i>Channel Manager
-                </a>
+                <!--
+    <a href="@Url.Action("Index","ChannelManager")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-network-wired mr-2"></i>Channel Manager
+    </a>
+        -->
                 <a href="@Url.Action("Index","Roles")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-users-cog mr-2"></i>Roles
                 </a>
@@ -106,12 +108,14 @@
                 <a href="@Url.Action("Index","Shop")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-store mr-2"></i>Shop
                 </a>
-                <a href="@Url.Action("Index","Administration")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-users-cog mr-2"></i>Administration
-                </a>
-                <a href="@Url.Action("Index","AccountingManager")" class="list-group-item list-group-item-action bg-light">
-                    <i class="fas fa-file-invoice mr-2"></i>Accounting Manager
-                </a>
+                <!--
+    <a href="@Url.Action("Index","Administration")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-users-cog mr-2"></i>Administration
+    </a>
+    <a href="@Url.Action("Index","AccountingManager")" class="list-group-item list-group-item-action bg-light">
+        <i class="fas fa-file-invoice mr-2"></i>Accounting Manager
+    </a>
+        -->
                 <a href="@Url.Action("Index","Academy")" class="list-group-item list-group-item-action bg-light">
                     <i class="fas fa-graduation-cap mr-2"></i>Academy
                 </a>
@@ -119,43 +123,43 @@
                     <i class="fas fa-users mr-2"></i>Users
                 </a>
             </div>
-        </div>
-        <!-- /#sidebar-wrapper -->
-        <!-- Page Content -->
-        <div id="page-content-wrapper">
-
-            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
-                <button class="btn btn-primary" id="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                @using (Html.BeginForm("LogOff", "Reservations", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
-                {
-                    @Html.AntiForgeryToken()
-                    <div class="logout-container">
-                        <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
-                            <li class="nav-item">
-                                <a class="logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
-                                    <i class="fas fa-sign-out-alt mr-1"></i> Log out
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                }
-                <div id="logout-spinner" style="display:none;">
-                    <p>Logging out...</p>
-                </div>
-            </nav>
-
-            <div class="container-fluid">
-                @RenderBody()
-            </div>
-            <!-- /#page-content-wrapper -->
-
-        </div>
     </div>
+    <!-- /#sidebar-wrapper -->
+                <!-- Page Content -->
+                <div id="page-content-wrapper">
+
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                        <button class="btn btn-primary" id="menu-toggle">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        @using (Html.BeginForm("LogOff", "Reservations", FormMethod.Post, new { id = "logoutForm", @class = "navbar-right" }))
+                        {
+                            @Html.AntiForgeryToken()
+                            <div class="logout-container">
+                                <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
+                                    <li class="nav-item">
+                                        <a class="logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
+                                            <i class="fas fa-sign-out-alt mr-1"></i> Log out
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        <div id="logout-spinner" style="display:none;">
+                            <p>Logging out...</p>
+                        </div>
+                    </nav>
+
+                    <div class="container-fluid">
+                        @RenderBody()
+                    </div>
+                    <!-- /#page-content-wrapper -->
+
+                </div>
+            </div>
     <script>
         $("#menu-toggle").click(function (e) {
             e.preventDefault();
