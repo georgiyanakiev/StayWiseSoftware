@@ -31,7 +31,7 @@ namespace PMS.Data
 
             base.OnModelCreating(modelBuilder);
         }
-        public PMSContext() : base("AZURE_SQL_AZUREPMSCONNECTIONSTRING_E38A99174C_CONNECTIONSTRING")
+        public PMSContext() : base("PMSConnectionString")
         {
         }
 
