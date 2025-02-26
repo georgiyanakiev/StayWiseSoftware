@@ -19,10 +19,7 @@ namespace PMS
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
-            BundleConfig.RegisterBundles(BundleTable.Bundles);
-
-            ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString =
-            Environment.GetEnvironmentVariable("SQLAZURECONNSTR_DefaultConnection");
+            BundleConfig.RegisterBundles(BundleTable.Bundles);      
         }
     }
 }
