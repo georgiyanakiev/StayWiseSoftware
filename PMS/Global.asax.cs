@@ -1,12 +1,13 @@
-using PMS.Data;
 using System;
-using System.Collections.Generic;
-using System.Data.Entity;
-using System.Linq;
+using PMS.Data;
 using System.Web;
+using System.Linq;
 using System.Web.Mvc;
-using System.Web.Optimization;
+using System.Data.Entity;
 using System.Web.Routing;
+using System.Configuration;
+using System.Web.Optimization;
+using System.Collections.Generic;
 
 namespace PMS
 {
@@ -19,6 +20,9 @@ namespace PMS
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
+
+            ConfigurationManager.ConnectionStrings["DefaultConnection"].ConnectionString =
+            Environment.GetEnvironmentVariable("SQLAZURECONNSTR_DefaultConnection");
         }
     }
 }
