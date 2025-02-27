@@ -1,22 +1,21 @@
 ﻿using System;
-using System.Globalization;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
-using System.Web.Helpers;
-using System.Web.Mvc;
-using System.Web.Security;
-using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
-using Microsoft.AspNet.Identity.Owin;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Owin.Security;
 using PMS.Data;
-using PMS.Entities;
+using System.Web;
 using PMS.Models;
-
+using System.Linq;
+using System.Text;
+using PMS.Entities;
+using System.Web.Mvc;
+using System.Web.Helpers;
+using System.Web.Security;
+using System.Globalization;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using Microsoft.Owin.Security;
+using Microsoft.AspNet.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNet.Identity.Owin;
+using Microsoft.AspNet.Identity.EntityFramework;
 
 namespace PMS.Controllers
 {
@@ -66,7 +65,8 @@ namespace PMS.Controllers
         public ActionResult Login(string returnUrl)
         {
             ViewBag.ReturnUrl = returnUrl;
-            return View();
+            var model = new LoginViewModel(); // Initialize the model
+            return View(model); // Pass the model to the view           
         }
 
         // POST: /Account/Login
@@ -186,7 +186,9 @@ namespace PMS.Controllers
         [AllowAnonymous]
         public ActionResult Register()
         {
-            return View();
+            ViewBag.Title = "Register";
+            var model = new RegisterViewModel(); // Initialize the model
+            return View(model); // Pass the model to the view
         }
 
         // Handles POST requests for processing the registration
@@ -213,6 +215,7 @@ namespace PMS.Controllers
                 }
             }
 
+            ViewBag.Title = "Register";
             return View(model);
         }
 

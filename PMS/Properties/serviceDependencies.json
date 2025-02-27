@@ -7,10 +7,6 @@
     },
     "identityapp1": {
       "type": "identityapp"
-    },
-    "mssql2": {
-      "type": "mssql",
-      "connectionId": "StaywiseConnection"
     }
   }
 }
