@@ -14,7 +14,9 @@ namespace PMS.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View();
+            ViewBag.Title = "Book a Demo";
+            var model = new ContactUsViewModel(); // Initialize the model
+            return View(model); // Pass the model to the view         
         }
 
         [HttpPost]

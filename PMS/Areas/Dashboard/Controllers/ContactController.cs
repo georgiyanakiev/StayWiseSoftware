@@ -14,7 +14,9 @@ namespace PMS.Areas.Dashboard.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View();
+            ViewBag.Title = "Contact Us";
+            var model = new ContactUsViewModel(); // Initialize the model
+            return View(model); // Pass the model to the view      
         }
 
         [HttpPost]
