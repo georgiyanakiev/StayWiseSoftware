@@ -182,5 +182,38 @@
 
         // Initial Calculation on Page Load
         calculateTotalAmount();
+     });
+
+    $(document).ready(function () {
+        function calculateLengthOfStay() {
+            let checkInDate = new Date($("#CheckInDate").val());
+            let checkOutDate = new Date($("#CheckOutDate").val());
+
+            if (!isNaN(checkInDate) && !isNaN(checkOutDate) && checkOutDate > checkInDate) {
+                let lengthOfStay = Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24));
+                $("#LengthOfStay").val(lengthOfStay);
+            } else {
+                $("#LengthOfStay").val('');
+            }
+
+            calculateTotalAmount();
+        }
+
+        function calculateTotalAmount() {
+            let lengthOfStay = parseInt($("#LengthOfStay").val()) || 0;
+            let feePerNight = parseFloat($("#FeePerNight").val()) || 0;
+            let totalAmount = lengthOfStay * feePerNight;
+
+            $("#TotalAmount").val(totalAmount.toFixed(2));
+        }
+
+        // Calculate Length of Stay when Check-In or Check-Out date changes
+        $("#CheckInDate, #CheckOutDate").on("change", calculateLengthOfStay);
+
+        // Recalculate total amount when Length of Stay or Fee Per Night changes
+        $("#LengthOfStay, #FeePerNight").on("input", calculateTotalAmount);
+
+        // Initial Calculation on Page Load
+        calculateLengthOfStay();
     });
 </script>
