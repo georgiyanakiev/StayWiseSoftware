@@ -46,22 +46,7 @@
                 <div class="form-group">
                     <label>FeePerNight</label>
                     <input class="form-control" name="FeePerNight" placeholder="Enter Fee Per Night." value="@Model.FeePerNight">
-                </div>
-                <div class="form-group">
-                    <label>Pictures</label>
-                    <input id="selectPictures" class="form-control" name="Pictures" type="file" multiple>
-                    <input type="hidden" name="pictureIDs" id="pictureIDs" value="@Model.PictureIDs" />
-                </div>
-                <div id="picturesArea">
-
-                    @if (Model.ReservationPackagePictures != null && Model.ReservationPackagePictures.Count > 0)
-                    {
-                        foreach (var reservationPicture in Model.ReservationPackagePictures)
-                        {
-                            <img src="~/images/site/@reservationPicture.Picture.URL" class="img-fluid" style="width:200px" onclick="removeMe(this)" data-id="@reservationPicture.PictureID" />
-                        }
-                    }
-                </div>
+                </div>                          
             </form>
 
             <div class="errorDiv">
