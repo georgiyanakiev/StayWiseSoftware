@@ -1,14 +1,14 @@
 ﻿@model PMS.Models.ContactUsViewModel
 @{
-    ViewBag.Title = "Contact Us";
+    ViewBag.Title = "Свържете се с нас";
 }
 
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us</title>
+<title>Свържете се с нас</title>
 
-<html lang="en">
+<html lang="bg">
 <body>
 
     <div class="container">
@@ -17,11 +17,11 @@
         @using (Html.BeginForm("Index", "Contact", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
         {
             @Html.AntiForgeryToken()
-            <p>Need help?</p>
-            <p>Want to join StayWiseSoftware?</p>
-            <p>Media inquiries?</p>
-            <p>Become a partner?</p>
-            <p>We'd love to hear from you! Feel free to reach out using the form below.</p>
+            <p>Нуждаете се от помощ?</p>
+            <p>Искате да се присъедините към StayWiseSoftware?</p>
+            <p>Запитвания от медиите?</p>
+            <p>Искате да станете партньор?</p>
+            <p>Бихме искали да чуем от вас! Не се колебайте да се свържете с нас, използвайки формуляра по-долу.</p>
             <hr />
             @Html.ValidationSummary("", new { @class = "text-danger" })
             <div class="form-group">
@@ -50,14 +50,13 @@
             </div>
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" class="btn btn-primary" value="Send" />
+                    <input type="submit" class="btn btn-primary" value="Изпрати" />
                 </div>
             </div>
             <p>
-                We need the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at anytime. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, check out our Privacy Policy.
+                Нуждаем се от контактната информация, която предоставяте, за да се свържем с вас относно нашите продукти и услуги. Можете да се отпишете от тези комуникации по всяко време. За информация как да се отпишете, както и за нашите практики за поверителност и ангажимент за защита на вашата поверителност, моля, проверете нашата Политика за поверителност.
             </p>
         }
     </div>
 </body>
 </html>
-
