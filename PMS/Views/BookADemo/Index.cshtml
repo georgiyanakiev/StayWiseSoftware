@@ -1,13 +1,13 @@
 ﻿@model PMS.Models.ContactUsViewModel
 @{
-    ViewBag.Title = "Book a Demo";
+    ViewBag.Title = "Резервирайте демонстрация";
 }
 
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book A Demo</title>
-<html lang="en">
+<title>Резервирайте демонстрация</title>
+<html lang="bg">
 <body>
     <div class="container">
         <h2>@ViewBag.Title.</h2>
@@ -16,10 +16,10 @@
         {
             @Html.AntiForgeryToken()
             <p>
-                A small step for you,
-                a leap for your company
-                Reach out to our team for a tailored demo.
-                Suggest a problem, and we will solve it together.
+                Малка крачка за вас,
+                голям скок за вашата компания.
+                Свържете се с нашия екип за персонализирана демонстрация.
+                Предложете проблем и ние ще го решим заедно.
             </p>
             <hr />
             @Html.ValidationSummary("", new { @class = "text-danger" })
@@ -49,13 +49,13 @@
             </div>
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" class="btn btn-primary" value="Request a Demo" />
+                    <input type="submit" class="btn btn-primary" value="Заявете демонстрация" />
                 </div>
             </div>
             <p>
-                We need the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at anytime. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, check out our Privacy Policy.
+                Нуждаем се от контактната информация, която предоставяте, за да се свържем с вас относно нашите продукти и услуги. Можете да се отпишете от тези комуникации по всяко време. За информация как да се отпишете, както и за нашите практики за поверителност и ангажимент за защита на вашата поверителност, моля, проверете нашата Политика за поверителност.
             </p>
         }
     </div>
 </body>
-</html lang="en">
+</html>

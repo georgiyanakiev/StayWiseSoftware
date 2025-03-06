@@ -31,7 +31,7 @@ namespace PMS.Data
 
             base.OnModelCreating(modelBuilder);
         }
-        public PMSContext() : base("StaywiseConnection")
+        public PMSContext() : base("PMSConnectionString")
         {
         }
 
