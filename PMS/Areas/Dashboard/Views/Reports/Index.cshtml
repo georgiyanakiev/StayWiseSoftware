@@ -127,51 +127,51 @@
 </head>
 <body>
     <div class="container">
-        <h1>Hotel Reports</h1>
+        <h1>Хотелски отчети</h1>
 
         <!-- Table Format for Hotel Data -->
         <table>
             <thead>
                 <tr>
-                    <th>Category</th>
-                    <th>Value</th>
+                    <th>Категория</th>
+                    <th>Стойност</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>New Reservations Today</td>
+                    <td>Нови резервации днес</td>
                     <td id="checkIns">@Model.TodayCheckIns</td>
                 </tr>
                 <tr>
-                    <td>Check-Outs Today</td>
+                    <td>Напускания днес</td>
                     <td id="checkOuts">@Model.TodayCheckOuts</td>
                 </tr>
                 <tr>
-                    <td>Available Rooms</td>
+                    <td>Свободни стаи</td>
                     <td id="availableRooms">@Model.AvailableRooms</td>
                 </tr>
                 <tr>
-                    <td>Dirty Rooms</td>
+                    <td>Мръсни стаи</td>
                     <td id="dirtyRooms">@Model.DirtyRooms</td>
                 </tr>
                 <tr>
-                    <td>Occupied Rooms</td>
+                    <td>Заети стаи</td>
                     <td id="occupiedRooms">@Model.OccupiedRooms</td>
                 </tr>
                 <tr>
-                    <td>NoShowReservations</td>
+                    <td>Неявили се резервации</td>
                     <td id="NoShowreservations">@Model.NoShowReservations</td>
                 </tr>
                 <tr>
-                    <td>Adults</td>
+                    <td>Възрастни</td>
                     <td id="adults">@Model.Adults</td>
                 </tr>
                 <tr>
-                    <td>Children</td>
+                    <td>Деца</td>
                     <td id="children">@Model.Children</td>
                 </tr>
                 <tr>
-                    <td>Current Date and Time</td>
+                    <td>Дата и Час</td>
                     <td id="current-date-time"></td>
                 </tr>
             </tbody>
@@ -181,12 +181,12 @@
         <table>
             <thead>
                 <tr>
-                    <th>Task</th>
-                    <th>Number</th>
-                    <th>Priority</th>
-                    <th>Assignee</th>
-                    <th>Deadline</th>
-                    <th>Status</th>
+                    <th>Задача</th>
+                    <th>Номер</th>
+                    <th>Приоритет</th>
+                    <th>Отговорник</th>
+                    <th>Краен срок</th>
+                    <th>Статус</th>
                 </tr>
             </thead>
             <tbody>
@@ -207,28 +207,28 @@
                 else
                 {
                     <tr>
-                        <td colspan="6">No updates available</td>
+                        <td colspan="6">Няма налични актуализации</td>
                     </tr>
                 }
             </tbody>
         </table>
 
         <!-- Housekeeping -->
-        <h5 class="mt-4">Housekeeping</h5>
+        <h5 class="mt-4">Камериерски услуги</h5>
         <table>
             <thead>
                 <tr>
-                    <th>Type</th>
-                    <th>Room No</th>
-                    <th>Building</th>
-                    <th>Section</th>
-                    <th>Guest Status</th>
-                    <th>Room Type</th>
-                    <th>Status</th>
-                    <th>Assignee</th>
-                    <th>Articles</th>
-                    <th>Services</th>
-                    <th>Notes</th>
+                    <th>Тип</th>
+                    <th>Номер на стая</th>
+                    <th>Сграда</th>
+                    <th>Секция</th>
+                    <th>Статус на госта</th>
+                    <th>Тип стая</th>
+                    <th>Статус</th>
+                    <th>Отговорник</th>
+                    <th>Артикули</th>
+                    <th>Услуги</th>
+                    <th>Бележки</th>
                 </tr>
             </thead>
             <tbody>
@@ -254,14 +254,14 @@
                 else
                 {
                     <tr>
-                        <td colspan="11">No updates available</td>
+                        <td colspan="11">Няма налични актуализации</td>
                     </tr>
                 }
             </tbody>
         </table>
 
         <!-- Print Button -->
-        <button class="btn btn-primary btn-print" onclick="window.print()">Print Report</button>
+        <button class="btn btn-primary btn-print" onclick="window.print()">Принтиране на отчета</button>
     </div>
 
     <script>

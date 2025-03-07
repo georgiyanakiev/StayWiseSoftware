@@ -190,37 +190,37 @@
                     <div class="row g-4">
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>New Reservations Today</h5>
+                                <h5>Нови резервации днес</h5>
                                 <p>@Model.TodayCheckIns</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Check-outs Today</h5>
+                                <h5>Освобождавания днес</h5>
                                 <p>@Model.TodayCheckOuts</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Available Rooms</h5>
+                                <h5>Свободни стаи</h5>
                                 <p>@Model.AvailableRooms</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Children</h5>
+                                <h5>Деца</h5>
                                 <p>@Model.Children</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Adults</h5>
+                                <h5>Възрастни</h5>
                                 <p>@Model.Adults</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Dirty Rooms</h5>
+                                <h5>Замърсени стаи</h5>
                                 <p>@Model.DirtyRooms</p>
                             </div>
                         </div>
@@ -229,25 +229,25 @@
                     <div class="row g-4 mt-4">
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Current Date and Time</h5>
+                                <h5>Дата и Час</h5>
                                 <p id="current-date-time"></p> <!-- Initially blank -->
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Occupied Rooms</h5>
+                                <h5>Заети стаи</h5>
                                 <p>@Model.OccupiedRooms</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>No-Show Reservations</h5>
+                                <h5>Неявили се резервации</h5>
                                 <p>@Model.NoShowReservations</p>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>Notice Board</h5>
+                                <h5>Дъска за съобщения</h5>
                                 <p>(Tasks)</p>
                                 @if (Model.Tasks != null && Model.Tasks.Any())
                                 {
@@ -256,12 +256,12 @@
                                         {
                                             <li class="notice-item">
                                                 <div class="task-details">
-                                                    <span class="task-name">Task: @task.TaskName</span>
-                                                    <span class="task-number">Number: @task.TaskNumber</span>
-                                                    <span class="task-priority">Priority: @task.Priority</span>
-                                                    <span class="task-assignee">Assignee: @task.Assignee</span>
-                                                    <span class="task-deadline">Deadline: @task.Deadline</span>
-                                                    <strong class="task-status">Status: @task.Status</strong>
+                                                    <span class="task-name">Задача: @task.TaskName</span>
+                                                    <span class="task-number">Номер: @task.TaskNumber</span>
+                                                    <span class="task-priority">Приоритет: @task.Priority</span>
+                                                    <span class="task-assignee">Изпълнител: @task.Assignee</span>
+                                                    <span class="task-deadline">Краен срок: @task.Deadline</span>
+                                                    <strong class="task-status">Статус: @task.Status</strong>
                                                 </div>
                                             </li>
                                         }
@@ -270,13 +270,13 @@
                                 }
                                 else
                                 {
-                                    <p>No updates available</p>
+                                 <p>Няма налични актуализации</p>
                                 }
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>Housekeeping</h5>
+                                <h5>Почистване на стаи</h5>
                                 @if (Model.Housekeepings != null && Model.Housekeepings.Any())
                                 {
                                     <ul id="housekeeping" class="housekeeping-list">
@@ -284,19 +284,18 @@
                                         {
                                             <li class="housekeeping-item">
                                                 <div class="housekeeping-details">
-                                                    <span class="housekeeping-type">Type: @housekeeping.Type</span>
-                                                    <span class="housekeeping-roomno">RoomNo: @housekeeping.RoomNo</span>
-                                                    <span class="housekeeping-priority">Building: @housekeeping.Building</span>
-                                                    <span class="housekeeping-assignee">RoomNo: @housekeeping.RoomNo</span>
-                                                    <span class="housekeeping-deadline">Section: @housekeeping.Section</span>
-                                                    <span class="housekeeping-status">GuestStatus: @housekeeping.GuestStatus</span>
-                                                    <span class="housekeeping-RoomType">RoomType: @housekeeping.RoomType</span>
-                                                    <span class="housekeeping-Status">Status: @housekeeping.Status</span>
-                                                    <span class="housekeeping-Assignee">Assignee: @housekeeping.Assignee</span>
-                                                    <span class="housekeeping-Layout">RoomNo: @housekeeping.Layout</span>
-                                                    <span class="housekeeping-Articles">Articles: @housekeeping.Articles</span>
-                                                    <span class="housekeeping-Services">Services: @housekeeping.Services</span>
-                                                    <span class="housekeeping-Notes">Notes: @housekeeping.Notes</span>
+                                                    <span class="housekeeping-type">Тип: @housekeeping.Type</span>
+                                                    <span class="housekeeping-roomno">Стая №: @housekeeping.RoomNo</span>
+                                                    <span class="housekeeping-priority">Сграда: @housekeeping.Building</span>
+                                                    <span class="housekeeping-assignee">Отговорник: @housekeeping.Assignee</span>
+                                                    <span class="housekeeping-deadline">Секция: @housekeeping.Section</span>
+                                                    <span class="housekeeping-status">Статус на госта: @housekeeping.GuestStatus</span>
+                                                    <span class="housekeeping-RoomType">Тип стая: @housekeeping.RoomType</span>
+                                                    <span class="housekeeping-Status">Статус: @housekeeping.Status</span>                                               
+                                                    <span class="housekeeping-Layout">Разположение: @housekeeping.Layout</span>
+                                                    <span class="housekeeping-Articles">Артикули: @housekeeping.Articles</span>
+                                                    <span class="housekeeping-Services">Услуги: @housekeeping.Services</span>
+                                                    <span class="housekeeping-Notes">Бележки: @housekeeping.Notes</span>
                                                 </div>
                                             </li>
                                         }
@@ -305,7 +304,7 @@
                                 }
                                 else
                                 {
-                                    <p>No updates available</p>
+                                  <p>Няма налични актуализации</p>
                                 }
                             </div>
                         </div>
@@ -394,8 +393,8 @@ document.querySelectorAll('.checkOutButton').forEach(button => {
     <footer>
         <div class="container">
             <div class="col-md-12">
-                <p>Contact Us: staywisesoftware@gmail.com | +359 883 376666</p>
-                <p>&copy; 2025 StayWiseSoftware.com All rights reserved.</p>
+                <p>Контакти: staywisesoftware@gmail.com | +359 883 376666</p>
+                <p>&copy; 2025 StayWiseSoftware.com Всички права запазени!.</p>
             </div>
         </div>
     </footer>
