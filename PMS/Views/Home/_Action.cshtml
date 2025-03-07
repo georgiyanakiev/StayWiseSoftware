@@ -115,33 +115,7 @@
 }
 
 <script>
-    $(document).ready(function () {
-        $("#actionButton").click(function () {
-            $.ajax({
-                url: '@Url.Action("Action", "Reservations")',
-                type: "post",
-                data: $("#actionForm").serialize()
-            })
-            .done(function (response) {
-                if(response.Success)
-                {
-                    location.reload();
-                }
-                else {
-                    $(".errorDiv").html(response.Message);
-                }
-            });
-        });
-
-        // Auto-generate reservation number if empty
-        if ($("input[name='ReservationNumber']").val().trim() === '') {
-            $("input[name='ReservationNumber']").val('RES' + Date.now());
-        }
-
-        // Auto-generate fee per night
-        $("#FeePerNight").val((Math.random() * (300 - 100) + 100).toFixed(2));
-    });
-
+    
      $(document).ready(function () {
         $("#actionButton").click(function () {
             $.ajax({
