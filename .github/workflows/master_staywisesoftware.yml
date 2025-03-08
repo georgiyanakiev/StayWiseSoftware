@@ -4,6 +4,9 @@
 name: Build and deploy ASP app to Azure Web App - staywisesoftware
 
 on:
+  schedule:
+    - cron: '0 0 * * *'  # Runs daily at midnight
+
   push:
     branches:
       - master
@@ -12,8 +15,20 @@ on:
 jobs:
   build:
     runs-on: windows-latest
-    permissions:
-      contents: read #This is required for actions/checkout
+    steps:
+      - name: List Artifacts
+        id: list_artifacts
+        run: |
+          artifacts=$(gh api repos/${{ github.repository }}/actions/artifacts | jq -r '.artifacts[] | select(.created_at < now - interval "7 days") | .id')
+          echo "::set-output name=artifacts::$artifacts"
+
+      - name: Delete Artifacts
+        if: steps.list_artifacts.outputs.artifacts != ''
+        run: |
+          artifacts=${{ steps.list_artifacts.outputs.artifacts }}
+          for artifact in $artifacts; do
+            gh api repos/${{ github.repository }}/actions/artifacts/$artifact -X DELETE
+          done
 
     steps:
       - uses: actions/checkout@v4
