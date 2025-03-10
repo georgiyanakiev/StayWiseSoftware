@@ -163,6 +163,18 @@
                     <td id="NoShowreservations">@Model.NoShowReservations</td>
                 </tr>
                 <tr>
+                    <td>Седмичен приход</td>
+                    <td>@Model.WeeklyRevenue.ToString("C")</td>
+                </tr>
+                <tr>
+                    <td>Месечен приход</td>
+                    <td>@Model.MonthlyRevenue.ToString("C")</td>
+                </tr>
+                <tr>
+                    <td>Годишен приход</td>
+                    <td>@Model.AnnualRevenue.ToString("C")</td>
+                </tr>
+                <tr>
                     <td>Възрастни</td>
                     <td id="adults">@Model.Adults</td>
                 </tr>

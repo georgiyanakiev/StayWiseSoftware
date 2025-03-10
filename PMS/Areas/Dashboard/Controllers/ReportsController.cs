@@ -18,6 +18,25 @@ namespace PMS.Areas.Dashboard.Controllers
         {
             using (var context = new PMSContext())
             {
+                var oneWeekAgo = DateTime.Now.AddDays(-7);
+                var oneMonthAgo = DateTime.Now.AddMonths(-1);
+                var oneYearAgo = DateTime.Now.AddYears(-1);
+
+                var weeklyRevenue = context.Reservations
+                    .Where(r => r.CheckInDate >= oneWeekAgo)
+                    .Sum(r => (decimal?)r.TotalAmount) ?? 0;
+
+                var monthlyRevenue = context.Reservations
+                    .Where(r => r.CheckInDate >= oneMonthAgo)
+                    .Sum(r => (decimal?)r.TotalAmount) ?? 0;
+
+                var annualRevenue = context.Reservations
+                    .Where(r => r.CheckInDate >= oneYearAgo)
+                    .Sum(r => (decimal?)r.TotalAmount) ?? 0;
+
+
+
+
                 var today = DateTime.Today;
 
                 // Total number of rooms
@@ -54,7 +73,11 @@ namespace PMS.Areas.Dashboard.Controllers
                     NoShowReservations = noShowReservations,
                     DirtyRooms = dirtyRooms,
                     Tasks = tasks,
-                    Housekeepings = housekeepings
+                    Housekeepings = housekeepings,
+
+                    WeeklyRevenue = weeklyRevenue,
+                    MonthlyRevenue = monthlyRevenue,
+                    AnnualRevenue = annualRevenue
                 };
 
                 return View(model); // Pass the model to the view
