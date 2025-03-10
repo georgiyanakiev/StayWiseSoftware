@@ -38,6 +38,10 @@ namespace PMS.Areas.Dashboard.ViewModels
         public IEnumerable<Task> Tasks { get; set; }
         public IEnumerable<Housekeeping> Housekeepings { get; set; }
         public int Count { get; set; }
+
+        public decimal WeeklyRevenue { get; set; }
+        public decimal MonthlyRevenue { get; set; }
+        public decimal AnnualRevenue { get; set; }
     }
 
 }
