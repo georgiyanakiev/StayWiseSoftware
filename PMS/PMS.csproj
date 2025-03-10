@@ -2212,6 +2212,8 @@
     <Content Include="ILLink\ILLink.Descriptors.LibraryBuild.xml" />
     <Content Include="images\012932f6e9874b9262edc5931b280362.jpg" />
     <Content Include="images\443.jpg" />
+    <Content Include="images\ablogaesthetic.jpg" />
+    <Content Include="images\aboattrip.jpg" />
     <Content Include="images\amenities-1.jpg" />
     <Content Include="images\amenities-2.jpg" />
     <Content Include="images\amenities-3.jpg" />
@@ -2382,6 +2384,7 @@
     <Content Include="images\room-5.jpg" />
     <Content Include="images\room-6.jpg" />
     <Content Include="images\room.jpg" />
+    <Content Include="images\sea-theamed.jpg" />
     <Content Include="images\sitesecurity.jpg" />
     <Content Include="images\spaamenities.jpg" />
     <Content Include="images\StayWise.jpg" />
@@ -2427,7 +2430,6 @@
     <Content Include="Areas\Dashboard\Views\Academy\Index.cshtml" />
     <Content Include="Areas\Dashboard\Views\CSL\Index.cshtml" />
     <Content Include="Areas\Dashboard\Views\RoomsCatalog\Index.cshtml" />
-    <Content Include="images\spaamenities.webp" />
     <Content Include="Areas\Dashboard\Views\Reservations\PrintInvoice.cshtml" />
     <Content Include="Areas\Dashboard\Views\Housekeeping\_Action.cshtml" />
     <Content Include="Areas\Dashboard\Views\Housekeeping\_Delete.cshtml" />
@@ -2769,7 +2771,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
