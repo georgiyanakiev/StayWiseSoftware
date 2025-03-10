@@ -93,9 +93,9 @@ namespace PMS.Areas.Dashboard.Controllers
                                                <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
                                                <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
                                                <p><strong>Email:</strong> {reservation.Email}</p>
-                                               <p><strong>Fee Per Night:</strong> ${reservation.FeePerNight:0.00}</p>
+                                               <p><strong>Fee Per Night:</strong> BGN {reservation.FeePerNight:0.00}</p>
                                                <p><strong>Length Of Stay:</strong> {reservation.LengthOfStay:0}</p>
-                                               <p><strong>Total Amount:</strong> ${reservation.TotalAmount:0.00}</p>
+                                               <p><strong>Total Amount:</strong> BGN {reservation.TotalAmount:0.00}</p>
                                            </div>
                                            <p>We look forward to welcoming you and ensuring you have a wonderful stay.</p>
                                        </div>
