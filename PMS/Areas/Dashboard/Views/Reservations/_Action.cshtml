@@ -7,11 +7,11 @@
             <h5 class="modal-title">
                 @if (Model.ID > 0)
                 {
-                    <span>Edit Reservation</span>
+                    <span>Редактиране на резервация</span>
                 }
                 else
                 {
-                    <span>Create Reservation</span>
+                    <span>Създаване на резервация</span>
                 }
             </h5>
             <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -22,7 +22,7 @@
             <form id="actionForm">
                 <input type="hidden" name="ID" value="@Model.ID" />
                 <div class="form-group">
-                    <label>Reservation Packages</label>
+                    <label>Пакети за резервация</label>
                     <select class="form-control" name="ReservationPackageID">
                         @if (Model.ReservationPackages != null)
                         {
@@ -36,80 +36,80 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Name</label>
+                    <label>Име</label>
                     <input class="form-control" name="Name" placeholder="Enter Reservation Name." value="@Model.Name">
                 </div>
                 <div class="form-group">
-                    <label>Description</label>
+                    <label>Описание</label>
                     <textarea class="form-control" name="Description" placeholder="Enter Reservation Description.">@Model.Description</textarea>
                 </div>
                 <div class="form-group">
-                    <label for="CheckInDate">Check-In Date</label>
+                    <label for="CheckInDate">Дата на настаняване</label>
                     <input type="date" class="form-control" name="CheckInDate" id="CheckInDate"
                            value="@Model.CheckInDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-In Date" />
                 </div>
                 <div class="form-group">
-                    <label for="CheckOutDate">Check-Out Date</label>
+                    <label for="CheckOutDate">Дата на напускане</label>
                     <input type="date" class="form-control" name="CheckOutDate" id="CheckOutDate"
                            value="@Model.CheckOutDate?.ToString(" yyyy-MM-dd")" placeholder="Enter Check-Out Date" />
                 </div>
                 <div class="form-group">
-                    <label>Reservation Number</label>
+                    <label>Номер на резервация</label>
                     <input class="form-control" name="ReservationNumber" placeholder="Enter Reservation Number." value="@Model.ReservationNumber">
                 </div>
                 <div class="form-group">
-                    <label>Length Of Stay</label>
+                    <label>Продължителност на престоя</label>
                     <input type="number" class="form-control" name="LengthOfStay" id="LengthOfStay" placeholder="Enter Length Of Stay." value="@Model.LengthOfStay">
                 </div>
                 <div class="form-group">
-                    <label>Fee Per Night</label>
+                    <label>Такса на вечер</label>
                     <input type="text" class="form-control" name="FeePerNight" id="FeePerNight" readonly>
                 </div>
                 <div class="form-group">
-                    <label>Adults</label>
+                    <label>Възрастни</label>
                     <textarea class="form-control" name="Adults" placeholder="Adults">@Model.Adults</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Children</label>
+                    <label>Деца</label>
                     <textarea class="form-control" name="Children" placeholder="Children">@Model.Children</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Total Amount</label>
+                    <label>Обща сума</label>
                     <input type="text" class="form-control" name="TotalAmount" id="TotalAmount" placeholder="Total Amount" readonly>
                 </div>
                 <div class="form-group">
-                    <label>Payment Method</label>
+                    <label>Метод на плащане</label>
                     <select class="form-control" name="PaymentMethod">
-                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Credit Card</option>
+                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Кредитна карта</option>
                         <option value="PayPal" @(Model.PaymentMethod == "PayPal" ? "selected" : string.Empty)>PayPal</option>
-                        <option value="Bank Transfer" @(Model.PaymentMethod == "Bank Transfer" ? "selected" : string.Empty)>Bank Transfer</option>
-                        <option value="Cash" @(Model.PaymentMethod == "Cash" ? "selected" : string.Empty)>Cash</option>
+                        <option value="Bank Transfer" @(Model.PaymentMethod == "Bank Transfer" ? "selected" : string.Empty)>Банков превод</option>
+                        <option value="Cash" @(Model.PaymentMethod == "Cash" ? "selected" : string.Empty)>В брой</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Email</label>
+                    <label>Имейл</label>
                     <textarea class="form-control" name="Email" placeholder="Enter Email.">@Model.Email</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Phone Number</label>
+                    <label>Телефонен номер</label>
                     <textarea class="form-control" name="PhoneNumber" placeholder="Enter Phone Number.">@Model.PhoneNumber</textarea>
                 </div>
                 <div class="form-group">
-                    <label>Reservation Status</label>
+                    <label>Статус на резервацията</label>
                     <select class="form-control" name="ReservationStatus">
-                        <option value="Confirmed" @(Model.ReservationStatus == "Confirmed" ? "selected" : string.Empty)>Confirmed</option>
-                        <option value="Canceled" @(Model.ReservationStatus == "Canceled" ? "selected" : string.Empty)>Canceled</option>
-                        <option value="Booking requested" @(Model.ReservationStatus == "Booking requested" ? "selected" : string.Empty)>Booking requested</option>
-                        <option value="Booking expired" @(Model.ReservationStatus == "Booking expired" ? "selected" : string.Empty)>Booking expired</option>
-                        <option value="Booking rejected" @(Model.ReservationStatus == "Booking rejected" ? "selected" : string.Empty)>Booking rejected</option>
+                        <option value="Confirmed" @(Model.ReservationStatus == "Confirmed" ? "selected" : string.Empty)>Потвърдена</option>
+                        <option value="Canceled" @(Model.ReservationStatus == "Canceled" ? "selected" : string.Empty)>Отменена</option>
+                        <option value="Booking requested" @(Model.ReservationStatus == "Booking requested" ? "selected" : string.Empty)>Заявена резервация</option>
+                        <option value="Booking expired" @(Model.ReservationStatus == "Booking expired" ? "selected" : string.Empty)>Заявена резервация</option>
+                        <option value="Booking rejected" @(Model.ReservationStatus == "Booking rejected" ? "selected" : string.Empty)>Отхвърлена резервация</option>
                     </select>
                 </div>
             </form>
             <div class="errorDiv"></div>
         </div>
         <div class="modal-footer">
-            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Save</button>
-            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Close</button>
+            <button id="actionButton" type="button" class="btn btn-primary"><i class="fas fa-save mr-1"></i> Запази</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal"><i class="fas fa-times mr-1"></i> Затвори</button>
         </div>
     </div>
 }
