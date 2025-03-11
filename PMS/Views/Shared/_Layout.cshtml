@@ -23,7 +23,7 @@
 
     <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,700" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700" rel="stylesheet">
-    <link href="~/Areas/Dashboard/Content/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet">   
+    <link href="~/Areas/Dashboard/Content/fontawesome-free-5.11.2-web/css/all.css" rel="stylesheet">
     <script src="~/Areas/Dashboard/Content/vendor/jquery/jquery.min.js"></script>
     <script src="~/Areas/Dashboard/Content/vendor/bootstrap/js/bootstrap.bundle.js"></script>
     <!-- Animate.css -->
@@ -110,7 +110,7 @@
             <div class="top">
                 <div class="container">
                     <div class="row">
-                        <div class="col-xs-4">              
+                        <div class="col-xs-4">
                         </div>
                         @if (!User.Identity.IsAuthenticated)
                         {
@@ -158,7 +158,7 @@
                             </div>
                         </div>
                         <div class="col-xs-10 text-right menu-1">
-                            <ul>                               
+                            <ul>
                                 <li class="active"><a href="@Url.Action("Index","Home")">Начало</a></li>
                                 <li class="active"><a href="@Url.Action("Index","RoomsCatalog")">Хотелски стаи</a></li>
                                 <li class="active"><a href="@Url.Action("Index","Diningbar")">Ресторант &amp; Бар</a></li>
@@ -284,8 +284,8 @@
                 <div class="col-md-3 col-md-push-1">
                     <h4>Contact Information</h4>
                     <ul class="colorlib-footer-links">
-                        <li>Sofia,<br>Bulgaria,</li>             
-                        <li><a href="mailto:staywisesoftware@gmail.com">Контакти: staywisesoftware@gmail.com</a></li> 
+                        <li>Sofia,<br>Bulgaria,</li>
+                        <li><a href="mailto:staywisesoftware@gmail.com">Контакти: staywisesoftware@gmail.com</a></li>
                         <li><a href=""></a>2025. Всички права запазени.</li>
                     </ul>
                 </div>
@@ -295,7 +295,7 @@
                     <p>
                         <small class="block">
                             <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-                            
+
                             <script>document.write(new Date().getFullYear());</script> Всички права запазени. <i class="icon-heart3" aria-hidden="true"></i> by <a href="https://staywisesoftware.com" target="_blank">staywisesoftware.com</a>
                             <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
                         </small>
@@ -310,7 +310,16 @@
     </div>
 </body>
 </html>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HT9R5QVS27"></script>
+
 <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-HT9R5QVS27');
+
     function submitLogoutForm(event) {
         event.preventDefault();
         document.getElementById('logout-spinner').style.display = 'block';
