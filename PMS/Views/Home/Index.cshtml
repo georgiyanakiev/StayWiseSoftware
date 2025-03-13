@@ -3,418 +3,490 @@
 @{
     ViewBag.Title = "Index";
 }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
 
-<aside id="colorlib-hero">
-    <div class="flexslider">
-        <ul class="slides">
-            <li style="background-image: url(/images/pexels-wildlittlethingsphoto-3215519.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h1>StayWiseSoftware</h1>
-                                <h2>
-                                    "Уморени ли сте от управлението на имоти с безкрайни Excel таблици? Нашата система за управление на имоти опростява резервациите, фактурирането, почистването и много други – всичко на едно място. Кажете сбогом на ръчните грешки и приветствайте ефективността. Изпробвайте я сега!"
-                                </h2>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-pixabay-271639.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>StayWiseSoftware</h2>
-                                <h1>За Нас.</h1>
-                                <h2>
-                                    StayWiseSoftware е доставчик на софтуер за хотелиерство, посветен на помощ на хотелиерите да максимизират печалбите си чрез увеличаване на директните продажби и подобряване на имиджа на марката.
-                                    Ние приоритизираме увеличаването на вашата видимост и осигуряването на безпроблемен контрол върху заетостта на хотела, репутацията и печалбата. Чрез споделяне на нашия опит и най-добри практики на пазара предлагаме безплатни образователни услуги, за да овластим хотелиерите.
-                                </h2>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-pixabay-261169.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>StayWiseSoftware</h2>
-                                <h1>Нашата система за управление на хотели</h1>
-                                <h2>
-                                    Повишете управлението на имотите си с нашата обширна система за управление на имоти (PMS), проектирана да предоставя изключителна стойност и премиум опит. Нашата интегрирана система включва:
-                                    Робустен резервационен двигател: Оптимизирайте резервациите и максимизирайте процентите на заетост с нашата интуитивна резервационна платформа.
-                                    Многофункционално клиентско изживяване: Подобрете удовлетворението на гостите с нашия универсален PMS, съобразен с различни нужди в хотелиерството.
-                                    Обширни възможности: Безпроблемно интегрирайте с различни продукти в нашия пакет софтуер за управление на хотели, за да оптимизирате операциите и анализа.
-                                    Превърнете управлението на имотите си днес с нашите иновационни решения, които повишават ефективността и подобряват изживяванията на гостите!
-                                </h2>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-olly-3771110.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>Добре дошли в StayWiseSoftware</h2>
-                                <h1>Луксозен хотел</h1>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-mike-van-schoonderwalt-1884800-5511103.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>Открийте и се насладете</h2>
-                                <h1>Всичко, от което се нуждаете в StayWiseSoftware</h1>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-cottonbro-9198189.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluids">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>Вие сте поканени</h2>
-                                <h1>Знаем как да ви угодим</h1>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-            <li style="background-image: url(/images/pexels-cottonbro-5378703.jpg);">
-                <div class="overlay"></div>
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
-                            <div class="slider-text-inner text-center">
-                                <h2>Елате и се насладете на незабравимите нощи</h2>
-                                <h1>В сърцето на StayWiseSoftware</h1>
-                                <p>
-                                    <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
-                                    <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </li>
-        </ul>
-    </div>
-</aside>
-@if (Model != null)
-{
-    <div id="colorlib-reservation">
-        <div class="container">
-            <div class="row">
-                <div class="search-wrap">
-                    <form asp-action="CreateReservation" asp-controller="Reservations" method="post" class="colorlib-form">
-                        @Html.AntiForgeryToken()
-                        <div class="form-inline d-flex flex-wrap justify-content-start align-items-center">
-                            <div class="form-group mx-2">
-                                <label for="CheckInDate">Дата на настаняване:</label>
-                                <div class="form-field">
-                                    <i class="icon icon-calendar2"></i>
-                                    <input type="date" class="form-control" asp-for="CheckInDate" />
-                                    @Html.ValidationMessageFor(m => m.CheckInDate, "", new { @class = "text-danger" })
-                                </div>
-                            </div>
-                            <div class="form-group mx-2">
-                                <label for="CheckOutDate">Дата на напускане:</label>
-                                <div class="form-field">
-                                    <i class="icon icon-calendar2"></i>
-                                    <input type="date" class="form-control" asp-for="CheckOutDate" />
-                                    @Html.ValidationMessageFor(m => m.CheckOutDate, "", new { @class = "text-danger" })
-                                </div>
-                            </div>
-                            <div class="form-group mx-2">
-                                <label for="Name">Име:</label>
-                                <div class="form-field">
-                                    <input class="form-control" asp-for="Name" placeholder="Enter Reservation Name" />
-                                    @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
-                                </div>
-                            </div>
-                            <div class="form-group mx-1">
-                                <label for="Adults">Възрастни:</label>
-                                <div class="form-field">
-                                    <input type="number" class="form-control" asp-for="Adults" placeholder="Adults" />
-                                    @Html.ValidationMessageFor(m => m.Adults, "", new { @class = "text-danger" })
-                                </div>
-                            </div>
-                            <div class="form-group mx-1">
-                                <label for="Children">Деца:</label>
-                                <div class="form-field">
-                                    <input type="number" class="form-control" asp-for="Children" placeholder="Children" />
-                                    @Html.ValidationMessageFor(m => m.Children, "", new { @class = "text-danger" })
-                                </div>
-                            </div>
-                            <div class="form-group mx-1">
-                                <label for="Children">Резервирай сега:</label>
-                                <div class="form-field">
-                                    <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
-                                            class="data-btn btn btn-success"
-                                            type="button"
-                                            data-toggle="modal"
-                                            data-target="#actionModal">
-                                        <i class="fas fa-plus mr-1"></i> Резервирай сега
-                                    </button>
+    <title>StaywiseSoftware</title>
+    <style>
+        .staywise-section {
+            padding: 60px 0;
+        }
+
+            .staywise-section h2 {
+                font-size: 36px;
+                margin-bottom: 20px;
+            }
+
+            .staywise-section p {
+                font-size: 18px;
+                margin-bottom: 40px;
+            }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature {
+            background: #ffffff; /* White background for features */
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+            .feature:hover {
+                transform: translateY(-5px); /* Subtle hover effect */
+            }
+
+            .feature i {
+                font-size: 40px;
+                color: #007bff; /* Icon color */
+                margin-bottom: 15px;
+            }
+
+            .feature h3 {
+                font-size: 24px;
+                margin-bottom: 10px;
+            }
+
+        .mission {
+            margin-top: 40px;
+        }
+
+            .mission h3 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+        .owl-carousel .owl-item img {
+            -webkit-backface-visibility: hidden;
+        }
+
+        .logoff-button-container .btn-warning {
+            background-color: #f0ad4e;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+            .logoff-button-container .btn-warning:hover {
+                background-color: #ec971f;
+            }
+
+        .btn {
+            padding: 10px 14px;
+        }
+
+        .monitor-frame {
+            position: relative;
+            max-width: 100%; /* Ensure it takes full width */
+            margin: auto; /* Center the frame */
+        }
+
+        .monitor-description {
+            margin-bottom: 20px; /* Spacing between description and images */
+        }
+
+        .swiper {
+            width: 100%;
+            height: 400px; /* Adjust the height as needed */
+        }
+
+        .swiper-slide {
+            background-size: cover; /* Ensure the image covers the slide */
+            background-position: center; /* Center the image */
+        }
+
+    </style>
+</head>
+<body>
+    <aside id="colorlib-hero">
+        <div class="flexslider">
+            <ul class="slides">
+                <li style="background-image: url(/images/pexels-wildlittlethingsphoto-3215519.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h1>StayWiseSoftware</h1>
+                                    <h2>
+                                        "Уморени ли сте от управлението на имоти с безкрайни Excel таблици? Нашата система за управление на имоти опростява резервациите, фактурирането, почистването и много други – всичко на едно място. Кажете сбогом на ръчните грешки и приветствайте ефективността. Изпробвайте я сега!"
+                                    </h2>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                    </form>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-pixabay-271639.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>StayWiseSoftware</h2>
+                                    <h1>За Нас.</h1>
+                                    <h2>
+                                        StayWiseSoftware е доставчик на софтуер за хотелиерство, посветен на помощ на хотелиерите да максимизират печалбите си чрез увеличаване на директните продажби и подобряване на имиджа на марката.
+                                        Ние приоритизираме увеличаването на вашата видимост и осигуряването на безпроблемен контрол върху заетостта на хотела, репутацията и печалбата. Чрез споделяне на нашия опит и най-добри практики на пазара предлагаме безплатни образователни услуги, за да овластим хотелиерите.
+                                    </h2>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-pixabay-261169.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-8 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>StayWiseSoftware</h2>
+                                    <h1>Нашата система за управление на хотели</h1>
+                                    <h2>
+                                        Повишете управлението на имотите си с нашата обширна система за управление на имоти (PMS), проектирана да предоставя изключителна стойност и премиум опит. Нашата интегрирана система включва:
+                                        Робустен резервационен двигател: Оптимизирайте резервациите и максимизирайте процентите на заетост с нашата интуитивна резервационна платформа.
+                                        Многофункционално клиентско изживяване: Подобрете удовлетворението на гостите с нашия универсален PMS, съобразен с различни нужди в хотелиерството.
+                                        Обширни възможности: Безпроблемно интегрирайте с различни продукти в нашия пакет софтуер за управление на хотели, за да оптимизирате операциите и анализа.
+                                        Превърнете управлението на имотите си днес с нашите иновационни решения, които повишават ефективността и подобряват изживяванията на гостите!
+                                    </h2>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-olly-3771110.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>Добре дошли в StayWiseSoftware</h2>
+                                    <h1>Луксозен хотел</h1>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-mike-van-schoonderwalt-1884800-5511103.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>Открийте и се насладете</h2>
+                                    <h1>Всичко, от което се нуждаете в StayWiseSoftware</h1>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-cottonbro-9198189.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluids">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>Вие сте поканени</h2>
+                                    <h1>Знаем как да ви угодим</h1>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li style="background-image: url(/images/pexels-cottonbro-5378703.jpg);">
+                    <div class="overlay"></div>
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-12 col-md-offset-3 slider-text">
+                                <div class="slider-text-inner text-center">
+                                    <h2>Елате и се насладете на незабравимите нощи</h2>
+                                    <h1>В сърцето на StayWiseSoftware</h1>
+                                    <p>
+                                        <a class="btn btn-primary btn-demo" href="@Url.Action("ViewDetail", "Home")">Вижте подробности</a>
+                                        <a class="btn btn-primary btn-learn" href="@Url.Action("KnowMore", "Home")">Научете повече</a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </aside>
+    @if (Model != null)
+    {
+        <div id="colorlib-reservation">
+            <div class="container">
+                <div class="row">
+                    <div class="search-wrap">
+                        <form asp-action="CreateReservation" asp-controller="Reservations" method="post" class="colorlib-form">
+                            @Html.AntiForgeryToken()
+                            <div class="form-inline d-flex flex-wrap justify-content-start align-items-center">
+                                <div class="form-group mx-2">
+                                    <label for="CheckInDate">Дата на настаняване:</label>
+                                    <div class="form-field">
+                                        <i class="icon icon-calendar2"></i>
+                                        <input type="date" class="form-control" asp-for="CheckInDate" />
+                                        @Html.ValidationMessageFor(m => m.CheckInDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group mx-2">
+                                    <label for="CheckOutDate">Дата на напускане:</label>
+                                    <div class="form-field">
+                                        <i class="icon icon-calendar2"></i>
+                                        <input type="date" class="form-control" asp-for="CheckOutDate" />
+                                        @Html.ValidationMessageFor(m => m.CheckOutDate, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group mx-2">
+                                    <label for="Name">Име:</label>
+                                    <div class="form-field">
+                                        <input class="form-control" asp-for="Name" placeholder="Enter Reservation Name" />
+                                        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group mx-1">
+                                    <label for="Adults">Възрастни:</label>
+                                    <div class="form-field">
+                                        <input type="number" class="form-control" asp-for="Adults" placeholder="Adults" />
+                                        @Html.ValidationMessageFor(m => m.Adults, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group mx-1">
+                                    <label for="Children">Деца:</label>
+                                    <div class="form-field">
+                                        <input type="number" class="form-control" asp-for="Children" placeholder="Children" />
+                                        @Html.ValidationMessageFor(m => m.Children, "", new { @class = "text-danger" })
+                                    </div>
+                                </div>
+                                <div class="form-group mx-1">
+                                    <label for="Children">Резервирай сега:</label>
+                                    <div class="form-field">
+                                        <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
+                                                class="data-btn btn btn-success"
+                                                type="button"
+                                                data-toggle="modal"
+                                                data-target="#actionModal">
+                                            <i class="fas fa-plus mr-1"></i> Резервирай сега
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-}
+    }
 <div id="colorlib-services">
     <div class="container">
         <div class="row">
             <div class="col-md-3 animate-box text-center">
                 <div class="services">
                     <span class="icon">
-                        <i class="flaticon-reception"></i>
+                        <i class="flaticon-dashboard"></i>
                     </span>
-                    <h3>24/7 Рецепция</h3>
-                    <p>Нашият специализиран екип на рецепцията е тук за вас денонощно, за да осигури безпроблемен и приятен престой. Разположени в спокойно място, предлагаме приветлива атмосфера, в която гостите могат да се отпуснат и да намерят комфорт. Наблизо, спокойно река се вие през пейзажа, добавяйки чар на нашето гостоприемство.</p>
+                    <h3>Управление на резервации</h3>
+                    <p>Нашата система предлага интуитивно управление на резервации, което ви позволява лесно да следите наличността и да управлявате резервациите на гостите. Автоматизирайте процесите и намалете грешките, за да осигурите безпроблемно изживяване за вас и вашите клиенти.</p>
                 </div>
             </div>
             <div class="col-md-3 animate-box text-center">
                 <div class="services">
                     <span class="icon">
-                        <i class="flaticon-herbs"></i>
+                        <i class="flaticon-analytics"></i>
                     </span>
-                    <h3>Спа</h3>
-                    <p>Потопете се в крайната релаксация в нашите луксозни Спа Суити, където спокойствието среща комфорта. Разположени в спокойно обкръжение, тези суити предлагат мирно бягство от забързания живот. Насладете се на успокояващите звуци на близкия поток, докато се отпускате в стил, заобиколени от красотата на природата и нежната прегръдка на спокойствието.</p>
+                    <h3>Отчети и анализи</h3>
+                    <p>Използвайте мощни инструменти за анализи и отчети, за да получите ценна информация за вашия бизнес. Следете производителността, приходите и задоволството на клиентите, за да взимате информирани решения и да оптимизирате операциите си.</p>
                 </div>
             </div>
             <div class="col-md-3 animate-box text-center">
                 <div class="services">
                     <span class="icon">
-                        <i class="flaticon-car"></i>
+                        <i class="flaticon-user"></i>
                     </span>
-                    <h3>Трансферни Услуги</h3>
-                    <p>Изживейте безпроблемно пътуване с нашите Трансферни Услуги, предназначени да ви осигурят комфорт и удобство. Нашият специализиран екип гарантира, че пътуването ви е гладко и безпроблемно, независимо дали пристигате или заминавате. Насладете се на живописните гледки, докато пътувате в стил, знаейки, че всеки детайл е внимателно планиран, за да направи пътуването ви възможно най-приятно.</p>
+                    <h3>Персонализирани профили на гости</h3>
+                    <p>Създайте и управлявайте персонализирани профили на ваши гости, за да предложите уникални и персонализирани услуги. Разберете предпочитанията им и осигурете изключителен опит при всеки престой.</p>
                 </div>
             </div>
             <div class="col-md-3 animate-box text-center">
                 <div class="services">
                     <span class="icon">
-                        <i class="flaticon-cheers"></i>
+                        <i class="flaticon-settings"></i>
                     </span>
-                    <h3>Ресторант & Бар</h3>
-                    <p>Потопете сетивата си в нашия Ресторант & Бар, където кулинарните удоволствия се срещат с жива атмосфера. Тук ще намерите разнообразно меню, приготвено от най-добрите местни съставки, в комбинация с внимателно подбран избор на вина и коктейли. Насладете се на незабравимо кулинарно изживяване, докато опитвате изискани ястия и се отпуснете с приятели или семейство в приветлива обстановка, всичко това с поглед към зашеметяващи гледки. Присъединете се към нас за хранене, което празнува вкуса и гостоприемството!</p>
+                    <h3>Настройки и управление на услуги</h3>
+                    <p>Лесно управлявайте настройките на вашия имот и предлаганите услуги чрез нашата система. Персонализирайте услугите, ценовите политики и наличността, за да отговаряте на нуждите на вашия бизнес и да осигурите отличен опит за клиентите.</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<style>
-    .owl-carousel .owl-item img {
-        -webkit-backface-visibility: hidden;
-    }
+    <div id="colorlib-blog">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
+                    <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
+                    <h2>Нашият Блог</h2>
+                    <p>
+                        В малкото крайморско градче Несебър, далеч от шума на големите курорти, се намираше "Вълшебната къща" – малък семеен хотел, създаден с любов и внимание към детайла. Собственикът, Иван, някога бил обикновен пътешественик, но една вечер, докато наблюдавал залеза над Черно море, решил: "Ще създам място, където всеки гост ще се чувства у дома си."
 
-    .logoff-button-container .btn-warning {
-        background-color: #f0ad4e;
-        color: white;
-        border: none;
-        padding: 10px 15px;
-        font-size: 14px;
-        border-radius: 4px;
-        transition: background-color 0.3s;
-    }
+                        🛎️ Началото на едно приключение
+                        Хотелът започнал скромно – няколко уютни стаи, ръчно изработени мебели и сутрешен аромат на домашно приготвена баница. Иван и семейството му се грижели за всичко – от резервациите до посрещането на гостите с топла усмивка.
 
-        .logoff-button-container .btn-warning:hover {
-            background-color: #ec971f;
-        }
+                        Но с времето предизвикателствата не закъснели – двойни резервации, пропуснати заявки за стаи и трудности в управлението на приходите. Иван знаел, че за да продължи да расте, трябва да намери начин да оптимизира управлението на хотела, без да губи личния контакт с гостите си.
 
-    .btn {
-        padding: 10px 14px;
-    }
-</style>
-<div id="colorlib-blog">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
-                <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                <h2>Нашият Блог</h2>
-                <p>
-                    В малкото крайморско градче Несебър, далеч от шума на големите курорти, се намираше "Вълшебната къща" – малък семеен хотел, създаден с любов и внимание към детайла. Собственикът, Иван, някога бил обикновен пътешественик, но една вечер, докато наблюдавал залеза над Черно море, решил: "Ще създам място, където всеки гост ще се чувства у дома си."
+                        💡 Решението, което промени всичко
+                        След дълго проучване той открил StayWiseSoftware – модерна PMS система, която автоматизирала процесите му и му позволила да се фокусира върху това, което обичал най-много: да създава незабравими преживявания за гостите.
 
-                    🛎️ Началото на едно приключение
-                    Хотелът започнал скромно – няколко уютни стаи, ръчно изработени мебели и сутрешен аромат на домашно приготвена баница. Иван и семейството му се грижели за всичко – от резервациите до посрещането на гостите с топла усмивка.
+                        ✅ Онлайн резервации без грешки
+                        ✅ Автоматично управление на стаите и цените
+                        ✅ Интеграция с Booking, Expedia и Airbnb
+                        ✅ Детайлни отчети за по-добри бизнес решения
 
-                    Но с времето предизвикателствата не закъснели – двойни резервации, пропуснати заявки за стаи и трудности в управлението на приходите. Иван знаел, че за да продължи да расте, трябва да намери начин да оптимизира управлението на хотела, без да губи личния контакт с гостите си.
+                        ✨ Резултатът?
+                        "Вълшебната къща" се превърнала в едно от най-популярните места за настаняване в региона. Гостите оценявали не само уюта, но и перфектната организация. Иван вече имал повече време да се грижи за тях, да споделя историите си и да им показва магията на Несебър.
 
-                    💡 Решението, което промени всичко
-                    След дълго проучване той открил StayWiseSoftware – модерна PMS система, която автоматизирала процесите му и му позволила да се фокусира върху това, което обичал най-много: да създава незабравими преживявания за гостите.
-
-                    ✅ Онлайн резервации без грешки
-                    ✅ Автоматично управление на стаите и цените
-                    ✅ Интеграция с Booking, Expedia и Airbnb
-                    ✅ Детайлни отчети за по-добри бизнес решения
-
-                    ✨ Резултатът?
-                    "Вълшебната къща" се превърнала в едно от най-популярните места за настаняване в региона. Гостите оценявали не само уюта, но и перфектната организация. Иван вече имал повече време да се грижи за тях, да споделя историите си и да им показва магията на Несебър.
-
-                    🎯 Вашият хотел може да бъде следващата успешна история!
-                    Ако искате да оптимизирате бизнеса си и да създадете по-добро изживяване за гостите, опитайте StayWiseSoftware.
-                </p>
+                        🎯 Вашият хотел може да бъде следващата успешна история!
+                        Ако искате да оптимизирате бизнеса си и да създадете по-добро изживяване за гостите, опитайте StayWiseSoftware.
+                    </p>
+                </div>
             </div>
-        </div>
-        <div class="blog-flex">
-            <div class="video colorlib-video" style="background-image: url(/images/staywisesoftwaredashboard.jpg);">
-                <div class="overlay"></div>
-            </div>
-            <div class="blog-entry">
-                <div class="row">
-                    <div class="col-md-12 animate-box">
-                        <a href="@Url.Action("Index","Blog")" class="blog-post">
-                            <span class="img" style="background-image: url(/images/blog-1.jpg);"></span>
-                            <div class="desc">
-                                <span class="date">14 януари, 2018</span>
-                                <h3>Окончателно ръководство за най-доброто хранене</h3>
-                                <span class="cat">Активности</span>
-                            </div>
-                        </a>
+            <div class="blog-flex">
+                <div class="monitor-frame" id="monitorFrame">
+                    <div class="monitor-description text-center">
+                        <h2>Открийте мощността на StayWise Software</h2>
+                        <p>Нашата иновационна платформа предлага интегрирано решение за управление на хотели, което подобрява работния процес и увеличава удовлетворението на клиентите. Разгледайте нашите ключови функции и визуализирайте как StayWise Software може да трансформира вашия бизнес.</p>
                     </div>
-                    <div class="col-md-12 animate-box">
-                        <a href="@Url.Action("Index2","Blog")" class="blog-post">
-                            <span class="img" style="background-image: url(/images/blog-2.jpg);"></span>
-                            <div class="desc">
-                                <span class="date">January 14, 2018</span>
-                                <h3>Как тези 5 души намериха пътя към мечтаното си пътуване</h3>
-                                <span class="cat">Activities</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-md-12 animate-box">
-                        <a href="@Url.Action("Index3","Blog")" class="blog-post">
-                            <span class="img" style="background-image: url(/images/blog-3.jpg);"></span>
-                            <div class="desc">
-                                <span class="date">14 януари, 2018</span>
-                                <h3>Нашият тайният островен тур с лодка е само за вас</h3>
-                                <span class="cat">Активности</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-md-12 animate-box text-right">
-                        <a href="#">Вижте всички публикации в блога <i class="icon-arrow-right3"></i></a>
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide" style="background-image: url('/images/CustomerPMS.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/staywisesoftwaredashboard.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/reports.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/reservations.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/Rooms.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/housekeeping.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/tasks.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/events.jpg');"></div>
+                            <div class="swiper-slide" style="background-image: url('/images/academy.jpg');"></div>
+                        </div>
+                        <div class="swiper-pagination"></div> <!-- Optional Pagination -->
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
-<div id="colorlib-testimony" class="colorlib-light-grey">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
-                <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                <h2>Нашите удовлетворени гости казват</h2>
-                <p>Гордеем се с това, че споделяме нашето пътуване на успех, история, тъкана далеч отвъд отдалечените планини, в земи, непокътнати от времето — където историите на Натали Милър и Сара Джоунс тихо се разгръщат сред шепотите на слепите текстове.</p>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 animate-box">
-                <div class="testimony text-center">
-                    <span class="img-user" style="background-image: url(/images/person2.jpg);"></span>
-                    <span class="user">Иван Димитров</span>
-                    <small>Доволни Клиенти</small>
-                    <blockquote>
-                        <p>"Никога не съм се чувствал толкова добре при престой. Обслужването беше невероятно, а изгледът беше зашеметяващ! Определено ще се върна."</p>
-                    </blockquote>
+    <div id="staywise-software" class="staywise-section colorlib-light-grey">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center colorlib-heading animate-box">
+                    <h2>StayWise Software</h2>
+                    <p>StayWise Software е посветен на революцията в индустрията на хотелиерството с иновативни технологии и изключително обслужване. Нашата платформа предлага цялостен комплект от инструменти, проектирани да подобрят оперативната ефективност, да подобрят опита на гостите и да максимизират приходите.</p>
                 </div>
             </div>
-            <div class="col-md-4 animate-box">
-                <div class="testimony text-center">
-                    <span class="img-user" style="background-image: url(/images/person1.jpg);"></span>
-                    <span class="user">Натали Петрова</span>
-                    <small>Посетител</small>
-                    <blockquote>
-                        <p>"Спа процедурите бяха просто небесни. Местоположението беше перфектно и атмосферата безценна. Не мога да препоръчам достатъчно!"</p>
-                    </blockquote>
+            <div class="row features">
+                <div class="col-md-4 animate-box">
+                    <div class="feature text-center">
+                        <i class="icon-tools" aria-hidden="true"></i>
+                        <h3>Цялостно управление</h3>
+                        <p>Управлявайте всеки аспект на вашия имот без усилие, от резервации до фактуриране, с нашата система за управление на имоти всичко в едно.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-box">
+                    <div class="feature text-center">
+                        <i class="icon-users" aria-hidden="true"></i>
+                        <h3>Подобрено изживяване на гостите</h3>
+                        <p>Предоставете на вашите гости персонализирани изживявания чрез нашия интуитивен интерфейс, осигурявайки им чувство за стойност и признание по време на престоя им.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 animate-box">
+                    <div class="feature text-center">
+                        <i class="icon-chart-line" aria-hidden="true"></i>
+                        <h3>Данни, водещи до прозрения</h3>
+                        <p>Използвайте аналитични и отчетни функции, за да взимате информирани решения, които да подпомогнат растежа и рентабилността на вашия имот.</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-md-4 animate-box">
-                <div class="testimony text-center">
-                    <span class="img-user" style="background-image: url(/images/person3.jpg);"></span>
-                    <span class="user">Анна Николова</span>
-                    <small>Посетител</small>
-                    <blockquote>
-                        <p>"Моят престой беше просто съвършен. Персоналът беше толкова приятелски и внимателен. Със сигурност ще доведа семейството си следващия път."</p>
-                    </blockquote>
+            <div class="row mission">
+                <div class="col-md-12 text-center animate-box">
+                    <h3>Нашата мисия</h3>
+                    <p>В StayWise Software нашата мисия е да дадем възможност на бизнесите в хотелиерството с инструментите, от които се нуждаят, за да процъфтяват в конкурентна среда, подобрявайки както оперативната ефективност, така и удовлетвореността на гостите.</p>
                 </div>
             </div>
         </div>
     </div>
-</div>
-
-<div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
+    <div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+        </div>
     </div>
-</div>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-HT9R5QVS27"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HT9R5QVS27"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-    gtag('config', 'G-HT9R5QVS27');
+        gtag('config', 'G-HT9R5QVS27');
 
-    $(".data-btn").click(function () {
-        $.ajax({
-            url: $(this).attr("data-href"),
-        })
-            .done(function (response) {
-                $("#actionModal .modal-dialog").html(response);
-            });
-    });
+        $(".data-btn").click(function () {
+            $.ajax({
+                url: $(this).attr("data-href"),
+            })
+                .done(function (response) {
+                    $("#actionModal .modal-dialog").html(response);
+                });
+        });
+
+        const swiper = new Swiper('.swiper', {
+            // Optional parameters
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+        });
 
 
-</script>
+    </script>
+</body>
+</html>
