@@ -28,6 +28,22 @@
                 margin-bottom: 40px;
             }
 
+        .services {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+            .services i {
+                font-size: 40px; /* Adjust icon size */
+                color: #007bff; /* Change color if needed */
+                margin-bottom: 15px;
+                display: block;
+            }
+
         .features {
             margin-top: 40px;
         }
@@ -36,7 +52,7 @@
             background: #ffffff; /* White background for features */
             border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
             transition: transform 0.3s;
         }
 
@@ -53,6 +69,7 @@
             .feature h3 {
                 font-size: 24px;
                 margin-bottom: 10px;
+
             }
 
         .mission {
@@ -89,7 +106,9 @@
         .monitor-frame {
             position: relative;
             max-width: 100%; /* Ensure it takes full width */
+            height: 70%; /* Ensure it takes full width */
             margin: auto; /* Center the frame */
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.8);
         }
 
         .monitor-description {
@@ -99,18 +118,20 @@
         .swiper {
             width: 100%;
             height: 400px; /* Adjust the height as needed */
+            background-repeat: no-repeat; /* Prevents repetition */
         }
 
         .swiper-slide {
             background-size: cover; /* Ensure the image covers the slide */
             background-position: center; /* Center the image */
+
         }
 
         .card {
             margin: 10px 0;
             padding: 20px;
             border: none;
-            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.8);
             border-radius: 10px;
         }
     </style>
@@ -326,7 +347,7 @@
                 <div class="col-md-3 animate-box text-center">
                     <div class="services">
                         <span class="icon">
-                            <i class="flaticon-dashboard"></i>
+                            <i class="fas fa-chart-line"></i>
                         </span>
                         <h3>Управление на резервации</h3>
                         <p>Нашата система предлага интуитивно управление на резервации, което ви позволява лесно да следите наличността и да управлявате резервациите на гостите. Автоматизирайте процесите и намалете грешките, за да осигурите безпроблемно изживяване за вас и вашите клиенти.</p>
@@ -335,7 +356,7 @@
                 <div class="col-md-3 animate-box text-center">
                     <div class="services">
                         <span class="icon">
-                            <i class="flaticon-analytics"></i>
+                            <i class="fas fa-chart-bar"></i>
                         </span>
                         <h3>Отчети и анализи</h3>
                         <p>Използвайте мощни инструменти за анализи и отчети, за да получите ценна информация за вашия бизнес. Следете производителността, приходите и задоволството на клиентите, за да взимате информирани решения и да оптимизирате операциите си.</p>
@@ -344,7 +365,7 @@
                 <div class="col-md-3 animate-box text-center">
                     <div class="services">
                         <span class="icon">
-                            <i class="flaticon-user"></i>
+                            <i class="fas fa-users"></i>
                         </span>
                         <h3>Персонализирани профили на гости</h3>
                         <p>Създайте и управлявайте персонализирани профили на ваши гости, за да предложите уникални и персонализирани услуги. Разберете предпочитанията им и осигурете изключителен опит при всеки престой.</p>
@@ -353,7 +374,7 @@
                 <div class="col-md-3 animate-box text-center">
                     <div class="services">
                         <span class="icon">
-                            <i class="flaticon-settings"></i>
+                            <i class="fas fa-cog"></i>
                         </span>
                         <h3>Настройки и управление на услуги</h3>
                         <p>Лесно управлявайте настройките на вашия имот и предлаганите услуги чрез нашата система. Персонализирайте услугите, ценовите политики и наличността, за да отговаряте на нуждите на вашия бизнес и да осигурите отличен опит за клиентите.</p>
@@ -443,7 +464,7 @@
                 </div>
                 <div class="col-md-4 animate-box">
                     <div class="feature text-center">
-                        <i class="icon-chart-line" aria-hidden="true"></i>
+                        <i class="fas fa-chart-line" aria-hidden="true"></i>
                         <h3>Данни, водещи до прозрения</h3>
                         <p>Използвайте аналитични и отчетни функции, за да взимате информирани решения, които да подпомогнат растежа и рентабилността на вашия имот.</p>
                     </div>
