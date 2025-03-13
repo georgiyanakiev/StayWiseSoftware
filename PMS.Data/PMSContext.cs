@@ -35,9 +35,9 @@ namespace PMS.Data
        {
        }
 
-      //   public PMSContext() : base("PMSConnectionString")
-      //   {
-      //   }
+     //   public PMSContext() : base("PMSConnectionString")
+     //   {
+     //   }
 
         public static PMSContext Create()
         {
