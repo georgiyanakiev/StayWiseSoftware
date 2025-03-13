@@ -2400,6 +2400,16 @@
     <Content Include="images\spaamenities.jpg" />
     <Content Include="images\StayWise.jpg" />
     <Content Include="images\staywisesoftwaredashboard.jpg" />
+    <Content Include="images\swiperimages\accomodations.jpg" />
+    <Content Include="images\swiperimages\accomodationtypes.jpg" />
+    <Content Include="images\swiperimages\Dashboard.jpg" />
+    <Content Include="images\swiperimages\events.jpg" />
+    <Content Include="images\swiperimages\housekeeping.jpg" />
+    <Content Include="images\swiperimages\reports.jpg" />
+    <Content Include="images\swiperimages\reservations.jpg" />
+    <Content Include="images\swiperimages\staywisesoftware.jpg" />
+    <Content Include="images\swiperimages\staywisesoftwaredashboard.jpg" />
+    <Content Include="images\swiperimages\taskmanagement.jpg" />
     <Content Include="images\tasks.jpg" />
     <Content Include="Scripts\bootstrap-datepicker.js" />
     <Content Include="Scripts\bootstrap.bundle.js" />
@@ -2785,7 +2795,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
