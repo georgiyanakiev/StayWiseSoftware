@@ -103,6 +103,69 @@
                 text-decoration: underline;
                 color: #000;
             }
+        #colorlib-footer {
+            background-color: white !important; /* Ensure white background */
+            border: 2px solid black;
+            padding: 20px;
+            border-radius: 10px; /* Rounded edges for a card-like effect */
+            max-width: 100%;
+            margin: 0 auto; /* Center the footer */
+            color: black; /* Ensure all text is black */
+            font-family: Arial, sans-serif; /* Clean, professional font */
+        }
+
+            #colorlib-footer .container {
+                background-color: white; /* White card effect */
+                padding: 20px;
+                border-radius: 10px;
+                color: black; /* Ensure text inside the container is black */
+            }
+
+            #colorlib-footer p {
+                color: black !important; /* Ensure paragraphs are black */
+                font-size: 16px; /* Adjust text size for readability */
+                line-height: 1.6; /* Improve spacing for readability */
+                font-weight: 400; /* Ensure a modern, clean weight */
+            }
+
+            #colorlib-footer a {
+                color: black; /* Black text for links */
+                text-decoration: none;
+                font-weight: bold; /* Make links stand out */
+            }
+
+                #colorlib-footer a:hover {
+                    text-decoration: underline;
+                }
+
+        .colorlib-widget h4 {
+            color: black !important; /* Ensure headings remain black */
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .colorlib-footer-links li {
+            list-style: none;
+        }
+
+            .colorlib-footer-links li a {
+                color: black !important; /* Ensure footer links remain black */
+                font-size: 15px;
+            }
+
+                .colorlib-footer-links li a:hover {
+                    text-decoration: underline;
+                }
+
+        .colorlib-social-icons li {
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+            .colorlib-social-icons li a {
+                font-size: 18px;
+                color: black !important;
+            }
     </style>
     <div class="colorlib-loader"></div>
     <div id="page">
@@ -191,36 +254,7 @@
             </div>
         </nav>
         @RenderBody()
-        <div id="colorlib-subscribe" style="background-image: url(/images/img_bg_2.jpg);">
-            <div class="overlay"></div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12 text-center colorlib-heading animate-box">
-                        <span>
-                            <i class="icon-star-full"></i>
-                            <i class="icon-star-full"></i>
-                            <i class="icon-star-full"></i>
-                            <i class="icon-star-full"></i>
-                            <i class="icon-star-full"></i>
-                        </span>
-                        <h2>Абонирайте се за нашия бюлетин</h2>
-                        <p>Вземете 50% отстъпка за всяка стая. Резервирайте сега!</p>
-                        <button class="btn-active" onclick="location.href='@Url.Action("Index","Subscribe")'" style="
-                           background-color: #007bff;
-                           color: white;
-                           border: none;
-                           padding: 10px 20px;
-                           font-size: 16px;
-                           border-radius: 25px;
-                           cursor: pointer;
-                           transition: background 0.3s;">
-                            Абонирайте се
-                        </button>
-
-                    </div>
-                </div>
-            </div>
-        </div>
+      
     </div>
     <footer id="colorlib-footer" role="contentinfo">
         <div class="container">
@@ -230,26 +264,7 @@
                         @Variables.HotelFullName
                     </h4>
                     <p>
-                        Оптимизирайте управлението на вашия хотел с StayWiseSoftware! 🏨🚀
-
-                        StayWiseSoftware е иновативна PMS система, създадена специално за хотели, къщи за гости и апарт-хотели. Независимо дали управлявате малък семеен хотел или голям комплекс, нашият софтуер ви помага да спестите време, да увеличите приходите и да подобрите обслужването на гостите!
-
-                        💡 Защо да изберете StayWiseSoftware?
-
-                        ✅ Онлайн резервации без грешки – синхронизирайте наличностите си в реално време
-                        ✅ Автоматизирано управление на стаите и цените – динамично ценообразуване за максимални приходи
-                        ✅ Интуитивен интерфейс и българска поддръжка – лесен за използване, с помощ на роден език
-                        ✅ Интеграция с Booking, Expedia, Airbnb и други платформи – без дублирани резервации и пропуснати продажби
-                        ✅ Подробни отчети и анализи – вземайте информирани решения с данни в реално време
-                        ✅ Фактуриране и управление на плащания – бързо и лесно издаване на фактури и разплащания
-
-                        🎯 За кого е подходящ StayWiseSoftware?
-                        ✔️ Хотели, апарт-хотели и къщи за гости
-                        ✔️ Бутикови хотели и семейни комплекси
-                        ✔️ Краткосрочни наеми и ваканционни имоти
-
-                        🔥 СПЕЦИАЛНО ПРЕДЛОЖЕНИЕ: Първите 3 месеца БЕЗПЛАТНО за всички нови български клиенти!
-
+                        Оптимизирайте управлението на вашия хотел с StayWiseSoftware! 🏨🚀                    
                         📩 Пишете ни в "Резервирай демо" или в "Контакти" или имеил на staywisesoftware@gmail.com , за да получите безплатна демонстрация!
                     </p>
                     <p>
