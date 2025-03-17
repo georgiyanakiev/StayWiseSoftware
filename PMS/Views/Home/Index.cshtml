@@ -100,6 +100,7 @@
 
         .btn {
             padding: 10px 14px;
+            border-radius: 15px; /* Rounded corners for the card */
         }
 
         .monitor-frame {
@@ -137,13 +138,88 @@
             box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.8);
             border-radius: 10px;
         }
+
+        .reservation-section {
+            padding-top: 0; /* Reducing space above */
+            
+        }
+
+        .row.justify-content-center {
+            margin-top: -50px;
+        }
+
+
+        .card-reservation {
+            background: #ffffff; /* White background for the card */
+            border-radius: 15px; /* Rounded corners for the card */
+            padding: 30px; /* Additional padding to make it spacious */
+            position: relative; /* Change to absolute if needed */
+            top: -100px; /* Adjust this value to move it up */
+            z-index: 10; /* Ensure it's above other elements */
+        }
+
+        .card-header {
+            background-color: #000000; /* Black header for the card */
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+
+            .card-header h3 {
+                color: #000000; /* White text for the header */
+            }
+
+        .card-body {
+            font-weight: bold; /* Bold labels for emphasis */
+            color: #000000; /* Set label text color to black */
+        }
+
+        .form-control {
+            border: 2px solid black !important; /* Black border */
+            color: black !important; /* Black text inside */
+            background-color: white !important; /* Ensure background stays white */
+            border-radius: 15px; /* Rounded corners for the card */
+        }
+
+            .form-control::placeholder {
+                color: black !important; /* Black placeholder text */
+            }
+
+        .form-label {
+            color: black !important; /* Black text for labels */
+            font-weight: bold;
+        }
+
+
+        .form-control:focus {
+            border-color: #0056b3; /* Darker shade on focus */
+            box-shadow: 0 0 5px rgba(0, 86, 179, 0.5); /* Glow effect */
+            border-radius: 15px; /* Rounded corners for the card */
+        }
+
+        .btn-primary {
+            background-color: #007bff; /* Blue button color */
+            border: none;
+            transition: background-color 0.3s, transform 0.3s; /* Button animations */
+        }
+
+            .btn-primary:hover {
+                background-color: #0056b3; /* Darker shade on hover */
+                transform: translateY(-2px); /* Lift effect on hover */
+            }
+
+        .text-danger {
+            font-size: 0.9rem; /* Smaller size for error messages */
+            margin-top: 5px; /* Spacing above error messages */
+        }
+
+
     </style>
 </head>
 <body>
     <aside id="colorlib-hero">
         <div class="flexslider">
             <ul class="slides">
-                <li style="background-image: url(/images/pexels-wildlittlethingsphoto-3215519.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto7.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -162,7 +238,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-pixabay-271639.jpg);">
+                <li style="background-image: url(/images/HotelRooms/hotelroom4.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -183,7 +259,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-pixabay-261169.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto4.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -207,7 +283,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-olly-3771110.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto5.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -231,7 +307,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-mike-van-schoonderwalt-1884800-5511103.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto8.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -248,7 +324,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-cottonbro-9198189.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto9.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluids">
                         <div class="row">
@@ -265,7 +341,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="background-image: url(/images/pexels-cottonbro-5378703.jpg);">
+                <li style="background-image: url(/images/HotelPhotos/hotelphoto10.jpg);">
                     <div class="overlay"></div>
                     <div class="container-fluid">
                         <div class="row">
@@ -287,70 +363,76 @@
     </aside>
     @if (Model != null)
     {
-        <div id="colorlib-reservation">
+        <div id="reservation-section" class="py-5">
             <div class="container">
-                <div class="row">
-                    <div class="search-wrap">
-                        <form asp-action="CreateReservation" asp-controller="Reservations" method="post" class="colorlib-form">
-                            @Html.AntiForgeryToken()
-                            <div class="form-inline d-flex flex-wrap justify-content-start align-items-center">
-                                <div class="form-group mx-2">
-                                    <label for="CheckInDate">Дата на настаняване:</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-calendar2"></i>
-                                        <input type="date" class="form-control" asp-for="CheckInDate" />
-                                        @Html.ValidationMessageFor(m => m.CheckInDate, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group mx-2">
-                                    <label for="CheckOutDate">Дата на напускане:</label>
-                                    <div class="form-field">
-                                        <i class="icon icon-calendar2"></i>
-                                        <input type="date" class="form-control" asp-for="CheckOutDate" />
-                                        @Html.ValidationMessageFor(m => m.CheckOutDate, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group mx-2">
-                                    <label for="Name">Име:</label>
-                                    <div class="form-field">
-                                        <input class="form-control" asp-for="Name" placeholder="Enter Reservation Name" />
-                                        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group mx-1">
-                                    <label for="Adults">Възрастни:</label>
-                                    <div class="form-field">
-                                        <input type="number" class="form-control" asp-for="Adults" placeholder="Adults" />
-                                        @Html.ValidationMessageFor(m => m.Adults, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group mx-1">
-                                    <label for="Children">Деца:</label>
-                                    <div class="form-field">
-                                        <input type="number" class="form-control" asp-for="Children" placeholder="Children" />
-                                        @Html.ValidationMessageFor(m => m.Children, "", new { @class = "text-danger" })
-                                    </div>
-                                </div>
-                                <div class="form-group mx-1">
-                                    <label for="Children">Резервирай сега:</label>
-                                    <div class="form-field">
-                                        <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
-                                                class="data-btn btn btn-success"
-                                                type="button"
-                                                data-toggle="modal"
-                                                data-target="#actionModal">
-                                            Резервирай сега
-                                        </button>
-                                    </div>
-                                </div>
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <!-- Wider form -->
+                        <div class="card-reservation shadow">
+                            <div class="card-header-reservation text-center">
+                                <h3>Резервирайте Сега</h3> <!-- Header text -->
                             </div>
-                        </form>
+                            <div class="card-body">
+                                <form asp-action="CreateReservation" asp-controller="Reservations" method="post" class="colorlib-form">
+                                    @Html.AntiForgeryToken()
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="CheckInDate" class="form-label">Дата на настаняване:</label>
+                                            <div class="form-field">
+                                                <input type="date" class="form-control" asp-for="CheckInDate" required />
+                                                @Html.ValidationMessageFor(m => m.CheckInDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="CheckOutDate" class="form-label">Дата на напускане:</label>
+                                            <div class="form-field">
+                                                <input type="date" class="form-control" asp-for="CheckOutDate" required />
+                                                @Html.ValidationMessageFor(m => m.CheckOutDate, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="Name" class="form-label">Име:</label>
+                                            <div class="form-field">
+                                                <input class="form-control" asp-for="Name" placeholder="Въведете име за резервация" required />
+                                                @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="Adults" class="form-label">Възрастни:</label>
+                                            <div class="form-field">
+                                                <input type="number" class="form-control" asp-for="Adults" placeholder="Възрастни" min="1" required />
+                                                @Html.ValidationMessageFor(m => m.Adults, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="Children" class="form-label">Деца:</label>
+                                            <div class="form-field">
+                                                <input type="number" class="form-control" asp-for="Children" placeholder="Деца" min="0" required />
+                                                @Html.ValidationMessageFor(m => m.Children, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="d-grid">
+                                                <button data-href="@Url.Action("Action", "Reservations", new { area = "Dashboard" })"
+                                                        class="data-btn btn btn-primary btn-lg"
+                                                        type="button"
+                                                        data-toggle="modal"
+                                                        data-target="#actionModal">
+                                                    Резервирай сега
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
     }
+
+
     <div id="colorlib-services">
         <div class="container">
             <div class="row">
@@ -588,7 +670,7 @@
                         <h5 class="card-title">Staywise Software</h5>
                         <p class="card-text">
                             Имейл: Staywisesoftware@gmail.com,
-                                   Staywisehello@gmail.com
+                            Staywisehello@gmail.com
                         </p>
                     </div>
                 </div>
