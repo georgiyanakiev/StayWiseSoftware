@@ -2212,6 +2212,13 @@
     <Content Include="ILLink\ILLink.Descriptors.LibraryBuild.xml" />
     <Content Include="images\BookingSystem.jpg" />
     <Content Include="images\CustomerBookingEngine.jpg" />
+    <Content Include="images\favicon_io\about.txt" />
+    <Content Include="images\favicon_io\android-chrome-192x192.png" />
+    <Content Include="images\favicon_io\android-chrome-512x512.png" />
+    <Content Include="images\favicon_io\apple-touch-icon.png" />
+    <Content Include="images\favicon_io\favicon-16x16.png" />
+    <Content Include="images\favicon_io\favicon-32x32.png" />
+    <Content Include="images\favicon_io\favicon.ico" />
     <Content Include="images\HotelPhotos\hotelPhoto1.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto10.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto3.jpg" />
@@ -2502,6 +2509,7 @@
     <Content Include="Areas\Dashboard\Views\Tasks\_Listing.cshtml" />
     <Content Include="Areas\Dashboard\Views\Tasks\PrintInvoice.cshtml" />
     <Content Include="images\monitor-frame2.avif" />
+    <Content Include="images\favicon_io\site.webmanifest" />
     <None Include="Properties\PublishProfiles\staywisesoftware - Web Deploy.pubxml" />
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
@@ -2830,7 +2838,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
