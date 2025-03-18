@@ -2396,6 +2396,20 @@
     <Content Include="images\pexels-wildlittlethingsphoto-2017802.jpg" />
     <Content Include="images\pexels-wildlittlethingsphoto-3215519 %281%29.jpg" />
     <Content Include="images\pexels-wildlittlethingsphoto-3215519.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-anasjawed-1697076.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-brett-sayles-1115225.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-cottonbro-5379219.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-enginakyurt-1579253.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-enginakyurt-2952663.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-fotios-photos-16104977.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-helenalopesph-2017802.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-jonathanborba-2878785.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-lina-1813467.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-pixabay-261102.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-pixabay-261388.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-pixabay-271618.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-pixabay-271624.jpg" />
+    <Content Include="images\PEXELSHOTELSTAYWISE\pexels-zachtheshoota-1861153.jpg" />
     <Content Include="images\poolview.jpg" />
     <Content Include="images\pr309_model.jpg" />
     <Content Include="images\reports.jpg" />
@@ -2816,7 +2830,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
