@@ -25,8 +25,8 @@ namespace PMS.Entities
 
         public List<ReservationPicture> ReservationPicture { get; set; }
         public decimal FeePerNight { get; set; }
-        public int Adults { get; set; }
-        public int Children { get; set; }
+        public int? Adults { get; set; }
+        public int? Children { get; set; }
         public decimal TotalAmount { get; set; }
         public string PaymentMethod { get; set; }
         public string Email { get; set; }

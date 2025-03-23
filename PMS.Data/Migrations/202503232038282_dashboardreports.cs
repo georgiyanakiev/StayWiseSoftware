@@ -3,7 +3,7 @@
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class addedlastmiigrationschema : DbMigration
+    public partial class dashboardreports : DbMigration
     {
         public override void Up()
         {
