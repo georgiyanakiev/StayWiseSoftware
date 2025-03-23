@@ -7,13 +7,13 @@ namespace PMS.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.5.1")]
-    public sealed partial class AddUserTable : IMigrationMetadata
+    public sealed partial class dashboardreports : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddUserTable));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(dashboardreports));
         
         string IMigrationMetadata.Id
         {
-            get { return "202412300046411_AddUserTable"; }
+            get { return "202503232038282_dashboardreports"; }
         }
         
         string IMigrationMetadata.Source

@@ -7,13 +7,13 @@ namespace PMS.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.5.1")]
-    public sealed partial class AddDemoRequests : IMigrationMetadata
+    public sealed partial class InitialCreate : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddDemoRequests));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(InitialCreate));
         
         string IMigrationMetadata.Id
         {
-            get { return "202501271924449_AddDemoRequests"; }
+            get { return "202503231949196_InitialCreate"; }
         }
         
         string IMigrationMetadata.Source

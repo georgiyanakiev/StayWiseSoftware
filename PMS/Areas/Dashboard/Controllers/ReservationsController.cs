@@ -156,8 +156,8 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.Account = reservation.Account;
                 model.LengthOfStay = reservation.LengthOfStay;
                 model.FeePerNight = reservation.FeePerNight;
-                model.Adults = reservation.Adults;
-                model.Children = reservation.Children;
+                model.Adults = (int)reservation.Adults;
+                model.Children = (int)reservation.Children;
                 model.TotalAmount = reservation.TotalAmount;
                 model.Source = reservation.Source;
                 model.ReservationStatus = reservation.ReservationStatus;

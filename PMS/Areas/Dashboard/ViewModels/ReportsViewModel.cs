@@ -18,26 +18,26 @@ namespace PMS.Areas.Dashboard.ViewModels
 
         public Pager Pager { get; set; }
         public ReservationType ReservationType { get; set; }
-        public int SelectedReservationPackageID { get; set; }
+        public int? SelectedReservationPackageID { get; set; }
         public string PaymentMethod { get; set; }
         public string Name { get; set; }
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate { get; set; }
-        public int Children { get; set; }
-        public int Adults { get; set; }
-        public int TodayCheckIns { get; set; }
-        public int TodayCheckOuts { get; set; }
-        public int AvailableRooms { get; set; }
-        public int DirtyRooms { get; set; }
+        public int? Children { get; set; }
+        public int? Adults { get; set; }
+        public int? TodayCheckIns { get; set; }
+        public int? TodayCheckOuts { get; set; }
+        public int? AvailableRooms { get; set; }
+        public int? DirtyRooms { get; set; }
         public string RoomStatus { get; set; }
-        public int OccupiedRooms { get; set; }
-        public int Bookings { get; set; }
-        public int NoShowReservations { get; set; }
+        public int? OccupiedRooms { get; set; }
+        public int? Bookings { get; set; }
+        public int? NoShowReservations { get; set; }
         public string Content { get; set; }
         public DateTime CreatedAt { get; set; }
         public IEnumerable<Task> Tasks { get; set; }
         public IEnumerable<Housekeeping> Housekeepings { get; set; }
-        public int Count { get; set; }
+        public int? Count { get; set; }
 
         public decimal WeeklyRevenue { get; set; }
         public decimal MonthlyRevenue { get; set; }
