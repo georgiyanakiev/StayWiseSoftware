@@ -316,6 +316,48 @@ namespace PMS.Areas.Dashboard.Controllers
 
             return json;
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CheckIn(int id)
+        {
+            try
+            {
+                
+                using (var context = new PMSContext())
+                {
+                    var reservation = context.Reservations
+                        .FirstOrDefault(r => r.ID == id);
+
+                    if (reservation == null)
+                    {
+                        TempData["ErrorMessage"] = "Reservation not found or access denied.";
+                        return RedirectToAction("Index");
+                    }
+
+                    if (reservation.ReservationStatus != "Confirmed")
+                    {
+                        TempData["ErrorMessage"] = "Only confirmed reservations can be checked in.";
+                        return RedirectToAction("Index");
+                    }
+
+                    reservation.ReservationStatus = "Checked-In";
+                    reservation.CheckInDate = DateTime.UtcNow;
+
+                    context.SaveChanges();
+
+                    TempData["SuccessMessage"] = $"{reservation.Name} has been checked in successfully.";
+
+                    // Redirect to the list/index page (adjust as per your app)
+                    return RedirectToAction("Index");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error during check-in: {ex.Message}");
+                TempData["ErrorMessage"] = "An error occurred while processing the check-in.";
+                return RedirectToAction("Index");
+            }
+        }
 
         public ActionResult CheckOut(int id)
         {
