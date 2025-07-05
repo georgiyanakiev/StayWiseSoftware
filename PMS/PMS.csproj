@@ -2441,6 +2441,16 @@
     <Content Include="images\swiperimages\accomodationtypes.jpg" />
     <Content Include="images\swiperimages\Dashboard.jpg" />
     <Content Include="images\swiperimages\events.jpg" />
+    <Content Include="images\swiperimages\hotelPhoto1.jpg" />
+    <Content Include="images\swiperimages\hotelphoto10.jpg" />
+    <Content Include="images\swiperimages\hotelphoto3.jpg" />
+    <Content Include="images\swiperimages\hotelphoto4.jpg" />
+    <Content Include="images\swiperimages\hotelphoto5.jpg" />
+    <Content Include="images\swiperimages\hotelphoto6.jpg" />
+    <Content Include="images\swiperimages\hotelphoto7.jpg" />
+    <Content Include="images\swiperimages\hotelphoto8.jpg" />
+    <Content Include="images\swiperimages\hotelphoto9.jpg" />
+    <Content Include="images\swiperimages\hotelphotos2.jpg" />
     <Content Include="images\swiperimages\housekeeping.jpg" />
     <Content Include="images\swiperimages\reports.jpg" />
     <Content Include="images\swiperimages\reservations.jpg" />
@@ -2841,7 +2851,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
