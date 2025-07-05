@@ -6,7 +6,7 @@
 <!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Свържете се с нас</title>
+<title>Contact us</title>
 
 <html lang="bg">
 <body>
@@ -17,11 +17,11 @@
         @using (Html.BeginForm("Index", "Contact", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
         {
             @Html.AntiForgeryToken()
-            <p>Нуждаете се от помощ?</p>
-            <p>Искате да се присъедините към StayWiseSoftware?</p>
-            <p>Запитвания от медиите?</p>
-            <p>Искате да станете партньор?</p>
-            <p>Бихме искали да чуем от вас! Не се колебайте да се свържете с нас, използвайки формуляра по-долу.</p>
+            <p>Need help?</p> 
+            <p>Want to join StayWiseSoftware?</p> 
+            <p>Media inquiries?</p> 
+            <p>Want to become a partner?</p> 
+            <p>We’d love to hear from you! Feel free to contact us using the form below.</p>
             <hr />
             @Html.ValidationSummary("", new { @class = "text-danger" })
             <div class="form-group">
@@ -50,11 +50,11 @@
             </div>
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" class="btn btn-primary" value="Изпрати" />
+                    <input type="submit" class="btn btn-primary" value="Send" />
                 </div>
             </div>
             <p>
-                Нуждаем се от контактната информация, която предоставяте, за да се свържем с вас относно нашите продукти и услуги. Можете да се отпишете от тези комуникации по всяко време. За информация как да се отпишете, както и за нашите практики за поверителност и ангажимент за защита на вашата поверителност, моля, проверете нашата Политика за поверителност.
+                We need the contact information you provide so that we can get in touch with you regarding our products and services. You can unsubscribe from these communications at any time. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our Privacy Policy.
             </p>
         }
     </div>
