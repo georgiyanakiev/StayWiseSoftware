@@ -166,6 +166,8 @@
                 font-size: 18px;
                 color: black !important;
             }
+
+
     </style>
     <div class="colorlib-loader"></div>
     <div id="page">
@@ -188,23 +190,41 @@
                                     <ul class="navbar-nav ml-auto mt-2 mt-lg-0">
                                         <li class="nav-item">
                                             <a class="logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
-                                                <i class="fas fa-sign-out-alt mr-1"></i> Изход
+                                                <i class="fas fa-sign-out-alt mr-1"></i>Logout
                                             </a>
                                         </li>
                                     </ul>
                                 </div>
                             }
                             <div id="logout-spinner" style="display:none;" class="text-center">
-                                <p><i class="fas fa-spinner fa-spin"></i> Излизане...</p>
+                                <p><i class="fas fa-spinner fa-spin"></i> Logout...</p>
                             </div>
                         }
                         <div class="col-xs-8 text-right">
-                            <p class="num">Контакти: staywisesoftware@gmail.com</p>
+                            <p class="num">Contacts: staywisesoftware@gmail.com</p>
                             <ul class="colorlib-social">
                                 <li><a href="https://x.com/software57073"><i class="icon-twitter"></i></a></li>
                                 <li><a href="https://www.facebook.com/profile.php?id=61573598324914"><i class="icon-facebook"></i></a></li>
                                 <li><a href="https://www.linkedin.com/in/staywise-software-1232b2355/"><i class="icon-linkedin"></i></a></li>
                                 <li><a href="https://www.instagram.com/staywisesoftware/"><i class="icon-instagram"></i></a></li>
+                                @if (!User.Identity.IsAuthenticated)
+                                {
+                                    //<li><a href="@Url.Action("Register", "Account")">Team  Registration</a></li>
+                                    <li><a href="@Url.Action("Login", "Account")">Team Login</a></li>
+                                }
+                                else
+                                {
+                                    if (User.IsInRole("Admin"))
+                                    {
+                                        <li class="active"><a href="@Url.Action("Index", "Dashboard")">Staywise PMS</a></li>
+                                        <li><a href="@Url.Action("Index", "Manage")">Hello, @User.Identity.Name</a></li>
+                                    }
+                                    else
+                                    {
+                                        <li><a href="@Url.Action("Index", "Manage")">Hello, @User.Identity.Name</a></li>
+
+                                    }
+                                }
                             </ul>
                         </div>
                     </div>
@@ -222,31 +242,13 @@
                         </div>
                         <div class="col-xs-10 text-right menu-1">
                             <ul>
-                                <li class="active"><a href="@Url.Action("Index","Home")">Начало</a></li>
-                                <li class="active"><a href="@Url.Action("Index","RoomsCatalog")">Хотелски стаи</a></li>
-                                <li class="active"><a href="@Url.Action("Index","Diningbar")">Ресторант &amp; Бар</a></li>
-                                <li class="active"><a href="@Url.Action("Index","Amenities")">Удобства</a></li>
-                                <li class="active"><a href="@Url.Action("Index","Contact")">Контакт</a></li>
-                                <li class="active"><a href="@Url.Action("Index","BookADemo")">Резервирайте Демо</a></li>
-                                <li class="active"><a href="@Url.Action("Index","Tryit")">Опитайте</a></li>
-                                @if (!User.Identity.IsAuthenticated)
-                                {
-                                    <li><a href="@Url.Action("Register", "Account")">Регистрация</a></li>
-                                    <li><a href="@Url.Action("Login", "Account")">Вход</a></li>
-                                }
-                                else
-                                {
-                                    if (User.IsInRole("Admin"))
-                                    {
-                                        <li class="active"><a href="@Url.Action("Index", "Dashboard")">Staywise PMS</a></li>
-                                        <li><a href="@Url.Action("Index", "Manage")">Здравей, @User.Identity.Name</a></li>
-                                    }
-                                    else
-                                    {
-                                        <li><a href="@Url.Action("Index", "Manage")">Здравей, @User.Identity.Name</a></li>
-
-                                    }
-                                }
+                                <li class="active"><a href="@Url.Action("Index","Home")">Home</a></li>
+                                <li class="active"><a href="@Url.Action("Index","RoomsCatalog")">Hotel Rooms</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Diningbar")">Restaurant &amp; Bar</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Amenities")">Amenities</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Contact")">Contacts</a></li>
+                                <li class="active"><a href="@Url.Action("Index","BookADemo")">Book a Demo</a></li>
+                                <li class="active"><a href="@Url.Action("Index","Tryit")">Try</a></li>                           
                             </ul>
                         </div>
                     </div>
@@ -264,8 +266,8 @@
                         @Variables.HotelFullName
                     </h4>
                     <p>
-                        Оптимизирайте управлението на вашия хотел с StayWiseSoftware! 🏨🚀                    
-                        📩 Пишете ни в "Резервирай демо" или в "Контакти" или имеил на staywisesoftware@gmail.com , за да получите безплатна демонстрация!
+                        Optimize the management of your hotel with StayWiseSoftware!
+                         Message us via "Book a Demo" or "Contact" or send an email to staywisesoftware@gmail.com to get a free demonstration!
                     </p>
                     <p>
                         <ul class="colorlib-social-icons">
@@ -277,22 +279,22 @@
                     </p>
                 </div>
                 <div class="col-md-3 colorlib-widget">
-                    <h4>Бързи връзки</h4>
+                    <h4>Quick Links</h4>
                     <p>
                         <ul class="colorlib-footer-links">
-                            <li><a href="#">Настаняване</a></li>
-                            <li><a href="#">Хранене &amp; Бар</a></li>
-                            <li><a href="#">Ресторанти</a></li>
-                            <li><a href="#">Плаж &amp; Курорти</a></li>
+                            <li><a href="#">Accommodation</a></li>
+                            <li><a href="#">Food &amp; Bar</a></li>
+                            <li><a href="#">Restaurants</a></li>
+                            <li><a href="#">Beach &amp; Resorts</a></li>
                         </ul>
                     </p>
                 </div>
                 <div class="col-md-3">
-                    <h4>Последни блог публикации</h4>
+                    <h4>Latest Blog Posts</h4>
                     <ul class="colorlib-footer-links">
-                        <li class="active"><a href="@Url.Action("Index3","Blog")">Най-добрият списък за опаковане за жени пътешественици</a></li>
-                        <li class="active"><a href="@Url.Action("Index2","Blog")">Как тези 5 души намериха пътя към пътуването на мечтите си</a></li>
-                        <li class="active"><a href="@Url.Action("Index","Blog")">Окончателен наръчник за най-добрите заведения за хранене и напитки в града</a></li>
+                        <li class="active"><a href="@Url.Action("Index3","Blog")">The Ultimate Packing List for Female Travelers</a></li>
+                        <li class="active"><a href="@Url.Action("Index2","Blog")">How These 5 People Found Their Way to the Trip of Their Dreams</a></li>
+                        <li class="active"><a href="@Url.Action("Index","Blog")">The Ultimate Guide to the Best Food and Drink Spots in the City</a></li>
                     </ul>
                 </div>
 
@@ -300,8 +302,8 @@
                     <h4>Contact Information</h4>
                     <ul class="colorlib-footer-links">
                         <li>Sofia,<br>Bulgaria,</li>
-                        <li><a href="mailto:staywisesoftware@gmail.com">Контакти: staywisesoftware@gmail.com</a></li>
-                        <li><a href=""></a>2025. Всички права запазени.</li>
+                        <li><a href="mailto:staywisesoftware@gmail.com">Contacts: staywisesoftware@gmail.com</a></li>
+                        <li><a href=""></a>2025. All rights reserved.</li>
                     </ul>
                 </div>
             </div>
@@ -311,7 +313,7 @@
                         <small class="block">
                             <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 
-                            <script>document.write(new Date().getFullYear());</script> Всички права запазени. <i class="icon-heart3" aria-hidden="true"></i> by <a href="https://staywisesoftware.com" target="_blank">staywisesoftware.com</a>
+                            <script>document.write(new Date().getFullYear());</script> All rights reserved <i class="icon-heart3" aria-hidden="true"></i> by <a href="https://staywisesoftware.com" target="_blank">staywisesoftware.com</a>
                             <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
                         </small>
                         <small class="block">Demo images: <a href="http://unsplash.com/" target="_blank">Unsplash</a></small>
