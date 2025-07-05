@@ -127,63 +127,63 @@
 </head>
 <body>
     <div class="container">
-        <h1>Хотелски отчети</h1>
+        <h1>Hotel Reports</h1>
 
         <!-- Table Format for Hotel Data -->
         <table>
             <thead>
                 <tr>
-                    <th>Категория</th>
-                    <th>Стойност</th>
+                    <th>Category</th>
+                    <th>Value</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td>Нови резервации днес</td>
+                    <td>Today CheckIns</td>
                     <td id="checkIns">@Model.TodayCheckIns</td>
                 </tr>
                 <tr>
-                    <td>Напускания днес</td>
+                    <td>Today CheckOuts</td>
                     <td id="checkOuts">@Model.TodayCheckOuts</td>
                 </tr>
                 <tr>
-                    <td>Свободни стаи</td>
+                    <td>Available Rooms</td>
                     <td id="availableRooms">@Model.AvailableRooms</td>
                 </tr>
                 <tr>
-                    <td>Мръсни стаи</td>
+                    <td>Dirty Rooms</td>
                     <td id="dirtyRooms">@Model.DirtyRooms</td>
                 </tr>
                 <tr>
-                    <td>Заети стаи</td>
+                    <td>Occupied Rooms</td>
                     <td id="occupiedRooms">@Model.OccupiedRooms</td>
                 </tr>
                 <tr>
-                    <td>Неявили се резервации</td>
+                    <td>No Show Reservations</td>
                     <td id="NoShowreservations">@Model.NoShowReservations</td>
                 </tr>
                 <tr>
-                    <td>Седмичен приход</td>
+                    <td>Weekly Revenue</td>
                     <td>@Model.WeeklyRevenue.ToString("C")</td>
                 </tr>
                 <tr>
-                    <td>Месечен приход</td>
+                    <td>Monthly Revenue</td>
                     <td>@Model.MonthlyRevenue.ToString("C")</td>
                 </tr>
                 <tr>
-                    <td>Годишен приход</td>
+                    <td>ГAnnual Revenue</td>
                     <td>@Model.AnnualRevenue.ToString("C")</td>
                 </tr>
                 <tr>
-                    <td>Възрастни</td>
+                    <td>Adults</td>
                     <td id="adults">@Model.Adults</td>
                 </tr>
                 <tr>
-                    <td>Деца</td>
+                    <td>Children</td>
                     <td id="children">@Model.Children</td>
                 </tr>
                 <tr>
-                    <td>Дата и Час</td>
+                    <td>Date and Time</td>
                     <td id="current-date-time"></td>
                 </tr>
             </tbody>
@@ -193,12 +193,12 @@
         <table>
             <thead>
                 <tr>
-                    <th>Задача</th>
-                    <th>Номер</th>
-                    <th>Приоритет</th>
-                    <th>Отговорник</th>
-                    <th>Краен срок</th>
-                    <th>Статус</th>
+                    <th>Task</th>
+                    <th>Number</th>
+                    <th>Priority</th>
+                    <th>Assignee</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -219,28 +219,28 @@
                 else
                 {
                     <tr>
-                        <td colspan="6">Няма налични актуализации</td>
+                        <td colspan="6">No updates available.</td>
                     </tr>
                 }
             </tbody>
         </table>
 
         <!-- Housekeeping -->
-        <h5 class="mt-4">Камериерски услуги</h5>
+        <h5 class="mt-4">Housekeeping</h5>
         <table>
             <thead>
                 <tr>
-                    <th>Тип</th>
-                    <th>Номер на стая</th>
-                    <th>Сграда</th>
-                    <th>Секция</th>
-                    <th>Статус на госта</th>
-                    <th>Тип стая</th>
-                    <th>Статус</th>
-                    <th>Отговорник</th>
-                    <th>Артикули</th>
-                    <th>Услуги</th>
-                    <th>Бележки</th>
+                    <th>Type</th>
+                    <th>Room Number</th>
+                    <th>Building</th>
+                    <th>Section</th>
+                    <th>Guest Status</th>
+                    <th>Room Type</th>
+                    <th>Statu</th>
+                    <th>Assignee</th>
+                    <th>Articles</th>
+                    <th>Services</th>
+                    <th>Notes</th>
                 </tr>
             </thead>
             <tbody>
@@ -266,14 +266,14 @@
                 else
                 {
                     <tr>
-                        <td colspan="11">Няма налични актуализации</td>
+                        <td colspan="11">No updates available.</td>
                     </tr>
                 }
             </tbody>
         </table>
 
         <!-- Print Button -->
-        <button class="btn btn-primary btn-print" onclick="window.print()">Принтиране на отчета</button>
+        <button class="btn btn-primary btn-print" onclick="window.print()">Print Reports</button>
     </div>
 
     <script>
