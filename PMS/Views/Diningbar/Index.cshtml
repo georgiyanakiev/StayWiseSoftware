@@ -1,164 +1,426 @@
 ﻿@{
-    ViewBag.Title = "Индекс";
+    ViewBag.Title = "Index";
 }
 
 <!DOCTYPE html>
 <html lang="bg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Хранене и Бар</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dining and Bar</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fafafa;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        #colorlib-dining-bar {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: white;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .container {
+            padding: 40px 30px;
+        }
+        .colorlib-heading {
+            margin-bottom: 30px;
+        }
+        .colorlib-heading h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 10px 0;
+            color: #1d3557;
+        }
+        .colorlib-heading p {
+            font-size: 18px;
+            color: #555;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .colorlib-heading span i {
+            color: #f4a261;
+            margin: 0 3px;
+            font-size: 20px;
+        }
+
+        .diningbar-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        /* Left side: menu and tabs */
+        .half {
+            flex: 1 1 500px;
+        }
+
+        /* Right side: image */
+        .diningbar-img {
+            flex: 1 1 400px;
+            background-size: cover;
+            background-position: center center;
+            border-radius: 12px;
+            min-height: 480px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        /* Tabs */
+        ul.nav-tabs {
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            gap: 15px;
+        }
+        ul.nav-tabs li {
+            margin: 0;
+        }
+        ul.nav-tabs li a {
+            display: block;
+            padding: 12px 28px;
+            font-size: 18px;
+            color: #555;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 30px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: #f1f1f1;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+        }
+            ul.nav-tabs li.active a,
+            ul.nav-tabs li a:hover {
+                background: #1d3557;
+                color: #000000; /* changed from white to black */
+                font-weight: 700; /* make it bold */
+                border-color: #1d3557;
+                box-shadow: 0 6px 10px rgba(29,53,87,0.4);
+            }
+
+        /* Tab content */
+        .tab-content {
+            padding: 10px 0;
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+
+        /* Menu dishes */
+        ul.menu-dish {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+            ul.menu-dish li {
+                display: flex;
+                align-items: center;
+                margin-bottom: 30px;
+                border-bottom: 1px solid #e0e0e0;
+                padding-bottom: 25px;
+                color: black;
+            }
+        ul.menu-dish li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+                ul.menu-dish li .price,
+                ul.menu-dish li h3,
+                ul.menu-dish li .cat {
+                    color: black !important;
+                }
+                ul.menu-dish li p.cat {
+                    color: black !important;
+                }
+        figure.image {
+            width: 140px;
+            height: 100px;
+            margin: 0 20px 0 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        figure.image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+        }
+        figure.image img:hover {
+            transform: scale(1.05);
+        }
+        .text {
+            flex-grow: 1;
+        }
+        .price {
+            float: right;
+            font-weight: 700;
+            color: #000; /* black text */
+            font-size: 18px;
+        }
+        h3 {
+            margin: 0 0 5px;
+            color: #264653;
+            font-weight: 700;
+            font-size: 22px;
+        }
+        p.cat {
+            margin: 0;
+            font-style: italic;
+            color: #7d7d7d;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        media (max-width: 900px) {
+            .diningbar-flex {
+                flex-direction: column;
+            }
+            .diningbar-img {
+                min-height: 250px;
+                border-radius: 10px;
+            }
+            ul.nav-tabs {
+                justify-content: flex-start;
+                overflow-x: auto;
+                gap: 10px;
+            }
+            ul.nav-tabs li a {
+                padding: 8px 20px;
+                font-size: 16px;
+            }
+            figure.image {
+                width: 110px;
+                height: 80px;
+                margin-right: 15px;
+            }
+        }
+        .diningbar-flex {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            padding: 30px;
+            gap: 40px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .half {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            flex: 1 1 500px;
+        }
+
+        .diningbar-img {
+            background-size: cover;
+            background-position: center center;
+            min-height: 480px;
+        }
+        ul.menu-dish li {
+            color: black;
+        }
+
+            ul.menu-dish li .price,
+            ul.menu-dish li h3,
+            ul.menu-dish li p.cat {
+                color: black;
+                font-weight: 700; /* makes text bold */
+            }
+        ul.nav-tabs li a {
+            color: black !important;
+            font-weight: bold;
+        }
+        ul.nav-tabs li a {
+            color: black !important;
+            font-weight: bold;
+            background: #e0e0e0;
+            border: 2px solid black;
+            border-radius: 6px;
+            padding: 8px 20px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+            ul.nav-tabs li a:hover {
+                background: #ccc;
+                color: black !important;
+            }
+
+        ul.nav-tabs li.active a {
+            background: white;
+            color: black !important;
+            border-color: black;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+        figure.image img {
+            width: auto;
+            max-width: 140px;
+            height: 100px;
+            object-fit: contain; /* or 'cover' if you want to fill but crop */
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+    </style>
+
+    <script>
+        // Simple tab switching logic (vanilla JS)
+        document.addEventListener("DOMContentLoaded", function () {
+            const tabs = document.querySelectorAll("ul.nav-tabs li a");
+            const panes = document.querySelectorAll(".tab-pane");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", function (e) {
+                    e.preventDefault();
+
+                    // Remove active classes
+                    tabs.forEach(t => t.parentElement.classList.remove("active"));
+                    panes.forEach(p => p.classList.remove("active"));
+
+                    // Add active to clicked tab and corresponding pane
+                    this.parentElement.classList.add("active");
+                    const target = this.getAttribute("href");
+                    document.querySelector(target).classList.add("active");
+                });
+            });
+        });
+    </script>
 </head>
 <body>
     <div id="colorlib-dining-bar">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12 col-md-offset-3 text-center colorlib-heading animate-box">
-                    <span><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i><i class="icon-star-full"></i></span>
-                    <h2>Хранене и Бар</h2>
-                    <p>Обичаме да разказваме нашия успешен история далеч, зад планините на думите, далеч от страните Вокалия и Консонантия, там живеят слепите текстове.</p>
-                </div>
+            <div class="colorlib-heading text-center">
+                <span><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                <h2>Dining and Bar</h2>
+                <p>Discover the flavors that inspire us. From farm-fresh ingredients to expertly crafted dishes, every bite tells a story of passion and quality</p>
             </div>
-            <div class="row">
-                <div class="diningbar-flex">
-                    <div class="half animate-box">
-                        <ul class="nav nav-tabs text-center" role="tablist">
-                            <li role="presentation" class="active"><a href="#mains" aria-controls="mains" role="tab" data-toggle="tab">Основни ястия</a></li>
-                        </ul>
-                        <ul class="nav nav-tabs text-center" role="tablist">
-                            <li role="presentation"><a href="#desserts" aria-controls="desserts" role="tab" data-toggle="tab">Десерти</a></li>
-                        </ul>
-                        <ul class="nav nav-tabs text-center" role="tablist">
-                            <li role="presentation"><a href="#drinks" aria-controls="drinks" role="tab" data-toggle="tab">Напитки</a></li>
-                        </ul>
-                        <!-- Tab panes -->
-                        <div class="tab-content">
-                            <div role="tabpanel" class="tab-pane active" id="mains">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <ul class="menu-dish">
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-1.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 25.99</span>
-                                                    <h3>Скара от свинско</h3>
-                                                    <p class="cat">Месо / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-2.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 30.99</span>
-                                                    <h3>Тунец на скара</h3>
-                                                    <p class="cat">Тунец / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-3.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 40.00</span>
-                                                    <h3>Телешко печено (4 пръчки)</h3>
-                                                    <p class="cat">Рак / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-4.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 20.50</span>
-                                                    <h3>Печено пилешко с сол</h3>
-                                                    <p class="cat">Пилешко / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div role="tabpanel" class="tab-pane" id="desserts">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <ul class="menu-dish">
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-1.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 39.90</span>
-                                                    <h3>Пържени картофи с чесън</h3>
-                                                    <p class="cat">Зеленчуци / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-3.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 20.99</span>
-                                                    <h3>Тунец на скара</h3>
-                                                    <p class="cat">Тунец / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-3.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 50.00</span>
-                                                    <h3>Телешко печено (4 пръчки)</h3>
-                                                    <p class="cat">Телешко / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-4.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 29.00</span>
-                                                    <h3>Печено пилешко с сол</h3>
-                                                    <p class="cat">Пилешко / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
+            <div class="diningbar-flex">
+                <div class="half">
+                    <ul class="nav-tabs" role="tablist">
+                        <li role="presentation" class="active"><a href="#mains" aria-controls="mains" role="tab">Main Courses</a></li>
+                        <li role="presentation"><a href="#desserts" aria-controls="desserts" role="tab">Desserts</a></li>
+                        <li role="presentation"><a href="#drinks" aria-controls="drinks" role="tab">Drinks</a></li>
+                    </ul>
 
-                            <div role="tabpanel" class="tab-pane" id="drinks">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <ul class="menu-dish">
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-8.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 25.00</span>
-                                                    <h3>Пържени картофи с чесън</h3>
-                                                    <p class="cat">Зеленчуци / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-9.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 20.50</span>
-                                                    <h3>Тунец на скара</h3>
-                                                    <p class="cat">Тунец / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-3.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 30.00</span>
-                                                    <h3>Телешко печено (4 пръчки)</h3>
-                                                    <p class="cat">Телешко / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                            <li>
-                                                <figure class="image"><img src="/images/menu-4.jpg" alt="Безплатен Bootstrap шаблон от colorlib.com"></figure>
-                                                <div class="text">
-                                                    <span class="price">BGN 29.99</span>
-                                                    <h3>Печено пилешко с сол</h3>
-                                                    <p class="cat">Пилешко / Картофи / Ориз</p>
-                                                </div>
-                                            </li>
-                                        </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="mains">
+                            <ul class="menu-dish">
+                                <li>
+                                    <figure class="image"><img src="/images/menu-1.jpg" alt="Grilled Pork Meat" /></figure>
+                                    <div class="text">
+                                        <span class="price">25.99</span>
+                                        <h3>Grilled Pork Meat</h3>
+                                        <p class="cat">Meat / Potatoes / Rice</p>
                                     </div>
-                                </div>
-                            </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-2.jpg" alt="Grilled Tuna" /></figure>
+                                    <div class="text">
+                                        <span class="price">30.99</span>
+                                        <h3>Grilled Tuna</h3>
+                                        <p class="cat">Tuna / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-3.jpg" alt="Roast Beef" /></figure>
+                                    <div class="text">
+                                        <span class="price">40.00</span>
+                                        <h3>Roast Beef (4 sticks)</h3>
+                                        <p class="cat">Crayfish / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-4.jpg" alt="Roast Chicken with Salt" /></figure>
+                                    <div class="text">
+                                        <span class="price">20.50</span>
+                                        <h3>Roast Chicken with Salt</h3>
+                                        <p class="cat">Chicken / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
-                    </div><!-- end half -->
-                    <div class="half diningbar-img" style="background-image: url(/images/cover_img_1.jpg);"></div><!-- end half -->
+
+                        <div role="tabpanel" class="tab-pane" id="desserts">
+                            <ul class="menu-dish">
+                                <li>
+                                    <figure class="image"><img src="/images/menu-1.jpg" alt="Garlic Fried Potatoes" /></figure>
+                                    <div class="text">
+                                        <span class="price">19.90</span>
+                                        <h3>Garlic Fried Potatoes</h3>
+                                        <p class="cat">Vegetables / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-3.jpg" alt="Grilled Tuna" /></figure>
+                                    <div class="text">
+                                        <span class="price">30.99</span>
+                                        <h3>Grilled Tuna</h3>
+                                        <p class="cat">Tuna / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-3.jpg" alt="Roast Beef" /></figure>
+                                    <div class="text">
+                                        <span class="price">50.00</span>
+                                        <h3>Roast Beef (4 sticks)</h3>
+                                        <p class="cat">Beef / Potatoes / Rice</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div role="tabpanel" class="tab-pane" id="drinks">
+                            <ul class="menu-dish">
+                                <li>
+                                    <figure class="image"><img src="/images/menu-8.jpg" alt="Fresh Orange Juice" /></figure>
+                                    <div class="text">
+                                        <span class="price">5.00</span>
+                                        <h3>Fresh Orange Juice</h3>
+                                        <p class="cat">Juices / Cold Drinks</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-9.jpg" alt="Red Wine" /></figure>
+                                    <div class="text">
+                                        <span class="price">12.50</span>
+                                        <h3>Red Wine</h3>
+                                        <p class="cat">Wines / Alcoholic Drinks</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <figure class="image"><img src="/images/menu-10.jpg" alt="Espresso Coffee" /></figure>
+                                    <div class="text">
+                                        <span class="price">3.00</span>
+                                        <h3>Espresso Coffee</h3>
+                                        <p class="cat">Hot Drinks / Coffee</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
+
+                <div class="half diningbar-img" style="background-image: url(/images/cover_img_1.jpg); border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);"></div>
             </div>
         </div>
     </div>
