@@ -1,14 +1,14 @@
 ﻿@model PMS.Areas.Dashboard.ViewModels.ReservationViewModels
 @{
-    ViewBag.Title = "Научете Повече за Хотела";
+    ViewBag.Title = "Learn More About the Hotel";
 }
 
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Детайли за Хотел - Grand Lux Hotel</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Details – Grand Lux Hotel</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -106,80 +106,79 @@
     <div class="container">
         <!-- Image Card -->
         <div class="card img">
-            <img src="~/images/websitephotosreservations5/websitephotosreservations3.jpg" alt="Staywise Software PMS">
+            <img src="~/images/websitephotosreservations5/websitephotosreservations3.jpg" alt="Staywise Software PMS" />
         </div>
 
         <h1>Staywise Software</h1>
 
         <div class="details">
-            <h2>Общ преглед</h2>
-            <p><strong>Адрес:</strong>София, България</p>
-            <p><strong>Рейтинг:</strong> ⭐⭐⭐⭐⭐</p>
-            <p><strong>Цена на нощувка:</strong> BGN 200</p>
+            <h2>Overview</h2>
+            <p><strong>Address:</strong> Sofia, Bulgaria</p>
+            <p><strong>Rating:</strong> ⭐⭐⭐⭐⭐</p>
+            <p><strong>Price per Night:</strong> BGN 200</p>
             <p>
-                <strong>Описание:</strong>Система за Резервации на Стаи за Клиенти на Сайта
-                Системата за онлайн резервации на Staywise Software позволява на клиентите да резервират стаи бързо и удобно, без необходимост от телефонно обаждане или посещение на рецепция..
+                <strong>Description:</strong> Room Reservation System for Website Customers
+                The Staywise Software online reservation system allows customers to book rooms quickly and conveniently without needing to call or visit the front desk.
             </p>
         </div>
 
         <!-- Other sections remain unchanged -->
         <div class="section">
-            <h2>Основни функционалности</h2>
+            <h2>Main Features</h2>
             <ul class="amenities">
                 <li>
-                    1. Интуитивен процес на резервация
-                    Клиентите могат да резервират стая само с няколко клика. Достатъчно е да изберат:
+                    1. Intuitive Booking Process
+                    Customers can book a room with just a few clicks. It’s enough to select:
+                    Check-in and check-out dates
+                    Room type (Standard, Luxury, Apartment)
+                    Number of guests
+                    Additional services (breakfast, spa treatments, transfer, etc.)
+                </li>
+                <li>
+                    2. Automatic Availability Update
+                    The system automatically checks room availability for the selected dates, preventing double bookings.
+                </li>
+                <li>
+                    3. Dynamic Pricing
+                    The price per night is calculated in real-time, including:
+                    ✅ Preferential rates for long stays
+                    ✅ Discounts for loyal customers
+                    ✅ Special promotions and holiday offers
+                </li>
+                <li>
+                    4. Secure Online Payments
+                    Customers can pay via:
+                    💳 Credit/Debit card (Visa, MasterCard, Amex)
+                    🏦 Bank transfer
+                    💰 Payment on site
 
-                    Дата на настаняване и напускане
-                    Тип на стаята (Стандартна, Луксозна, Апартамент)
-                    Брой гости
-                    Допълнителни услуги (закуска, СПА процедури, трансфер и др.)
+                    Payments are processed through a secure encrypted payment platform.
                 </li>
                 <li>
-                    2. Автоматично обновяване на наличността
-                    Системата автоматично проверява наличните стаи за избраните дати, като не позволява дублиране на резервации.
+                    5. Automatic Confirmation and Reminders
+                    After a successful booking, the customer receives:
+                    📩 Email with confirmation and stay details
+                    📆 Reminder before check-in
                 </li>
                 <li>
-                    3. Динамично ценообразуване
-                    Цената на нощувката се изчислява в реално време, като включва:
-                    ✅ Преференциални цени за дълъг престой
-                    ✅ Отстъпки за лоялни клиенти
-                    ✅ Специални промоции и празнични оферти
+                    6. Cancellation and Modification Options
+                    Guests can:
+                    🔄 Change stay dates
+                    ❌ Cancel the reservation according to the hotel policy
                 </li>
                 <li>
-                    4. Сигурни онлайн плащания
-                    Клиентите могат да платят чрез:
-                    💳 Кредитна/дебитна карта (Visa, MasterCard, Amex)
-                    🏦 Банков превод
-                    💰 Плащане на място
+                    Registered users have access to:
+                    🗂 History of previous bookings
+                    ⭐ Discounts and bonuses for loyal customers
+                </li>
+                <li>
+                    How to book?
+                    1️⃣ Click the “Book Now” button
+                    2️⃣ Fill in the form with dates, number of guests, and desired services
+                    3️⃣ Choose payment method
+                    4️⃣ Receive email confirmation
 
-                    Плащанията се обработват през защитена платежна платформа с криптиране.
-                </li>
-                <li>
-                    5. Автоматично потвърждение и напомняния
-                    След успешна резервация клиентът получава:
-                    📩 Имейл с потвърждение и детайли за престоя
-                    📆 Напомняне преди настаняването
-                </li>
-                <li>
-                    6. Възможност за анулиране и промени
-                    Гостите могат да:
-                    🔄 Променят датите на престоя
-                    ❌ Отменят резервацията според политиката на хотела
-                </li>
-                <li>
-                    Регистрираните потребители имат достъп до:
-                    🗂 История на предишните резервации
-                    ⭐ Отстъпки и бонуси за лоялни клиенти
-                </li>
-                <li>
-                    Как да резервирате?
-                    1️⃣ Натиснете бутона „Резервирайте сега“
-                    2️⃣ Попълнете формуляра с датите, броя гости и желаните услуги
-                    3️⃣ Изберете метод на плащане
-                    4️⃣ Получете потвърждение на имейл
-
-                    Системата осигурява бърза, сигурна и удобна резервация за всички гости на Хотела. 🏨
+                    The system ensures a fast, secure, and convenient booking experience for all hotel guests. 🏨
                 </li>
             </ul>
         </div>
@@ -190,16 +189,18 @@
                     type="button"
                     data-toggle="modal"
                     data-target="#actionModal">
-                <i class="fas fa-plus mr-1"></i> Резервирайте Сега
+                <i class="fas fa-plus mr-1"></i> Book Now
             </button>
         </div>
     </div>
 </body>
 </html>
+
 <div class="modal fade" id="actionModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document">
     </div>
 </div>
+
 <script>
     $(".data-btn").click(function () {
         $.ajax({
