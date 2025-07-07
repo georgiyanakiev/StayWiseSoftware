@@ -7,6 +7,7 @@
             <tr>
                 <th scope="col">Name</th>
                 <th scope="col">Description</th>
+                <th scope="col">Accommodation Type</th>
                 <th scope="col">Accommodation Package</th>
                 <th scope="col">Actions</th>
             </tr>
@@ -21,6 +22,12 @@
                     </td>
                     <td>
                         @accommodation.Description
+                    </td>
+                    <td>
+                        @if (accommodation.AccommodationType != null)
+                        {
+                            @accommodation.AccommodationType.Name
+                        }
                     </td>
                     <td>
                         @if (accommodation.AccommodationPackage != null)

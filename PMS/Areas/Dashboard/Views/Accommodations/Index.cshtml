@@ -25,6 +25,20 @@
         <form>
             <div class="input-group">
                 <input type="text" name="searchterm" class="form-control" placeholder="Search." value="@Model.SearchTerm">
+                @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Count() > 0)
+                {
+                    <select name="AccommodationPackageID" class="form-control">
+                        <option value="0">
+                            Select Accommodation Type
+                        </option>
+                        @foreach (var accommodationType in Model.AccommodationTypes)
+                        {
+                            <option value="@accommodationType.ID" @(accommodationType.ID == Model.AccommodationPackageID ? "selected" : string.Empty)>
+                                @accommodationType.Name
+                            </option>
+                        }
+                    </select>
+                }
 
                 @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Count() > 0)
                 {

@@ -26,6 +26,12 @@ namespace PMS.Data
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             Database.SetInitializer<PMSContext>(null);
+            modelBuilder.Entity<Accommodation>()
+                        .HasOptional(a => a.AccommodationType)
+                        .WithMany()
+                        .HasForeignKey(a => a.AccommodationTypeID)
+                        .WillCascadeOnDelete(false);
+
             modelBuilder.Entity<Reservation>().ToTable("Reservations");
             modelBuilder.Entity<Housekeeping>().ToTable("Housekeepings");
 

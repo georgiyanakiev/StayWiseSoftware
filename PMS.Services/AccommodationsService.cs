@@ -3,7 +3,7 @@ using PMS.Data;
 using System.Linq;
 using System.Text;
 using PMS.Entities;
-using System.Threading.Tasks;
+using System.Data.Entity;
 using System.Collections.Generic;
 
 namespace PMS.Services
@@ -11,10 +11,14 @@ namespace PMS.Services
     public class AccommodationsService
     {
         public IEnumerable<Accommodation> GetAllAccommodations()
-        {
-            var context = new PMSContext();
-
-            return context.Accommodations.ToList();
+        {           
+            using (var context = new PMSContext())
+            {
+                return context.Accommodations
+                              .Include(a => a.AccommodationPackage)
+                              .Include(a => a.AccommodationType)                             
+                              .ToList();
+            }
         }
 
         public IEnumerable<Accommodation> GetAllAccommodationsByAccommodationPackage(int accommodationPackageID)

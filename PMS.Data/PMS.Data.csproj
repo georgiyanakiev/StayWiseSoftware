@@ -254,6 +254,10 @@
     <Compile Include="Migrations\202503232038282_dashboardreports.Designer.cs">
       <DependentUpon>202503232038282_dashboardreports.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202507071532520_make_accommodationtype_nullable.cs" />
+    <Compile Include="Migrations\202507071532520_make_accommodationtype_nullable.Designer.cs">
+      <DependentUpon>202507071532520_make_accommodationtype_nullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -277,6 +281,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202503232038282_dashboardreports.resx">
       <DependentUpon>202503232038282_dashboardreports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507071532520_make_accommodationtype_nullable.resx">
+      <DependentUpon>202507071532520_make_accommodationtype_nullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

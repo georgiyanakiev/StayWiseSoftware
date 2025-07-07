@@ -14,8 +14,9 @@ namespace PMS.Areas.Dashboard.Controllers
     {
         AccommodationPackagesService accommodationPackagesService = new AccommodationPackagesService();
         AccommodationsService accommodationsService = new AccommodationsService();
+        AccommodationTypesService accommodationTypesService = new AccommodationTypesService();
 
-        public ActionResult Index(string searchTerm, int? accommodationPackageID, int? page)
+        public ActionResult Index(string searchTerm, int? accommodationPackageID, int? accommodationTypeID, int? page)
         {
             int recordSize = 10;
             page = page ?? 1;
@@ -24,8 +25,9 @@ namespace PMS.Areas.Dashboard.Controllers
 
             model.SearchTerm = searchTerm;
             model.AccommodationPackageID = accommodationPackageID;
+            model.AccommodationTypeID = accommodationTypeID;
             model.AccommodationPackages = accommodationPackagesService.GetAllAccommodationPackages();
-
+            model.AccommodationTypes = accommodationTypesService.GetAllAccommodationTypes(); // added
             model.Accommodations = accommodationsService.SearchAccommodations(searchTerm, accommodationPackageID, page.Value, recordSize);
             var totalRecords = accommodationsService.SearchAccommodationsCount(searchTerm, accommodationPackageID);
 
@@ -45,11 +47,13 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 model.ID = accommodation.ID;
                 model.AccommodationPackageID = accommodation.AccommodationPackageID;
+                model.AccommodationTypeID = (int)accommodation.AccommodationTypeID;
                 model.Name = accommodation.Name;
                 model.Description = accommodation.Description;
             }
 
             model.AccommodationPackages = accommodationPackagesService.GetAllAccommodationPackages();
+            model.AccommodationTypes = accommodationTypesService.GetAllAccommodationTypes();
 
             return PartialView("_Action", model);
         }
@@ -65,7 +69,8 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 var accommodation = accommodationsService.GetAccommodationByID(model.ID);
 
-                accommodation.AccommodationPackageID = model.AccommodationPackageID;
+                accommodation.AccommodationPackageID = (int)model.AccommodationPackageID;
+                accommodation.AccommodationTypeID = model.AccommodationTypeID;
                 accommodation.Name = model.Name;
                 accommodation.Description = model.Description;
 
@@ -75,7 +80,8 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 Accommodation accommodation = new Accommodation();
 
-                accommodation.AccommodationPackageID = model.AccommodationPackageID;
+                accommodation.AccommodationPackageID = (int)model.AccommodationPackageID;
+                accommodation.AccommodationTypeID = model.AccommodationTypeID;
                 accommodation.Name = model.Name;
                 accommodation.Description = model.Description;
 
