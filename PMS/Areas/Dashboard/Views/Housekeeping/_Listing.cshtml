@@ -53,7 +53,18 @@
                         @housekeeping.Type
                     </td>
                     <td>
-                        @housekeeping.RoomNo
+                        <select class="form-control accommodation-dropdown" name="AccommodationID"
+                                data-id="@housekeeping.ID" onchange="assignRoom(this)">
+                            @if (Model.Accommodations != null && Model.Accommodations.Any())
+                            {
+                                foreach (var accommodation in Model.Accommodations)
+                                {
+                                    <option value="@accommodation.ID" @(housekeeping.AccommodationID == accommodation.ID ? "selected" : "")>
+                                        @accommodation.Name
+                                    </option>
+                                }
+                            }
+                        </select>
                     </td>
                     <td>
                         @housekeeping.Building
@@ -65,7 +76,17 @@
                         @housekeeping.Section
                     </td>
                     <td>
-                        @housekeeping.RoomType
+                        <select class="form-control accommodationType-dropdown" name="AccommodationTypeID" data-id="@housekeeping.ID" onchange="assignRoomType(this)">
+                            @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
+                            {
+                                foreach (var accommodationType in Model.AccommodationTypes)
+                                {
+                                    <option value="@accommodationType.ID" @(housekeeping.ID == housekeeping.AccommodationTypeID ? "selected" : "")>
+                                        @accommodationType.Name
+                                    </option>
+                                }
+                            }
+                        </select>
                     </td>
                     <td>
                         @housekeeping.Status

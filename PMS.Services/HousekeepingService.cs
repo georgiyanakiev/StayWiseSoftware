@@ -1,9 +1,9 @@
-﻿using PMS.Data;
-using PMS.Entities;
-using System;
-using System.Collections.Generic;
+﻿using System;
+using PMS.Data;
 using System.Linq;
-using System.Web.UI;
+using PMS.Entities;
+using System.Data.Entity;
+using System.Collections.Generic;
 
 namespace PMS.Services
 {
@@ -11,16 +11,24 @@ namespace PMS.Services
     {
         public IEnumerable<Housekeeping> GetAllHousekeepings()
         {
-            var context = new PMSContext();
-
-            return context.Housekeepings.ToList();
+            using (var context = new PMSContext())
+            {
+                return context.Housekeepings
+                              .Include(h => h.Accommodation)
+                              .Include(h => h.AccommodationType)                            
+                              .ToList();
+            }
         }
 
         public IEnumerable<Housekeeping> GetAllHousekeepingsByHousekeepingsID(int housekeepingID)
         {
-            var context = new PMSContext();
-
-            return context.Housekeepings.Where(x => x.ID == housekeepingID).ToList();
+            using (var context = new PMSContext())
+            {
+                return context.Housekeepings
+                              .Include(h => h.Accommodation)
+                              .Include(h => h.AccommodationType)                            
+                              .ToList();
+            }
         }
 
         public IEnumerable<Housekeeping> SearchHousekeepings(string searchTerm, int? housekeepingID, int page, int recordSize)
@@ -41,7 +49,10 @@ namespace PMS.Services
 
             var skip = (page - 1) * recordSize;
 
-            return housekeepings.OrderBy(x => x.housekeepingID).Skip(skip).Take(recordSize).ToList();
+            return housekeepings
+                .Include(h => h.Accommodation) // Loads related accommodations
+                .Include(h => h.AccommodationType)
+                .OrderBy(x => x.housekeepingID).Skip(skip).Take(recordSize).ToList();
         }
 
         public int SearchHousekeepingsCount(string searchTerm, int? housekeepingID)
@@ -52,7 +63,10 @@ namespace PMS.Services
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
-                housekeepings = housekeepings.Where(a => a.RoomNo.ToLower().Contains(searchTerm.ToLower()));
+                housekeepings = housekeepings.Where(a =>
+                           a.Accommodation.Name.Contains(searchTerm) ||
+                           a.Type.Contains(searchTerm) ||
+                           a.RoomNo.ToLower().Contains(searchTerm.ToLower()));
             }
 
             if (housekeepingID.HasValue && housekeepingID.Value > 0)
@@ -67,7 +81,10 @@ namespace PMS.Services
         {
             using (var context = new PMSContext())
             {
-                return context.Housekeepings.Find(ID);
+                return context.Housekeepings
+                       .Include(h => h.Accommodation)
+                       .Include(h => h.AccommodationType)
+                       .FirstOrDefault(h => h.ID == ID);
             }
         }
 
@@ -95,13 +112,35 @@ namespace PMS.Services
             return context.SaveChanges() > 0;
         }
 
-        public bool UpdateHousekeeping(Housekeeping housekeeping)
+        public bool UpdateHousekeeping(Housekeeping updatedHousekeeping)
         {
-            var context = new PMSContext();
+            using (var context = new PMSContext())
+            {
+                var existing = context.Housekeepings
+                    .Include(h => h.Accommodation) // Loads related accommodations
+                    .Include(h => h.AccommodationType)
+                    .FirstOrDefault(h => h.ID == updatedHousekeeping.ID);
 
-            context.Entry(housekeeping).State = System.Data.Entity.EntityState.Modified;
+                if (existing == null)
+                    throw new Exception("Housekeeping not found or unauthorized.");
 
-            return context.SaveChanges() > 0;
+                // Update properties
+                existing.Type = updatedHousekeeping.Type;
+                existing.AccommodationID = updatedHousekeeping.AccommodationID;
+                existing.Building = updatedHousekeeping.Building;
+                existing.Floor = updatedHousekeeping.Floor;
+                existing.Section = updatedHousekeeping.Section;
+                existing.GuestStatus = updatedHousekeeping.GuestStatus;
+                existing.AccommodationTypeID = updatedHousekeeping.AccommodationTypeID;
+                existing.Status = updatedHousekeeping.Status;
+                existing.Assignee = updatedHousekeeping.Assignee;
+                existing.Layout = updatedHousekeeping.Layout;
+                existing.Articles = updatedHousekeeping.Articles;
+                existing.Services = updatedHousekeeping.Services;
+                existing.Notes = updatedHousekeeping.Notes;
+
+                return context.SaveChanges() > 0;
+            }
         }
 
         public bool DeleteHousekeeping(Housekeeping housekeeping)
@@ -117,7 +156,10 @@ namespace PMS.Services
         {
             var context = new PMSContext();
 
-            var housekeepings = context.Housekeepings.AsQueryable();
+            var housekeepings = context.Housekeepings
+                         .Include(h => h.Accommodation)
+                         .Include(h => h.AccommodationType)
+                         .AsQueryable();
 
             if (!string.IsNullOrEmpty(searchTerm))
             {
@@ -138,7 +180,10 @@ namespace PMS.Services
         {
             var context = new PMSContext();
 
-            var housekeepings = context.Housekeepings.AsQueryable();
+            var housekeepings = context.Housekeepings
+                     .Include(h => h.Accommodation)
+                     .Include(h => h.AccommodationType)
+                     .AsQueryable();
 
             if (!string.IsNullOrEmpty(searchTerm))
             {

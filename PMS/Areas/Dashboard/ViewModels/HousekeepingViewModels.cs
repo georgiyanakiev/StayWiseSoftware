@@ -1,9 +1,9 @@
-﻿using PMS.Entities;
-using PMS.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
 using System.Web;
+using System.Linq;
+using PMS.Entities;
+using PMS.ViewModels;
+using System.Collections.Generic;
 
 namespace PMS.Areas.Dashboard.ViewModels
 {
@@ -31,10 +31,11 @@ namespace PMS.Areas.Dashboard.ViewModels
 
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public int? AccommodationTypeID { get; set; }
-        public IEnumerable<AccommodationPackage> AccommodationPackages { get; internal set; }
+        public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
         public int ID { get; set; }
         public int? RoomID { get; internal set; }
         public object Rooms { get; internal set; }
+        public IEnumerable<Accommodation> Accommodations { get; set; }
     }
 
     public class HousekeepingActionModel
@@ -57,8 +58,8 @@ namespace PMS.Areas.Dashboard.ViewModels
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public string SearchTerm { get; set; }
         public int? AccommodationTypeID { get; set; }
-        public IEnumerable<AccommodationPackage> AccommodationPackages { get; internal set; }
-
-
+        public IEnumerable<AccommodationPackage> AccommodationPackages { get; set; }
+        public int AccommodationID { get; set; }
+        public IEnumerable<Accommodation> Accommodations { get; set; }
     }
 }
