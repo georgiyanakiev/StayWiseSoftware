@@ -258,6 +258,10 @@
     <Compile Include="Migrations\202507071532520_make_accommodationtype_nullable.Designer.cs">
       <DependentUpon>202507071532520_make_accommodationtype_nullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202507111708461_addedaccomodationtypeaccommodationstohousekeeping.cs" />
+    <Compile Include="Migrations\202507111708461_addedaccomodationtypeaccommodationstohousekeeping.Designer.cs">
+      <DependentUpon>202507111708461_addedaccomodationtypeaccommodationstohousekeeping.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -284,6 +288,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202507071532520_make_accommodationtype_nullable.resx">
       <DependentUpon>202507071532520_make_accommodationtype_nullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507111708461_addedaccomodationtypeaccommodationstohousekeeping.resx">
+      <DependentUpon>202507111708461_addedaccomodationtypeaccommodationstohousekeeping.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

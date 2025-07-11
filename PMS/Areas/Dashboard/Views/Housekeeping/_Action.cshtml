@@ -26,9 +26,19 @@
                     <input class="form-control" name="Type" placeholder="Enter Housekeeping Type." value="@Model.Type">
                 </div>
                 <div class="form-group">
-                    <label>Room No/Name</label>
-                    <input class="form-control" name="RoomNo" placeholder="Enter RoomNo/Name." value="@Model.RoomNo">
-                </div>            
+                    <label>Room Number</label>
+                    <select class="form-control" name="AccommodationID">
+                        @if (Model.Accommodations != null)
+                        {
+                            foreach (var type in Model.Accommodations)
+                            {
+                                <option value="@type.ID" @(type.ID == Model.AccommodationID ? "selected" : string.Empty)>
+                                    @type.Name
+                                </option>
+                            }
+                        }
+                    </select>
+                </div>           
                 <div class="form-group">
                     <label>Building</label>
                     <input class="form-control" name="Building" placeholder="Enter Building." value="@Model.Building">
@@ -47,7 +57,17 @@
                 </div>
                 <div class="form-group">
                     <label>Room Type</label>
-                    <input class="form-control" name="RoomType" placeholder="Enter Room Type." value="@Model.RoomType">
+                    <select class="form-control" name="AccommodationTypeID">
+                        @if (Model.AccommodationTypes != null)
+                        {
+                            foreach (var type in Model.AccommodationTypes)
+                            {
+                                <option value="@type.ID" @(type.ID == Model.AccommodationTypeID ? "selected" : string.Empty)>
+                                    @type.Name
+                                </option>
+                            }
+                        }
+                    </select>
                 </div>
                 <div class="form-group">
                     <label>Status</label>

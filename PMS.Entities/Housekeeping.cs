@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Collections.Generic;
 
 namespace PMS.Entities
 {
@@ -24,5 +24,9 @@ namespace PMS.Entities
         public int ID { get; set; }
         public int housekeepingID { get; set; }
         public RoomStatus RoomStatus { get; set; }
+        public int? AccommodationID { get; set; }  // foreign key
+        public virtual Accommodation Accommodation { get; set; }  // navigation property
+        public int? AccommodationTypeID { get; set; }
+        public virtual AccommodationType AccommodationType { get; set; }
     }
 }

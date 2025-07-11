@@ -16,6 +16,8 @@ namespace PMS.Areas.Dashboard.Controllers
 
         HousekeepingService housekeepingService = new HousekeepingService();
         RoomService roomService = new RoomService();
+        AccommodationTypesService accommodationTypeService = new AccommodationTypesService();
+        AccommodationsService accommodationService = new AccommodationsService();
 
         public ActionResult Index(string searchTerm, int? roomID, int? page)
         {
@@ -26,7 +28,8 @@ namespace PMS.Areas.Dashboard.Controllers
 
             model.Rooms = roomService.GetAllRooms();
             model.SearchTerm = searchTerm;
-
+            model.Accommodations = accommodationService.GetAllAccommodations();
+            model.AccommodationTypes = accommodationTypeService.GetAllAccommodationTypes();
 
             model.Housekeepings = housekeepingService.SearchHousekeepingTasks(searchTerm, roomID, page.Value, recordSize);
             var totalRecords = housekeepingService.SearchHousekeepingsCount(searchTerm, roomID);
@@ -53,12 +56,12 @@ namespace PMS.Areas.Dashboard.Controllers
                 {
                    // ID = housekeeping.ID,
                     Type = housekeeping.Type,
-                    RoomNo = housekeeping.RoomNo,
+                    AccommodationID = (int)housekeeping.AccommodationID,
                     Building = housekeeping.Building,
                     Floor = housekeeping.Floor,
                     Section = housekeeping.Section,
                     GuestStatus = housekeeping.GuestStatus,
-                    RoomType = housekeeping.RoomType,
+                    AccommodationTypeID = housekeeping.AccommodationTypeID,
                     Status = housekeeping.Status,
                     Assignee = housekeeping.Assignee,
                     Layout = housekeeping.Layout,
@@ -67,7 +70,8 @@ namespace PMS.Areas.Dashboard.Controllers
                     Notes = housekeeping.Notes
                 };
             }
-
+            model.AccommodationTypes = accommodationTypeService.GetAllAccommodationTypes();
+            model.Accommodations = accommodationService.GetAllAccommodations();
             return PartialView("_Action", model);
         }
 
@@ -89,12 +93,12 @@ namespace PMS.Areas.Dashboard.Controllers
                     if (housekeeping == null) throw new Exception("Housekeeping not found.");
 
                     housekeeping.Type = model.Type;
-                    housekeeping.RoomNo = model.RoomNo;
+                    housekeeping.AccommodationID = model.AccommodationID;
                     housekeeping.Building = model.Building;
                     housekeeping.Floor = model.Floor;
                     housekeeping.Section = model.Section;
                     housekeeping.GuestStatus = model.GuestStatus;
-                    housekeeping.RoomType = model.RoomType;
+                    housekeeping.AccommodationTypeID = (int)model.AccommodationTypeID;
                     housekeeping.Status = model.Status;
                     housekeeping.Assignee = model.Assignee;
                     housekeeping.Layout = model.Layout;
@@ -109,12 +113,12 @@ namespace PMS.Areas.Dashboard.Controllers
                     var housekeeping = new Housekeeping
                     {
                         Type = model.Type,
-                        RoomNo = model.RoomNo,
+                        AccommodationID = model.AccommodationID,
                         Building = model.Building,
                         Floor = model.Floor,
                         Section = model.Section,
                         GuestStatus = model.GuestStatus,
-                        RoomType = model.RoomType,
+                        AccommodationTypeID = (int)model.AccommodationTypeID,
                         Status = model.Status,
                         Assignee = model.Assignee,
                         Layout = model.Layout,

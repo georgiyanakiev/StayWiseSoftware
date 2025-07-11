@@ -42,7 +42,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 var tasks = context.Tasks.ToList(); // Adjust the query as needed
 
                 // Retrieve housekeeping records
-                var housekeepings = context.Housekeepings.ToList(); // Adjust the query as needed
+                var housekeepings = context.Housekeepings
+                                  .Include(h => h.Accommodation)
+                                  .Include(h => h.AccommodationType)
+                                  .ToList(); // Adjust the query as needed
 
                 var model = new ReportsViewModels
                 {
@@ -95,7 +98,10 @@ namespace PMS.Areas.Dashboard.Controllers
                 var tasks = context.Tasks.ToList(); // Adjust the query as needed
 
                 // Retrieve housekeeping records
-                var housekeepings = context.Housekeepings.ToList(); // Adjust the query as needed
+                var housekeepings = context.Housekeepings
+                                  .Include(h => h.Accommodation)
+                                  .Include(h => h.AccommodationType)
+                                  .ToList(); // Adjust the query as needed
 
                 var reports = new
                 {
