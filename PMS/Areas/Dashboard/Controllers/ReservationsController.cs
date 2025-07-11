@@ -205,6 +205,13 @@ namespace PMS.Areas.Dashboard.Controllers
             bool result = false;
             Reservation reservation = null; // Declare reservation here
 
+            // Validate room availability first
+            bool canBook = CanBookRoom((int)model.AccommodationTypeID, model.CheckInDate, model.CheckOutDate);
+            if (!canBook)
+            {
+                return Json(new { Success = false, Message = "No available rooms of this type for the selected dates." });
+            }
+
             if (model.ID > 0)
             {
                 // Retrieve and update the existing reservation
@@ -608,6 +615,36 @@ namespace PMS.Areas.Dashboard.Controllers
             }
         }
 
+        private bool CanBookRoom(int roomTypeId, DateTime? checkIn, DateTime? checkOut)
+        {
+            if (!checkIn.HasValue || !checkOut.HasValue)
+                return false;
 
+            using (var context = new PMSContext())
+            {
+                // Get all rooms of this type
+                var allRoomsOfType = context.Accommodations
+                                            .Where(a => a.AccommodationTypeID == roomTypeId)
+                                            .Select(a => a.ID)
+                                            .ToList();
+
+                if (!allRoomsOfType.Any())
+                    return false; // no rooms of this type at all
+
+                // Find rooms booked/checked-in overlapping the date range
+                var bookedRooms = context.Reservations
+                    .Where(r => allRoomsOfType.Contains((int)r.AccommodationID) &&
+                                (r.ReservationStatus == "Confirmed" || r.ReservationStatus == "Checked-In") &&
+                                r.CheckInDate < checkOut.Value &&
+                                r.CheckOutDate > checkIn.Value)
+                    .Select(r => r.AccommodationID)
+                    .Distinct()
+                    .ToList();
+
+                int availableRoomsCount = allRoomsOfType.Count - bookedRooms.Count;
+
+                return availableRoomsCount > 0;
+            }
+        }
     }
 }
