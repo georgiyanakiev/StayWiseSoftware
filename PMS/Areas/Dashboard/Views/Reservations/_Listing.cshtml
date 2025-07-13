@@ -67,7 +67,6 @@
         color: #333; /* Text color */
         font-size: 14px; /* Font size */
     }
-
 </style>
 
 <label class="switch">
@@ -107,373 +106,412 @@
                     <th scope="col">Print Invoice</th>
                     <th scope="col">Check-In</th>
                     <th scope="col">Check-Out</th>
+                    <th scope="col">Refund Payment</th>
+                    <th scope="col">Charge Reservation</th>
                 </tr>
-                </thead>
-                <tbody>
+            </thead>
+            <tbody>
 
-                    @foreach (var reservation in Model.Reservations)
-                    {
-                        <tr>
-                            <td>
-                                <a href="#" class="reservation-link" data-id="@reservation.ID" data-name="@reservation.Name" data-description="@reservation.Description" data-checkin="@reservation.CheckInDate" data-checkout="@reservation.CheckOutDate" data-reservationnumber="@reservation.ReservationNumber" data-account="@reservation.Account" data-lengthofstay="@reservation.LengthOfStay" data-feepernight="@reservation.FeePerNight" data-adults="@reservation.Adults" data-children="@reservation.Children" data-source="@reservation.Source" data-totalamount="@reservation.TotalAmount" data-paymentmethod="@reservation.PaymentMethod" data-email="@reservation.Email" data-phonenumber="@reservation.PhoneNumber" data-roomnumber="@if (reservation.Accommodation != null) { @reservation.Accommodation.Name }">
-                                    @reservation.Name
-                                </a>
-                            </td>
-                            <td>
-                                @reservation.Description
-                            </td>
-                            <td>
-                                @reservation.CheckInDate
-                            </td>
-                            <td>
-                                @reservation.CheckOutDate
-                            </td>
-                            <td>
-                                @reservation.ReservationNumber
-                            </td>
-                            <td>
-                                @reservation.LengthOfStay
-                            </td>
-                            <td>
-                                @reservation.FeePerNight
-                            </td>
-                            <td>
-                                @reservation.Adults
-                            </td>
-                            <td>
-                                @reservation.Children
-                            </td>
-                            <td>
-                                @reservation.TotalAmount
-                            </td>
-                            <td>
-                                @reservation.PaymentMethod
-                            </td>
-                            <td>
-                                @reservation.Email
-                            </td>
-                            <td>
-                                @reservation.PhoneNumber
-                            </td>
-                            <td>
-                                <select class="form-control accommodation-dropdown" name="AccommodationID"
-                                        data-id="@reservation.ID" onchange="assignRoom(this)">
-                                    @if (Model.Accommodations != null && Model.Accommodations.Any())
+                @foreach (var reservation in Model.Reservations)
+                {
+                    <tr>
+                        <td>
+                            <a href="#" class="reservation-link" data-id="@reservation.ID" data-name="@reservation.Name" data-description="@reservation.Description" data-checkin="@reservation.CheckInDate" data-checkout="@reservation.CheckOutDate" data-reservationnumber="@reservation.ReservationNumber" data-account="@reservation.Account" data-lengthofstay="@reservation.LengthOfStay" data-feepernight="@reservation.FeePerNight" data-adults="@reservation.Adults" data-children="@reservation.Children" data-source="@reservation.Source" data-totalamount="@reservation.TotalAmount" data-paymentmethod="@reservation.PaymentMethod" data-email="@reservation.Email" data-phonenumber="@reservation.PhoneNumber" data-roomnumber="@if (reservation.Accommodation != null) { @reservation.Accommodation.Name }">
+                                @reservation.Name
+                            </a>
+                        </td>
+                        <td>
+                            @reservation.Description
+                        </td>
+                        <td>
+                            @reservation.CheckInDate
+                        </td>
+                        <td>
+                            @reservation.CheckOutDate
+                        </td>
+                        <td>
+                            @reservation.ReservationNumber
+                        </td>
+                        <td>
+                            @reservation.LengthOfStay
+                        </td>
+                        <td>
+                            @reservation.FeePerNight
+                        </td>
+                        <td>
+                            @reservation.Adults
+                        </td>
+                        <td>
+                            @reservation.Children
+                        </td>
+                        <td>
+                            @reservation.TotalAmount
+                        </td>
+                        <td>
+                            @reservation.PaymentMethod
+                        </td>
+                        <td>
+                            @reservation.Email
+                        </td>
+                        <td>
+                            @reservation.PhoneNumber
+                        </td>
+                        <td>
+                            <select class="form-control accommodation-dropdown" name="AccommodationID"
+                                    data-id="@reservation.ID" onchange="assignRoom(this)">
+                                @if (Model.Accommodations != null && Model.Accommodations.Any())
+                                {
+                                    foreach (var accommodation in Model.Accommodations)
                                     {
-                                        foreach (var accommodation in Model.Accommodations)
-                                        {
-                                            <option value="@accommodation.ID" @(reservation.AccommodationID == accommodation.ID ? "selected" : "")>
-                                                @accommodation.Name
-                                            </option>
-                                        }
+                                        <option value="@accommodation.ID" @(reservation.AccommodationID == accommodation.ID ? "selected" : "")>
+                                            @accommodation.Name
+                                        </option>
                                     }
-                                </select>
-                            </td>
-                            <td>
-                                <select class="form-control accommodationType-dropdown" name="AccommodationTypeID" data-id="@reservation.ID" onchange="assignRoomType(this)">
-                                    @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <select class="form-control accommodationType-dropdown" name="AccommodationTypeID" data-id="@reservation.ID" onchange="assignRoomType(this)">
+                                @if (Model.AccommodationTypes != null && Model.AccommodationTypes.Any())
+                                {
+                                    foreach (var accommodationType in Model.AccommodationTypes)
                                     {
-                                        foreach (var accommodationType in Model.AccommodationTypes)
-                                        {
-                                            <option value="@accommodationType.ID" @(accommodationType.ID == reservation.AccommodationTypeID ? "selected" : "")>
-                                                @accommodationType.Name
-                                            </option>
-                                        }
+                                        <option value="@accommodationType.ID" @(accommodationType.ID == reservation.AccommodationTypeID ? "selected" : "")>
+                                            @accommodationType.Name
+                                        </option>
                                     }
-                                </select>
-                            </td>
-                            <td>
-                                <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID" onchange="assignRoomPackage(this)">
-                                    @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <select class="form-control accommodationPackage-dropdown" name="AccommodationPackageID" data-id="@reservation.ID" onchange="assignRoomPackage(this)">
+                                @if (Model.AccommodationPackages != null && Model.AccommodationPackages.Any())
+                                {
+                                    foreach (var accommodationPackage in Model.AccommodationPackages)
                                     {
-                                        foreach (var accommodationPackage in Model.AccommodationPackages)
-                                        {
-                                            <option value="@accommodationPackage.ID" @(accommodationPackage.ID == reservation.AccommodationPackageID ? "selected" : "")>
-                                                @accommodationPackage.Name
-                                            </option>
-                                        }
+                                        <option value="@accommodationPackage.ID" @(accommodationPackage.ID == reservation.AccommodationPackageID ? "selected" : "")>
+                                            @accommodationPackage.Name
+                                        </option>
                                     }
-                                </select>
-                            </td>
+                                }
+                            </select>
+                        </td>
 
-                            <td>
-                                @if (reservation.ReservationStatus == "Checked-Out")
+                        <td>
+                            @if (reservation.ReservationStatus == "Checked-Out")
+                            {
+                                <span class="badge badge-success">Checked-Out</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">@reservation.ReservationStatus</span>
+                            }
+                        </td>
+                        <td>
+                            <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID" onchange="assignReservationPackage(this)">
+                                @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
                                 {
-                                    <span class="badge badge-success">Checked-Out</span>
-                                }
-                                else
-                                {
-                                    <span class="badge badge-primary">@reservation.ReservationStatus</span>
-                                }
-                            </td>
-                            <td>
-                                <select class="form-control reservationPackage-dropdown" name="ReservationPackageID" data-id="@reservation.ID" onchange="assignReservationPackage(this)">
-                                    @if (Model.ReservationPackages != null && Model.ReservationPackages.Any())
+                                    foreach (var reservationPackage in Model.ReservationPackages)
                                     {
-                                        foreach (var reservationPackage in Model.ReservationPackages)
-                                        {
-                                            <option value="@reservationPackage.ID" @(reservationPackage.ID == reservation.ReservationPackageID ? "selected" : "")>
-                                                @reservationPackage.Name
-                                            </option>
-                                        }
-                                    }
-                                </select>
-                            </td>
-                            <td>
-                                <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
-                            </td>
-                            <td>
-                                <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
-                                   class="btn btn-secondary action-button">
-                                    <i class="fas fa-file-invoice mr-1"></i> Print Invoice
-                                </a>
-                            </td>
-                            <td>
-                                @if (reservation.ReservationStatus == "Confirmed")
-                                {
-                                    using (Html.BeginForm("CheckIn", "Reservations", new { id = reservation.ID }, FormMethod.Post, new { @class = "d-inline" }))
-                                    {
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-outline-success">
-                                            <i class="fas fa-check-circle mr-1"></i> Check-In
-                                        </button>
+                                        <option value="@reservationPackage.ID" @(reservationPackage.ID == reservation.ReservationPackageID ? "selected" : "")>
+                                            @reservationPackage.Name
+                                        </option>
                                     }
                                 }
-                                else if (reservation.ReservationStatus == "Checked-In")
+                            </select>
+                        </td>
+                        <td>
+                            <button data-href="@Url.Action("Action", "Reservations", new { ID = reservation.ID })" type="button" class="data-btn btn btn-primary" data-toggle="modal" data-target="#actionModal"><i class="fas fa-pen mr-1"></i> Edit</button>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("PrintInvoice", "Reservations", new { ID = reservation.ID })"
+                               class="btn btn-secondary action-button">
+                                <i class="fas fa-file-invoice mr-1"></i> Print Invoice
+                            </a>
+                        </td>
+                        <td>
+                            @if (reservation.ReservationStatus == "Confirmed")
+                            {
+                                using (Html.BeginForm("CheckIn", "Reservations", new { id = reservation.ID }, FormMethod.Post, new { @class = "d-inline" }))
                                 {
-                                    <span class="badge badge-success">
-                                        <i class="fas fa-check-circle mr-1"></i> Checked-In
-                                    </span>
-                                }
-                            </td>
-                            <td>
-                                @if (reservation.ReservationStatus == "Checked-Out")
-                                {
-                                    <button class="btn btn-outline-success btn-sm disabled">
-                                        <i class="fas fa-check-circle mr-1"></i> Checked-Out
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-success">
+                                        <i class="fas fa-check-circle mr-1"></i> Check-In
                                     </button>
                                 }
-                                else
-                                {
-                                    <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
-                                       class="btn btn-danger btn-sm action-button check-out-btn"
-                                       onclick="markCheckedOut(this, event)">
-                                        <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
-                                    </a>
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-            <div class="modal fade" id="reservationModal" tabindex="-1" role="dialog" aria-labelledby="reservationModalLabel" aria-hidden="true">
-                <div class="modal-dialog" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="reservationModalLabel">Reservation Details</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
+                            }
+                            else if (reservation.ReservationStatus == "Checked-In")
+                            {
+                                <span class="badge badge-success">
+                                    <i class="fas fa-check-circle mr-1"></i> Checked-In
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            @if (reservation.ReservationStatus == "Checked-Out")
+                            {
+                                <button class="btn btn-outline-success btn-sm disabled">
+                                    <i class="fas fa-check-circle mr-1"></i> Checked-Out
+                                </button>
+                            }
+                            else
+                            {
+                                <a href="@Url.Action("CheckOut", "Reservations", new { ID = reservation.ID })"
+                                   class="btn btn-danger btn-sm action-button check-out-btn"
+                                   onclick="markCheckedOut(this, event)">
+                                    <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
+                                </a>
+                            }
+                        </td>
+                        <td>
+                            <button class="btn btn-danger refund-btn btn-sm"
+                                    data-id="@reservation.ID"
+                                    data-status="@reservation.PaymentStatus"
+                                    @(reservation.PaymentStatus == "Refunded" ? "disabled" : "")>
+                                @(reservation.PaymentStatus == "Refunded" ? "Refunded" : "Refund Payment")
                             </button>
-                        </div>
-                        <div class="modal-body">
-                            <div id="reservationDetails"></div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-                        </div>
+                        </td>
+                        <td>
+                            <button class="btn btn-primary charge-btn btn-sm"
+                                    data-id="@reservation.ID"
+                                    data-amount="@reservation.TotalAmount"
+                                    data-customer="@reservation.StripeCustomerId"
+                                    @(reservation.PaymentStatus == "Refunded" ? "disabled" : "")>
+                                Charge Reservation
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div class="modal fade" id="reservationModal" tabindex="-1" role="dialog" aria-labelledby="reservationModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="reservationModalLabel">Reservation Details</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="reservationDetails"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
             </div>
-
         </div>
-        if (Model.Pager.EndPage > 1)
-        {
-            <nav>
-                <ul class="pagination">
-                    @if (Model.Pager.CurrentPage > 1)
-                    {
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID }))">
-                                <i class="fas fa-angle-double-left"></i>
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                                <i class="fas fa-angle-left"></i>
-                            </a>
-                        </li>
-                    }
+        <!-- Add a modal if the user hasn't already entered card details -->
+        <div class="modal fade" id="stripeCardModal" tabindex="-1" role="dialog" aria-labelledby="stripeCardModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <form id="stripeCardForm">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Enter Card Details</h5>
+                        </div>
+                        <div class="modal-body">
+                            <div id="card-element" class="form-control" style="padding:10px;"></div>
+                            <div id="card-errors" class="text-danger mt-2"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-success">Save Card</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-                    @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
-                    {
-                        <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
-                            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = page, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">@page</a>
-                        </li>
-                    }
-
-                    @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
-                    {
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                                <i class="fas fa-angle-right"></i>
-                            </a>
-                        </li>
-                        <li class="page-item">
-                            <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
-                                <i class="fas fa-angle-double-right"></i>
-                            </a>
-                        </li>
-                    }
-                </ul>
-            </nav>
-        }
-    }
-    else
+    </div>
+    if (Model.Pager.EndPage > 1)
     {
-        <div class="alert alert-warning" role="alert">
-            Sorry! No records exist.
-        </div>
+        <nav>
+            <ul class="pagination">
+                @if (Model.Pager.CurrentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID }))">
+                            <i class="fas fa-angle-double-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Accommodations", new { page = Model.Pager.CurrentPage - 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-left"></i>
+                        </a>
+                    </li>
+                }
+
+                @for (var page = Model.Pager.StartPage; page <= Model.Pager.EndPage; page++)
+                {
+                    <li class="page-item @(page == Model.Pager.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = page, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">@page</a>
+                    </li>
+                }
+
+                @if (Model.Pager.CurrentPage < Model.Pager.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.CurrentPage + 1, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-right"></i>
+                        </a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="@Url.Action("Index", "Reservations", new { page = Model.Pager.TotalPages, searchTerm = Model.SearchTerm, reservationPackageID = Model.ReservationPackageID })">
+                            <i class="fas fa-angle-double-right"></i>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+}
+else
+{
+    <div class="alert alert-warning" role="alert">
+        Sorry! No records exist.
+    </div>
+}
+
+<style>
+    /* Style for the specific table */
+    table.table-bordered.table-hover.table-striped.text-center {
+        border: 2px solid #343a40; /* Dark border for the table */
+        border-radius: 8px; /* Rounded corners */
+        overflow: hidden; /* Ensure no overflow for rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
+        background-color: #fff; /* Background for a clean look */
     }
 
-    <style>
-        /* Style for the specific table */
-        table.table-bordered.table-hover.table-striped.text-center {
-            border: 2px solid #343a40; /* Dark border for the table */
-            border-radius: 8px; /* Rounded corners */
-            overflow: hidden; /* Ensure no overflow for rounded corners */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for a lifted effect */
-            background-color: #fff; /* Background for a clean look */
+        /* Header styles */
+        table.table-bordered.table-hover.table-striped.text-center thead {
+            background-color: #343a40; /* Dark header background */
+            color: #fff; /* White text for contrast */
+            font-size: 1rem; /* Larger font for header text */
+            text-transform: uppercase; /* Make header text uppercase */
         }
 
-            /* Header styles */
-            table.table-bordered.table-hover.table-striped.text-center thead {
-                background-color: #343a40; /* Dark header background */
-                color: #fff; /* White text for contrast */
-                font-size: 1rem; /* Larger font for header text */
-                text-transform: uppercase; /* Make header text uppercase */
-            }
-
-            /* Table cell styles */
-            table.table-bordered.table-hover.table-striped.text-center th,
-            table.table-bordered.table-hover.table-striped.text-center td {
-                padding: 12px; /* Add spacing inside cells */
-                border: 1px solid #ddd; /* Subtle cell borders */
-                vertical-align: middle; /* Align content vertically */
-                font-size: 0.9rem; /* Standardize font size */
-            }
-
-            /* Alternating row colors */
-            table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(odd) {
-                background-color: #f9f9f9; /* Light gray for odd rows */
-            }
-
-            table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(even) {
-                background-color: #ffffff; /* White for even rows */
-            }
-
-            /* Hover effect */
-            table.table-bordered.table-hover.table-striped.text-center tbody tr:hover {
-                background-color: #f1f1f1; /* Slightly darker gray on hover */
-                transition: background-color 0.3s ease; /* Smooth transition for hover */
-            }
-
-            /* Cell text alignment */
-            table.table-bordered.table-hover.table-striped.text-center th,
-            table.table-bordered.table-hover.table-striped.text-center td {
-                text-align: center; /* Ensure all text is centered */
-            }
-
-            /* Badge styles within table */
-            table.table-bordered.table-hover.table-striped.text-center .badge {
-                font-size: 0.85rem; /* Slightly smaller badges */
-                padding: 5px 10px; /* Adjust padding for badges */
-                text-transform: capitalize; /* Capitalize badge text */
-            }
-
-            /* Button styles */
-            table.table-bordered.table-hover.table-striped.text-center .btn {
-                font-size: 0.85rem; /* Standardize button text size */
-                padding: 5px 10px; /* Adjust button padding */
-                margin: 0 5px; /* Add spacing between buttons */
-            }
-
-        .table-responsive {
-            overflow-x: auto; /* Enables horizontal scrolling */
-            white-space: nowrap; /* Prevents wrapping of table content */
-            margin-bottom: 15px; /* Space below the table for better layout */
+        /* Table cell styles */
+        table.table-bordered.table-hover.table-striped.text-center th,
+        table.table-bordered.table-hover.table-striped.text-center td {
+            padding: 12px; /* Add spacing inside cells */
+            border: 1px solid #ddd; /* Subtle cell borders */
+            vertical-align: middle; /* Align content vertically */
+            font-size: 0.9rem; /* Standardize font size */
         }
-    </style>
 
-    <!-- jQuery (must be before Bootstrap JS) -->
-                            <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        /* Alternating row colors */
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(odd) {
+            background-color: #f9f9f9; /* Light gray for odd rows */
+        }
 
-                            <!-- Bootstrap 4 JS -->
-                            <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:nth-of-type(even) {
+            background-color: #ffffff; /* White for even rows */
+        }
 
-                            <script>
+        /* Hover effect */
+        table.table-bordered.table-hover.table-striped.text-center tbody tr:hover {
+            background-color: #f1f1f1; /* Slightly darker gray on hover */
+            transition: background-color 0.3s ease; /* Smooth transition for hover */
+        }
 
-                                function markCheckedOut(button, event) {
-                                    // Prevent the default action to handle UI update
-                                    event.preventDefault();
+        /* Cell text alignment */
+        table.table-bordered.table-hover.table-striped.text-center th,
+        table.table-bordered.table-hover.table-striped.text-center td {
+            text-align: center; /* Ensure all text is centered */
+        }
 
-                                    // Update button visually
-                                    button.classList.remove('btn-danger');
-                                    button.classList.add('btn-success', 'disabled');
-                                    button.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Checked-Out';
+        /* Badge styles within table */
+        table.table-bordered.table-hover.table-striped.text-center .badge {
+            font-size: 0.85rem; /* Slightly smaller badges */
+            padding: 5px 10px; /* Adjust padding for badges */
+            text-transform: capitalize; /* Capitalize badge text */
+        }
 
-                                    // Send an AJAX request to update the reservation status
-                                    const url = button.href;
+        /* Button styles */
+        table.table-bordered.table-hover.table-striped.text-center .btn {
+            font-size: 0.85rem; /* Standardize button text size */
+            padding: 5px 10px; /* Adjust button padding */
+            margin: 0 5px; /* Add spacing between buttons */
+        }
 
-                                    fetch(url, {
-                                        method: 'POST',
-                                        headers: { 'Content-Type': 'application/json' },
-                                    })
-                                        .then(response => {
-                                            if (!response.ok) throw new Error('Failed to update reservation status.');
-                                            return response.json();
-                                        })
-                                        .then(data => {
-                                            if (data.success) {
-                                                console.log('Reservation status updated successfully.');
-                                            } else {
-                                                alert('Failed to update reservation status. Please try again.');
-                                            }
-                                        })
-                                        .catch(error => {
-                                            console.error('Error:', error);
-                                        });
-                                }
+    .table-responsive {
+        overflow-x: auto; /* Enables horizontal scrolling */
+        white-space: nowrap; /* Prevents wrapping of table content */
+        margin-bottom: 15px; /* Space below the table for better layout */
+    }
+</style>
 
-                                document.querySelectorAll('.checkOutButton').forEach(button => {
-                                    button.addEventListener('click', function () {
-                                        const reservationId = this.getAttribute('data-reservation-id'); // Get reservation ID from a data attribute
+<!-- jQuery (must be before Bootstrap JS) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-                                        fetch(`/Reservations/CheckOut/${reservationId}`, {
-                                            method: 'POST',
-                                            headers: {
-                                                'Content-Type': 'application/json',
-                                                'X-Requested-With': 'XMLHttpRequest'
-                                            }
-                                        })
-                                            .then(response => {
-                                                if (response.ok) {
-                                                    // Update reports dynamically after a successful check-out
-                                                    updateTodayReports();
-                                                } else {
-                                                    console.error('Failed to check out reservation.');
-                                                }
-                                            })
-                                            .catch(error => console.error('Error during check-out:', error));
-                                    });
-                                });
+<!-- Bootstrap 4 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
 
-                                $(function () {
-                                    $('.reservation-link').click(function (e) {
-                                        e.preventDefault();
+<script>
 
-                                        console.log($(this).data()); // Debugging step
+    function markCheckedOut(button, event) {
+        // Prevent the default action to handle UI update
+        event.preventDefault();
 
-                                        const reservationDetails = `
+        // Update button visually
+        button.classList.remove('btn-danger');
+        button.classList.add('btn-success', 'disabled');
+        button.innerHTML = '<i class="fas fa-check-circle mr-1"></i> Checked-Out';
+
+        // Send an AJAX request to update the reservation status
+        const url = button.href;
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+        })
+            .then(response => {
+                if (!response.ok) throw new Error('Failed to update reservation status.');
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    console.log('Reservation status updated successfully.');
+                } else {
+                    alert('Failed to update reservation status. Please try again.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+
+    document.querySelectorAll('.checkOutButton').forEach(button => {
+        button.addEventListener('click', function () {
+            const reservationId = this.getAttribute('data-reservation-id'); // Get reservation ID from a data attribute
+
+            fetch(`/Reservations/CheckOut/${reservationId}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        // Update reports dynamically after a successful check-out
+                        updateTodayReports();
+                    } else {
+                        console.error('Failed to check out reservation.');
+                    }
+                })
+                .catch(error => console.error('Error during check-out:', error));
+        });
+    });
+
+    $(function () {
+        $('.reservation-link').click(function (e) {
+            e.preventDefault();
+
+            console.log($(this).data()); // Debugging step
+
+            const reservationDetails = `
                                                                                 <strong>Name:</strong> ${$(this).data('name') || 'N/A'}<br>
                                                                                 <strong>Description:</strong> ${$(this).data('description') || 'N/A'}<br>
                                                                                 <strong>Check-In Date:</strong> ${$(this).data('checkin') || 'N/A'}<br>
@@ -492,222 +530,385 @@
                                                                                 <strong>Room Number:</strong> ${$(this).data('roomnumber') || 'N/A'}<br>
                                                                             `;
 
-                                        $('#reservationDetails').html(reservationDetails);
-                                        $('#reservationModal').modal('show');
+            $('#reservationDetails').html(reservationDetails);
+            $('#reservationModal').modal('show');
+        });
+    });
+
+
+    // Auto-generate reservation number if empty
+    if ($("input[name='ReservationNumber']").val().trim() === '') {
+        $("input[name='ReservationNumber']").val('RES' + Date.now());
+    }
+
+    $(document).on('click', '[data-dismiss="modal"]', function () {
+        $('#reservationModal').modal('hide');
+    });
+
+    let showingCheckedIn = false; // State to track whether we're showing checked-in reservations
+
+    function filterCheckedInReservations(checkbox) {
+        const buttonText = document.querySelector('.button-text');
+        // Get the current date
+        const currentDate = new Date().toISOString().split('T')[0];
+
+        // Get all rows in the table and convert NodeList to an array for filtering
+        const rows = Array.from(document.querySelectorAll('table tbody tr'));
+
+        if (checkbox.checked) {
+            // Filter rows to get only checked-in reservations
+            const checkedInRows = rows.filter(row => {
+                const checkOutDate = row.querySelector('td:nth-child(4)').textContent.trim(); // Check-Out Date column
+                return new Date(checkOutDate) >= new Date(currentDate);
+            });
+
+            // Clear the table body before displaying filtered rows
+            const tableBody = document.querySelector('table tbody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            // Sort the checked-in rows
+            checkedInRows.sort((a, b) => {
+                const aCheckInDate = new Date(a.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
+                const bCheckInDate = new Date(b.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
+                return aCheckInDate - bCheckInDate; // Ascending order
+            });
+
+            // Append filtered and sorted rows back to the table body
+            checkedInRows.forEach(row => {
+                tableBody.appendChild(row);
+                row.style.display = ''; // Ensure the row is visible
+            });
+
+            // Update pagination for checked-in reservations
+            const reservationsPerPage = 10; // Define number of reservations per page
+            const totalCheckedIn = checkedInRows.length;
+            handlePagination(totalCheckedIn, reservationsPerPage);
+
+            // Update button text
+            buttonText.textContent = 'Show All Reservations';
+        } else {
+            // If not showing checked-in reservations, show all reservations
+            const tableBody = document.querySelector('table tbody');
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            // Append all rows back to the table body
+            rows.forEach(row => {
+                tableBody.appendChild(row);
+                row.style.display = ''; // Ensure the row is visible
+            });
+
+            // Reset pagination for all reservations
+            const reservationsPerPage = 10; // Define number of reservations per page
+            const totalReservations = rows.length;
+            handlePagination(totalReservations, reservationsPerPage);
+
+            // Update button text
+            buttonText.textContent = 'Show Checked-In Reservations';
+        }
+
+        // Toggle the showing state
+        showingCheckedIn = !showingCheckedIn;
+    }
+
+    function assignRoom(selectElement) {
+        const reservationId = selectElement.getAttribute("data-id");
+        const accommodationId = selectElement.value;
+
+        fetch('/Reservations/AssignRoom', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ ReservationId: reservationId, AccommodationId: accommodationId })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room assigned successfully!");
+                } else {
+                    alert("Failed to assign room: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room.");
+            });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".room-status-dropdown").forEach(select => {
+            select.addEventListener("change", function () {
+                updateRoomStatus(this);
+            });
+        });
+    });
+
+    function assignRoomType(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const accommodationTypeId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !accommodationTypeId) {
+            alert("Error: Missing reservation or accommodation type ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignRoomType', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                AccommodationTypeId: accommodationTypeId
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room Type assigned successfully!");
+                } else {
+                    alert("Failed to assign room type: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room.");
+            });
+    }
+
+    function assignRoomPackage(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const accommodationPackageId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !accommodationPackageId) {
+            alert("Error: Missing reservation or accommodation package ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignRoomPackage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                AccommodationPackageId: accommodationPackageId
+            })
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert("Room Package assigned successfully!");
+                } else {
+                    alert("Failed to assign room package: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the room package.");
+            });
+    }
+
+    function assignReservationPackage(selectElement) {
+        const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
+        const reservationPackageId = Number(selectElement.value); // Ensure it's a number
+
+        if (!reservationId || !reservationPackageId) {
+            alert("Error: Missing reservation or reservation package ID.");
+            return;
+        }
+
+        fetch('/Reservations/AssignReservationPackage', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                ReservationId: reservationId,
+                ReservationPackageId: reservationPackageId
+            })
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok");
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    alert("Reservation Package assigned successfully!");
+                } else {
+                    alert("Failed to assign Reservation package: " + data.message);
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("An error occurred while assigning the Reservation package: " + error.message);
+            });
+    }
+
+    const stripe = Stripe('sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm'); // Replace with your real publishable key
+
+    $(document).on('click', '.charge-btn', function () {
+        const reservationId = $(this).data('id');
+        const button = $(this);
+        button.prop('disabled', true).text('Processing...');
+
+        $.ajax({
+            url: '/Dashboard/Reservations/CreatePaymentIntent',
+            method: 'POST',
+            data: {
+                id: reservationId
+            },
+            success: function (response) {
+                if (response && response.clientSecret) {
+                    stripe.confirmCardPayment(response.clientSecret, {
+                        payment_method: {
+                            card: window.cardElement,
+                            billing_details: {
+                                name: response.billingName,
+                                email: response.email
+                            }
+                        }
+                    }).then(function (result) {
+                        if (result.error) {
+                            alert(result.error.message);
+                            button.prop('disabled', false).text('Charge Reservation');
+                        } else {
+                            if (result.paymentIntent.status === 'succeeded') {
+                                alert('Payment successful!');
+                                location.reload();
+                            }
+                        }
+                    });
+                } else {
+                    alert('Error creating payment intent.');
+                    button.prop('disabled', false).text('Charge Reservation');
+                }
+            },
+            error: function () {
+                alert('Server error.');
+                button.prop('disabled', false).text('Charge Reservation');
+            }
+        });
+    });
+
+    let elements = stripe.elements();
+    let cardElement = elements.create('card');
+    cardElement.mount('#card-element');
+
+    window.cardElement = cardElement;
+
+
+    $(document).on('click', '.charge-btn', function () {
+        const button = $(this);
+        const reservationId = button.data('id');
+        const amount = button.data('amount');
+        const customerId = button.data('customer');
+
+        if (!customerId || !amount || !reservationId) {
+            alert("Missing Stripe customer or amount information.");
+            return;
+        }
+
+        button.prop('disabled', true).text("Charging...");
+
+        $.ajax({
+            url: '/Reservations/ChargeReservation',
+            method: 'POST',
+            data: {
+                reservationId: reservationId,
+                amount: amount,
+                customerId: customerId
+            },
+            success: function (res) {
+                if (res.success) {
+                    alert("Payment successful!");
+                    location.reload();
+                } else {
+                    alert("Payment failed: " + res.message);
+                    button.prop('disabled', false).text("Charge Reservation");
+                }
+            },
+            error: function () {
+                alert("An error occurred.");
+                button.prop('disabled', false).text("Charge Reservation");
+            }
+        });
+    });
+
+    // Declare stripe once globally
+    var stripe = Stripe('sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm'); // Replace with your actual key
+
+    $(document).ready(function () {
+
+        // Charge button handler (use event delegation)
+        $(document).on('click', '.charge-btn', function () {
+            var btn = $(this);
+
+            btn.prop('disabled', true).text('Processing...');
+
+            var reservationId = btn.data('id');
+            var amount = btn.data('amount');
+            var customerId = btn.data('customer');
+
+            if (!reservationId || !amount || !customerId) {
+                alert('Missing payment info');
+                btn.prop('disabled', false).text('Charge Reservation');
+                return;
+            }
+
+            // Call your backend API to create and confirm payment
+            $.ajax({
+                url: '/Reservations/ChargeReservation',  // Adjust your endpoint here
+                method: 'POST',
+                data: {
+                    reservationId: reservationId,
+                    amount: amount,
+                    customerId: customerId
+                },
+                success: function (response) {
+                    if (response.requiresAction) {
+                        // Handle 3D Secure authentication if needed
+                        stripe.handleCardAction(response.paymentIntentClientSecret)
+                            .then(function (result) {
+                                if (result.error) {
+                                    alert('Authentication failed: ' + result.error.message);
+                                    btn.prop('disabled', false).text('Charge Reservation');
+                                } else {
+                                    // Confirm payment on the backend again with result.paymentIntent.id
+                                    $.ajax({
+                                        url: '/Reservations/ConfirmPayment',
+                                        method: 'POST',
+                                        data: {
+                                            paymentIntentId: result.paymentIntent.id,
+                                            reservationId: reservationId
+                                        },
+                                        success: function (confirmResponse) {
+                                            if (confirmResponse.success) {
+                                                alert('Payment succeeded!');
+                                                location.reload();
+                                            } else {
+                                                alert('Payment failed: ' + confirmResponse.message);
+                                                btn.prop('disabled', false).text('Charge Reservation');
+                                            }
+                                        }
                                     });
-                                });
-
-
-                                // Auto-generate reservation number if empty
-                                if ($("input[name='ReservationNumber']").val().trim() === '') {
-                                    $("input[name='ReservationNumber']").val('RES' + Date.now());
                                 }
-
-                                $(document).on('click', '[data-dismiss="modal"]', function () {
-                                    $('#reservationModal').modal('hide');
-                                });
-
-                                let showingCheckedIn = false; // State to track whether we're showing checked-in reservations
-
-                                function filterCheckedInReservations(checkbox) {
-                                    const buttonText = document.querySelector('.button-text');
-                                    // Get the current date
-                                    const currentDate = new Date().toISOString().split('T')[0];
-
-                                    // Get all rows in the table and convert NodeList to an array for filtering
-                                    const rows = Array.from(document.querySelectorAll('table tbody tr'));
-
-                                    if (checkbox.checked) {
-                                        // Filter rows to get only checked-in reservations
-                                        const checkedInRows = rows.filter(row => {
-                                            const checkOutDate = row.querySelector('td:nth-child(4)').textContent.trim(); // Check-Out Date column
-                                            return new Date(checkOutDate) >= new Date(currentDate);
-                                        });
-
-                                        // Clear the table body before displaying filtered rows
-                                        const tableBody = document.querySelector('table tbody');
-                                        tableBody.innerHTML = ''; // Clear existing rows
-
-                                        // Sort the checked-in rows
-                                        checkedInRows.sort((a, b) => {
-                                            const aCheckInDate = new Date(a.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
-                                            const bCheckInDate = new Date(b.querySelector('td:nth-child(3)').textContent.trim()); // Check-In Date column
-                                            return aCheckInDate - bCheckInDate; // Ascending order
-                                        });
-
-                                        // Append filtered and sorted rows back to the table body
-                                        checkedInRows.forEach(row => {
-                                            tableBody.appendChild(row);
-                                            row.style.display = ''; // Ensure the row is visible
-                                        });
-
-                                        // Update pagination for checked-in reservations
-                                        const reservationsPerPage = 10; // Define number of reservations per page
-                                        const totalCheckedIn = checkedInRows.length;
-                                        handlePagination(totalCheckedIn, reservationsPerPage);
-
-                                        // Update button text
-                                        buttonText.textContent = 'Show All Reservations';
-                                    } else {
-                                        // If not showing checked-in reservations, show all reservations
-                                        const tableBody = document.querySelector('table tbody');
-                                        tableBody.innerHTML = ''; // Clear existing rows
-
-                                        // Append all rows back to the table body
-                                        rows.forEach(row => {
-                                            tableBody.appendChild(row);
-                                            row.style.display = ''; // Ensure the row is visible
-                                        });
-
-                                        // Reset pagination for all reservations
-                                        const reservationsPerPage = 10; // Define number of reservations per page
-                                        const totalReservations = rows.length;
-                                        handlePagination(totalReservations, reservationsPerPage);
-
-                                        // Update button text
-                                        buttonText.textContent = 'Show Checked-In Reservations';
-                                    }
-
-                                    // Toggle the showing state
-                                    showingCheckedIn = !showingCheckedIn;
-                                }
-
-                                function assignRoom(selectElement) {
-                                    const reservationId = selectElement.getAttribute("data-id");
-                                    const accommodationId = selectElement.value;
-
-                                    fetch('/Reservations/AssignRoom', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Content-Type': 'application/json'
-                                        },
-                                        body: JSON.stringify({ ReservationId: reservationId, AccommodationId: accommodationId })
-                                    })
-                                        .then(response => response.json())
-                                        .then(data => {
-                                            if (data.success) {
-                                                alert("Room assigned successfully!");
-                                            } else {
-                                                alert("Failed to assign room: " + data.message);
-                                            }
-                                        })
-                                        .catch(error => {
-                                            console.error("Error:", error);
-                                            alert("An error occurred while assigning the room.");
-                                        });
-                                }
-
-                                document.addEventListener("DOMContentLoaded", function () {
-                                    document.querySelectorAll(".room-status-dropdown").forEach(select => {
-                                        select.addEventListener("change", function () {
-                                            updateRoomStatus(this);
-                                        });
-                                    });
-                                });
-
-                                function assignRoomType(selectElement) {
-                                    const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
-                                    const accommodationTypeId = Number(selectElement.value); // Ensure it's a number
-
-                                    if (!reservationId || !accommodationTypeId) {
-                                        alert("Error: Missing reservation or accommodation type ID.");
-                                        return;
-                                    }
-
-                                    fetch('/Reservations/AssignRoomType', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Content-Type': 'application/json'
-                                        },
-                                        body: JSON.stringify({
-                                            ReservationId: reservationId,
-                                            AccommodationTypeId: accommodationTypeId
-                                        })
-                                    })
-                                        .then(response => response.json())
-                                        .then(data => {
-                                            if (data.success) {
-                                                alert("Room Type assigned successfully!");
-                                            } else {
-                                                alert("Failed to assign room type: " + data.message);
-                                            }
-                                        })
-                                        .catch(error => {
-                                            console.error("Error:", error);
-                                            alert("An error occurred while assigning the room.");
-                                        });
-                                }
-
-                                function assignRoomPackage(selectElement) {
-                                    const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
-                                    const accommodationPackageId = Number(selectElement.value); // Ensure it's a number
-
-                                    if (!reservationId || !accommodationPackageId) {
-                                        alert("Error: Missing reservation or accommodation package ID.");
-                                        return;
-                                    }
-
-                                    fetch('/Reservations/AssignRoomPackage', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Content-Type': 'application/json'
-                                        },
-                                        body: JSON.stringify({
-                                            ReservationId: reservationId,
-                                            AccommodationPackageId: accommodationPackageId
-                                        })
-                                    })
-                                        .then(response => response.json())
-                                        .then(data => {
-                                            if (data.success) {
-                                                alert("Room Package assigned successfully!");
-                                            } else {
-                                                alert("Failed to assign room package: " + data.message);
-                                            }
-                                        })
-                                        .catch(error => {
-                                            console.error("Error:", error);
-                                            alert("An error occurred while assigning the room package.");
-                                        });
-                                }
-
-                                function assignReservationPackage(selectElement) {
-                                    const reservationId = Number(selectElement.getAttribute("data-id")); // Ensure it's a number
-                                    const reservationPackageId = Number(selectElement.value); // Ensure it's a number
-
-                                    if (!reservationId || !reservationPackageId) {
-                                        alert("Error: Missing reservation or reservation package ID.");
-                                        return;
-                                    }
-
-                                    fetch('/Reservations/AssignReservationPackage', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Content-Type': 'application/json'
-                                        },
-                                        body: JSON.stringify({
-                                            ReservationId: reservationId,
-                                            ReservationPackageId: reservationPackageId
-                                        })
-                                    })
-                                        .then(response => {
-                                            if (!response.ok) {
-                                                throw new Error("Network response was not ok");
-                                            }
-                                            return response.json();
-                                        })
-                                        .then(data => {
-                                            if (data.success) {
-                                                alert("Reservation Package assigned successfully!");
-                                            } else {
-                                                alert("Failed to assign Reservation package: " + data.message);
-                                            }
-                                        })
-                                        .catch(error => {
-                                            console.error("Error:", error);
-                                            alert("An error occurred while assigning the Reservation package: " + error.message);
-                                        });
-                                }
-
-
-                            </script>
+                            });
+                    } else if (response.success) {
+                        alert('Payment successful!');
+                        location.reload();
+                    } else {
+                        alert('Payment failed: ' + response.message);
+                        btn.prop('disabled', false).text('Charge Reservation');
+                    }
+                },
+                error: function () {
+                    alert('Error processing payment.');
+                    btn.prop('disabled', false).text('Charge Reservation');
+                }
+            });
+        });
+    });
+</script>

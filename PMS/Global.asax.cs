@@ -1,3 +1,4 @@
+using Stripe;
 using System;
 using PMS.Data;
 using System.Web;
@@ -16,6 +17,7 @@ namespace PMS
         protected void Application_Start()
         {
             //Database.SetInitializer<PMSContext>(null);
+            StripeConfiguration.ApiKey = "sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm";// Your secret key
             AreaRegistration.RegisterAllAreas();
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
             RouteConfig.RegisterRoutes(RouteTable.Routes);

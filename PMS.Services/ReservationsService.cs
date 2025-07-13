@@ -98,5 +98,12 @@ namespace PMS.Services
 
             return context.SaveChanges() > 0;
         }
+        public Reservation GetByPaymentIntentId(string paymentIntentId)
+        {
+            using (var context = new PMSContext())
+            {
+                return context.Reservations.FirstOrDefault(r => r.PaymentIntentId == paymentIntentId);
+            }
+        }
     }
 }

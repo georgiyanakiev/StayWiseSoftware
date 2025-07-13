@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Stripe;
+using System;
 using PMS.Data;
 using System.IO;
 using System.Web;
@@ -8,7 +9,11 @@ using PMS.Services;
 using PMS.ViewModels;
 using System.Web.Mvc;
 using Newtonsoft.Json;
+using Stripe.Terminal;
+using Stripe.Checkout;
 using System.Data.Entity;
+using System.Web.Helpers;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using System.Web.Configuration;
 using Microsoft.AspNet.Identity;
@@ -24,98 +29,14 @@ namespace PMS.Areas.Dashboard.Controllers
         AccommodationsService accommodationsService = new AccommodationsService();
         AccommodationTypesService accommodationsTypeService = new AccommodationTypesService();
         AccommodationPackagesService accommodationsPackageService = new AccommodationPackagesService();
+        private readonly PMSContext _context = new PMSContext();
+        private readonly string StripeSecretKey = "sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm";  // Load securely from config
+        private readonly string StripePublishableKey = "pk_test_51R4uwqANFbji4FfVZBEKkwtvgSR4qEK2EKIHKT1V19Go9pAwriz81BWwyAKcJSrL4P2sPpUHhdtmdVRWZ1s7v3Yf00oYQAkHx5";
 
-        private void SendReservationConfirmationEmail(Reservation reservation)
+        public ReservationsController()
         {
-            var message = new System.Net.Mail.MailMessage();
-            message.From = new System.Net.Mail.MailAddress("StayWiseSoftware@gmail.com");
-            message.To.Add(new System.Net.Mail.MailAddress(reservation.Email));
-            message.Subject = "Reservation Confirmation - Your Stay with Us";
-            message.Body = $@"
-                               <!DOCTYPE html>
-                               <html>
-                               <head>
-                                   <style>
-                                       body {{
-                                           font-family: Arial, sans-serif;
-                                           background-color: #f4f4f4;
-                                           margin: 0;
-                                           padding: 20px;
-                                       }}
-                                       .container {{
-                                           max-width: 600px;
-                                           background: #ffffff;
-                                           padding: 20px;
-                                           border-radius: 10px;
-                                           box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-                                           margin: auto;
-                                       }}
-                                       .header {{
-                                           text-align: center;
-                                           background-color: #0073e6;
-                                           color: white;
-                                           padding: 15px;
-                                           border-radius: 10px 10px 0 0;
-                                           font-size: 20px;
-                                           font-weight: bold;
-                                       }}
-                                       .content {{
-                                           padding: 20px;
-                                           font-size: 16px;
-                                           color: #333;
-                                       }}
-                                       .details {{
-                                           background-color: #f9f9f9;
-                                           padding: 15px;
-                                           border-radius: 8px;
-                                           margin-top: 15px;
-                                       }}
-                                       .details p {{
-                                           margin: 5px 0;
-                                       }}
-                                       .footer {{
-                                           text-align: center;
-                                           font-size: 14px;
-                                           color: #777;
-                                           margin-top: 20px;
-                                       }}
-                                   </style>
-                               </head>
-                               <body>
-                                   <div class='container'>
-                                       <div class='header'>Reservation Confirmation</div>
-                                       <div class='content'>
-                                           <p>Dear <strong>{reservation.Name}</strong>,</p>
-                                           <p>Thank you for choosing our hotel. We are pleased to confirm your reservation details:</p>
-                                           <div class='details'>
-                                               <p><strong>Reservation Number:</strong> {reservation.ReservationNumber}</p>
-                                               <p><strong>Check-in Date:</strong> {reservation.CheckInDate:MMMM dd, yyyy}</p>
-                                               <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
-                                               <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
-                                               <p><strong>Email:</strong> {reservation.Email}</p>
-                                               <p><strong>Fee Per Night:</strong> BGN {reservation.FeePerNight:0.00}</p>
-                                               <p><strong>Length Of Stay:</strong> {reservation.LengthOfStay:0}</p>
-                                               <p><strong>Total Amount:</strong> BGN {reservation.TotalAmount:0.00}</p>
-                                           </div>
-                                           <p>We look forward to welcoming you and ensuring you have a wonderful stay.</p>
-                                       </div>
-                                       <div class='footer'>
-                                           Best regards,<br>
-                                           <strong>Your Hotel Team</strong>
-                                       </div>
-                                   </div>
-                               </body>
-                               </html>";
-            message.IsBodyHtml = true;
-
-            using (var smtpClient = new System.Net.Mail.SmtpClient("smtp.gmail.com", 587))
-            {
-                smtpClient.EnableSsl = true;
-                smtpClient.Credentials = new System.Net.NetworkCredential("StayWiseSoftware@gmail.com", "nsbenjpxhskustte");
-                smtpClient.Send(message);
-            }
+            StripeConfiguration.ApiKey = StripeSecretKey;          
         }
-
 
         public ActionResult Index(string searchTerm, int? reservationPackageID, int? page)
         {
@@ -148,7 +69,6 @@ namespace PMS.Areas.Dashboard.Controllers
             {
                 var reservation = reservationsService.GetReservationByID(ID.Value);
 
-
                 model.ID = reservation.ID;
                 model.ReservationPackageID = reservation.ReservationPackageID;
                 model.ReservationNumber = reservation.ReservationNumber;
@@ -173,6 +93,28 @@ namespace PMS.Areas.Dashboard.Controllers
                 model.AccommodationTypeID = reservation.AccommodationTypeID;
                 model.AccommodationPackageID = reservation.AccommodationPackageID;
 
+                // Stripe: Create PaymentIntent
+                StripeConfiguration.ApiKey = "sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm"; // ✅ Replace with your real secret key
+
+                var options = new PaymentIntentCreateOptions
+                {
+                    Amount = (long)(reservation.TotalAmount * 100), // amount in cents
+                    Currency = "eur",
+                    PaymentMethod = model.PaymentMethodId,
+                    OffSession = true,
+                    Confirm = true,
+                    ConfirmationMethod = "manual",
+                    Description = $"Deposit for reservation #{model.ReservationNumber}",
+                    AutomaticPaymentMethods = new PaymentIntentAutomaticPaymentMethodsOptions
+                    {
+                        Enabled = true,
+                        AllowRedirects = "never"  // disallow redirects
+                    },
+                };
+
+                var service = new PaymentIntentService();
+                var paymentIntent = service.Create(options);
+                model.StripeClientSecret = paymentIntent.ClientSecret;
             }
 
             model.ReservationPackages = reservationPackagesService.GetAllReservationPackages();
@@ -183,6 +125,7 @@ namespace PMS.Areas.Dashboard.Controllers
             TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
             return PartialView("_Action", model);
         }
+
 
         private string GenerateReservationNumber()
         {
@@ -198,23 +141,28 @@ namespace PMS.Areas.Dashboard.Controllers
         }
 
         [HttpPost]
-        public JsonResult Action(ReservationActionModel model)
+        public async Task<JsonResult> Action(ReservationActionModel model)
         {
-            JsonResult json = new JsonResult();
-
             bool result = false;
-            Reservation reservation = null; // Declare reservation here
+            Reservation reservation = null;
 
-            // Validate room availability first
+            // Check room availability
             bool canBook = CanBookRoom((int)model.AccommodationTypeID, model.CheckInDate, model.CheckOutDate);
             if (!canBook)
             {
                 return Json(new { Success = false, Message = "No available rooms of this type for the selected dates." });
             }
 
+            // Check required Stripe field for card payments
+            bool isCardPayment = model.PaymentMethod == "Credit Card" || model.PaymentMethod == "Bank Card";
+            if (isCardPayment && string.IsNullOrWhiteSpace(model.StripePaymentMethodId))
+            {
+                return Json(new { Success = false, Message = "Card payment failed or is missing." });
+            }
+
+            // Create or update reservation
             if (model.ID > 0)
             {
-                // Retrieve and update the existing reservation
                 reservation = reservationsService.GetReservationByID(model.ID);
 
                 reservation.ReservationPackageID = model.ReservationPackageID;
@@ -244,7 +192,6 @@ namespace PMS.Areas.Dashboard.Controllers
             }
             else
             {
-                // Create a new reservation
                 reservation = new Reservation
                 {
                     ReservationNumber = GenerateReservationNumber(),
@@ -258,7 +205,7 @@ namespace PMS.Areas.Dashboard.Controllers
                     CheckInDate = model.CheckInDate,
                     CheckOutDate = model.CheckOutDate,
                     RoomNumber = model.RoomNumber,
-                    Account = model.Account,              
+                    Account = model.Account,
                     Adults = model.Adults,
                     Children = model.Children,
                     Source = model.Source,
@@ -274,18 +221,211 @@ namespace PMS.Areas.Dashboard.Controllers
                 result = reservationsService.SaveReservation(reservation);
             }
 
-            if (result)
+            if (!result)
             {
-                TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
-                SendReservationConfirmationEmail(reservation); // Call the email sending method here
-                json.Data = new { Success = true };
-            }
-            else
-            {
-                json.Data = new { Success = false, Message = "Unable to perform action on Reservations." };
+                return Json(new { Success = false, Message = "Unable to perform action on Reservations." });
             }
 
-            return json;
+            // 🧾 Stripe Payment
+            if (isCardPayment && !string.IsNullOrEmpty(model.StripePaymentMethodId))
+            {
+                try
+                {
+                    // Create Customer
+                    var customerService = new CustomerService();
+                    var customer = await customerService.CreateAsync(new CustomerCreateOptions
+                    {
+                        Email = model.Email,
+                        Name = model.Name,
+                        Phone = model.PhoneNumber,
+                    });
+
+                    // Create and confirm PaymentIntent
+                    var intentOptions = new PaymentIntentCreateOptions
+                    {
+                        Amount = (long)(model.TotalAmount * 100), // in cents
+                        Currency = "eur",
+                        Customer = customer.Id,
+                        PaymentMethod = model.StripePaymentMethodId,
+                        ConfirmationMethod = "automatic", // or manual for handling 3DS
+                        Confirm = true,
+                        Description = $"Reservation {reservation.ReservationNumber}",
+                        ReturnUrl = "https://staywisesoftwarepm.com/payment-return"
+                    };
+
+                    var intentService = new PaymentIntentService();
+                    var paymentIntent = await intentService.CreateAsync(intentOptions);
+
+                    if (paymentIntent.Status == "succeeded")
+                    {
+                        // Optionally: save intent.Id or receipt_url
+                        TempData["SuccessMessage"] = "Your reservation and payment are confirmed!";
+                        SendReservationConfirmationEmail(reservation);
+                        return Json(new { Success = true, Message = "Payment successful." });
+                    }
+                    else if (paymentIntent.Status == "requires_action")
+                    {
+                        return Json(new
+                        {
+                            Success = false,
+                            RequiresAction = true,
+                            PaymentIntentClientSecret = paymentIntent.ClientSecret,
+                            Message = "Authentication required to complete payment."
+                        });
+                    }
+                    else
+                    {
+                        return Json(new { Success = false, Message = "Payment failed. Status: " + paymentIntent.Status });
+                    }
+                }
+                catch (StripeException ex)
+                {
+                    return Json(new { Success = false, Message = "Stripe error: " + ex.Message });
+                }
+            }
+
+            // 🟢 Success (no card payment needed)
+            TempData["SuccessMessage"] = "Your reservation is confirmed! Thank You for Booking With Us!";
+            SendReservationConfirmationEmail(reservation);
+
+            return Json(new { Success = true, Message = "Reservation saved without card payment." });
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> ConfirmPayment(ReservationActionModel model)
+        {
+            if (string.IsNullOrEmpty(model.PaymentIntentId))
+            {
+                return Json(new { Success = false, Message = "PaymentIntentId is required." });
+            }
+
+            var paymentIntentService = new PaymentIntentService();
+
+            try
+            {
+                var paymentIntent = await paymentIntentService.ConfirmAsync(model.PaymentIntentId);
+
+                if (paymentIntent.Status == "succeeded")
+                {
+                    // Payment successful after 3DS authentication
+                    return Json(new { Success = true, Message = "Payment confirmed successfully." });
+                }
+                else
+                {
+                    return Json(new { Success = false, Message = "Payment confirmation failed with status: " + paymentIntent.Status });
+                }
+            }
+            catch (StripeException e)
+            {
+                return Json(new { Success = false, Message = e.Message });
+            }
+        }
+
+
+        [HttpPost]
+        [ValidateInput(false)] // Stripe sends JSON, bypass MVC's input validation
+        [Route("stripe/webhook")] // optional, for attribute routing in MVC5 with RouteConfig
+        public async Task<ActionResult> StripeWebhook()
+        {
+            string json;
+
+            // Use InputStream in MVC5
+            using (var reader = new StreamReader(Request.InputStream))
+            {
+                json = await reader.ReadToEndAsync();
+            }
+
+            try
+            {
+                var stripeEvent = EventUtility.ConstructEvent(
+                    json,
+                    Request.Headers["Stripe-Signature"],
+                    "whsec_vNiIuOvGwlnGbx0ORlY7aERJqYF6BRt5" // Replace with your actual webhook secret
+                );
+
+                if (stripeEvent.Type == "payment_intent.succeeded") // Use string literal in MVC5
+                {
+                    var paymentIntent = stripeEvent.Data.Object as PaymentIntent;
+
+                    if (paymentIntent != null)
+                    {
+                        string paymentIntentId = paymentIntent.Id;
+
+                        // 🔍 Lookup reservation and update it
+                        var reservation = reservationsService.GetByPaymentIntentId(paymentIntentId);
+                        if (reservation != null)
+                        {
+                            reservation.PaymentStatus = "Succeeded";
+                            reservationsService.UpdateReservation(reservation);
+                        }
+                    }
+                }
+
+                // You can handle other events like payment_intent.canceled, charge.refunded here
+
+                return new HttpStatusCodeResult(200); // Success
+            }
+            catch (StripeException e)
+            {
+                return new HttpStatusCodeResult(400, e.Message);
+            }
+        }
+
+        [HttpPost]
+        public async Task<JsonResult> RefundReservation(int reservationId)
+        {
+            var reservation = reservationsService.GetReservationByID(reservationId);
+            if (reservation == null || string.IsNullOrEmpty((string)reservation.PaymentIntentId))
+                return Json(new { Success = false, Message = "Reservation or payment not found." });
+
+            try
+            {
+                StripeConfiguration.ApiKey = "sk_test_51R4uwqANFbji4FfV6QpmclVQpCzBmgHCMRsAnpM4HrtgDzJYW9gWe0BiEB4J6g5qxRWmNBp0YwyjtbH8J3Ce4lAV00JXPFhcFm";
+                var service = new RefundService();
+                var refund = await service.CreateAsync(new RefundCreateOptions
+                {
+                    PaymentIntent = (string)reservation.PaymentIntentId,
+                    Reason = "requested_by_customer"
+                });
+
+                reservation.PaymentStatus = "Refunded";
+                reservationsService.UpdateReservation(reservation);
+
+                return Json(new { Success = true });
+            }
+            catch (StripeException ex)
+            {
+                return Json(new { Success = false, Message = ex.Message });
+            }
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> CreatePaymentIntent(int id)
+        {
+            var reservation = await _context.Reservations.FindAsync(id);
+            if (reservation == null)
+                return HttpNotFound(); 
+
+            var options = new PaymentIntentCreateOptions
+            {
+                Amount = (long)(reservation.TotalAmount * 100),
+                Currency = "eur",
+                PaymentMethodTypes = new List<string> { "card" },
+                ConfirmationMethod = "automatic", // or manual for handling 3DS
+                Confirm = true,
+                Description = $"Reservation {reservation.ReservationNumber}",
+                ReturnUrl = "https://staywisesoftwarepm.com/payment-return"
+            };
+
+            var service = new PaymentIntentService();
+            var intent = await service.CreateAsync(options);
+
+            return Json(new
+            {
+                clientSecret = intent.ClientSecret,
+                billingName = reservation.Name,
+                email = reservation.Email
+            });
         }
 
 
@@ -646,5 +786,139 @@ namespace PMS.Areas.Dashboard.Controllers
                 return availableRoomsCount > 0;
             }
         }
+
+        [HttpPost]
+        public async Task<JsonResult> ChargeReservation(int reservationId, decimal amount, string customerId)
+        {
+            var reservation = reservationsService.GetReservationByID(reservationId);
+            if (reservation == null || string.IsNullOrEmpty(customerId))
+            {
+                return Json(new { success = false, message = "Invalid reservation or customer ID." });
+            }
+
+            var paymentIntentService = new PaymentIntentService();
+            try
+            {
+                var paymentIntent = await paymentIntentService.CreateAsync(new PaymentIntentCreateOptions
+                {
+                    Customer = customerId,
+                    Amount = (long)(amount * 100), // convert to cents
+                    Currency = "eur", // or your preferred currency
+                    OffSession = true,
+                    Confirm = true,
+                    Description = $"Charge for reservation #{reservation.ReservationNumber}"
+                });
+
+                if (paymentIntent.Status == "succeeded")
+                {
+                    // Update reservation payment status
+                    reservation.PaymentStatus = "Paid";
+                    reservation.PaymentIntentId = paymentIntent.Id;
+                    reservationsService.UpdateReservation(reservation);
+
+                    return Json(new { success = true });
+                }
+                else
+                {
+                    return Json(new { success = false, message = $"Payment failed with status: {paymentIntent.Status}" });
+                }
+            }
+            catch (StripeException ex)
+            {
+                return Json(new { success = false, message = ex.Message });
+            }
+        }
+
+        private void SendReservationConfirmationEmail(Reservation reservation)
+        {
+            var message = new System.Net.Mail.MailMessage();
+            message.From = new System.Net.Mail.MailAddress("StayWiseSoftware@gmail.com");
+            message.To.Add(new System.Net.Mail.MailAddress(reservation.Email));
+            message.Subject = "Reservation Confirmation - Your Stay with Us";
+            message.Body = $@"
+                               <!DOCTYPE html>
+                               <html>
+                               <head>
+                                   <style>
+                                       body {{
+                                           font-family: Arial, sans-serif;
+                                           background-color: #f4f4f4;
+                                           margin: 0;
+                                           padding: 20px;
+                                       }}
+                                       .container {{
+                                           max-width: 600px;
+                                           background: #ffffff;
+                                           padding: 20px;
+                                           border-radius: 10px;
+                                           box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                                           margin: auto;
+                                       }}
+                                       .header {{
+                                           text-align: center;
+                                           background-color: #0073e6;
+                                           color: white;
+                                           padding: 15px;
+                                           border-radius: 10px 10px 0 0;
+                                           font-size: 20px;
+                                           font-weight: bold;
+                                       }}
+                                       .content {{
+                                           padding: 20px;
+                                           font-size: 16px;
+                                           color: #333;
+                                       }}
+                                       .details {{
+                                           background-color: #f9f9f9;
+                                           padding: 15px;
+                                           border-radius: 8px;
+                                           margin-top: 15px;
+                                       }}
+                                       .details p {{
+                                           margin: 5px 0;
+                                       }}
+                                       .footer {{
+                                           text-align: center;
+                                           font-size: 14px;
+                                           color: #777;
+                                           margin-top: 20px;
+                                       }}
+                                   </style>
+                               </head>
+                               <body>
+                                   <div class='container'>
+                                       <div class='header'>Reservation Confirmation</div>
+                                       <div class='content'>
+                                           <p>Dear <strong>{reservation.Name}</strong>,</p>
+                                           <p>Thank you for choosing our hotel. We are pleased to confirm your reservation details:</p>
+                                           <div class='details'>
+                                               <p><strong>Reservation Number:</strong> {reservation.ReservationNumber}</p>
+                                               <p><strong>Check-in Date:</strong> {reservation.CheckInDate:MMMM dd, yyyy}</p>
+                                               <p><strong>Check-out Date:</strong> {reservation.CheckOutDate:MMMM dd, yyyy}</p>
+                                               <p><strong>Phone Number:</strong> {reservation.PhoneNumber}</p>
+                                               <p><strong>Email:</strong> {reservation.Email}</p>
+                                               <p><strong>Fee Per Night:</strong> BGN {reservation.FeePerNight:0.00}</p>
+                                               <p><strong>Length Of Stay:</strong> {reservation.LengthOfStay:0}</p>
+                                               <p><strong>Total Amount:</strong> BGN {reservation.TotalAmount:0.00}</p>
+                                           </div>
+                                           <p>We look forward to welcoming you and ensuring you have a wonderful stay.</p>
+                                       </div>
+                                       <div class='footer'>
+                                           Best regards,<br>
+                                           <strong>Your Hotel Team</strong>
+                                       </div>
+                                   </div>
+                               </body>
+                               </html>";
+            message.IsBodyHtml = true;
+
+            using (var smtpClient = new System.Net.Mail.SmtpClient("smtp.gmail.com", 587))
+            {
+                smtpClient.EnableSsl = true;
+                smtpClient.Credentials = new System.Net.NetworkCredential("StayWiseSoftware@gmail.com", "nsbenjpxhskustte");
+                smtpClient.Send(message);
+            }
+        }
+
     }
 }
