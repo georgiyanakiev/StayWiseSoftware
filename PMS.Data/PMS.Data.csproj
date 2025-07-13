@@ -262,6 +262,26 @@
     <Compile Include="Migrations\202507111708461_addedaccomodationtypeaccommodationstohousekeeping.Designer.cs">
       <DependentUpon>202507111708461_addedaccomodationtypeaccommodationstohousekeeping.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202507121916368_AddPaymentStatusToReservation.cs" />
+    <Compile Include="Migrations\202507121916368_AddPaymentStatusToReservation.Designer.cs">
+      <DependentUpon>202507121916368_AddPaymentStatusToReservation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202507121917299_AddPaymentStatusToReservation1.cs" />
+    <Compile Include="Migrations\202507121917299_AddPaymentStatusToReservation1.Designer.cs">
+      <DependentUpon>202507121917299_AddPaymentStatusToReservation1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202507131514389_addedPaymentStatusStripeCustomerId.cs" />
+    <Compile Include="Migrations\202507131514389_addedPaymentStatusStripeCustomerId.Designer.cs">
+      <DependentUpon>202507131514389_addedPaymentStatusStripeCustomerId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202507132030281_StripePaymentMethodId.cs" />
+    <Compile Include="Migrations\202507132030281_StripePaymentMethodId.Designer.cs">
+      <DependentUpon>202507132030281_StripePaymentMethodId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\202507132130524_StripeClientSecret.cs" />
+    <Compile Include="Migrations\202507132130524_StripeClientSecret.Designer.cs">
+      <DependentUpon>202507132130524_StripeClientSecret.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -291,6 +311,21 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202507111708461_addedaccomodationtypeaccommodationstohousekeeping.resx">
       <DependentUpon>202507111708461_addedaccomodationtypeaccommodationstohousekeeping.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507121916368_AddPaymentStatusToReservation.resx">
+      <DependentUpon>202507121916368_AddPaymentStatusToReservation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507121917299_AddPaymentStatusToReservation1.resx">
+      <DependentUpon>202507121917299_AddPaymentStatusToReservation1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507131514389_addedPaymentStatusStripeCustomerId.resx">
+      <DependentUpon>202507131514389_addedPaymentStatusStripeCustomerId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507132030281_StripePaymentMethodId.resx">
+      <DependentUpon>202507132030281_StripePaymentMethodId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507132130524_StripeClientSecret.resx">
+      <DependentUpon>202507132130524_StripeClientSecret.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

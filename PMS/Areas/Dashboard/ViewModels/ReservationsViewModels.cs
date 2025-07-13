@@ -69,6 +69,11 @@ namespace PMS.Areas.Dashboard.ViewModels
         public int? AccommodationTypeID { get; set; }
         public IEnumerable<AccommodationType> AccommodationTypes { get; set; }
         public string SearchTerm { get; set; }
-        public RoomStatus RoomStatus { get; internal set; }
+        public RoomStatus RoomStatus { get; set; }
+        public decimal DepositAmount { get; set; }
+        public string PaymentMethodId { get; set; }
+        public string PaymentIntentId { get; set; }
+        public string StripePaymentMethodId { get; set; }
+        public string StripeClientSecret { get; set; }
     }
     }

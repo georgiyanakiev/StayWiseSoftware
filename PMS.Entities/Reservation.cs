@@ -39,5 +39,9 @@ namespace PMS.Entities
         public int? AccommodationTypeID { get; set; }
         public virtual AccommodationType AccommodationType { get; set; }
         public RoomStatus RoomStatus { get; set; }
+        public string PaymentIntentId { get; set; }
+        public DateTime? PaymentDate { get; set; }
+        public string StripeCustomerId { get; set; }
+        public string PaymentStatus { get; set; }
     }
 }
