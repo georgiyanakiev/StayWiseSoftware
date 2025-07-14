@@ -762,21 +762,23 @@ namespace PMS.Areas.Dashboard.Controllers
 
             using (var context = new PMSContext())
             {
-                // Get all rooms of this type
+                // Get all rooms of the requested type
                 var allRoomsOfType = context.Accommodations
-                                            .Where(a => a.AccommodationTypeID == roomTypeId)
-                                            .Select(a => a.ID)
-                                            .ToList();
+                    .Where(a => a.AccommodationTypeID == roomTypeId)
+                    .Select(a => a.ID)
+                    .ToList();
 
                 if (!allRoomsOfType.Any())
-                    return false; // no rooms of this type at all
+                    return false;
 
-                // Find rooms booked/checked-in overlapping the date range
+                // Get rooms that are already reserved and overlap the desired period
                 var bookedRooms = context.Reservations
-                    .Where(r => allRoomsOfType.Contains((int)r.AccommodationID) &&
-                                (r.ReservationStatus == "Confirmed" || r.ReservationStatus == "Checked-In") &&
-                                r.CheckInDate < checkOut.Value &&
-                                r.CheckOutDate > checkIn.Value)
+                    .Where(r =>
+                        allRoomsOfType.Contains((int)r.AccommodationID) &&
+                        (r.ReservationStatus == "Confirmed" || r.ReservationStatus == "Checked-In") &&
+                        r.CheckInDate < checkOut.Value &&         // starts before new checkout
+                        r.CheckOutDate > checkIn.Value            // ends after new check-in
+                    )
                     .Select(r => r.AccommodationID)
                     .Distinct()
                     .ToList();
@@ -786,6 +788,7 @@ namespace PMS.Areas.Dashboard.Controllers
                 return availableRoomsCount > 0;
             }
         }
+
 
         [HttpPost]
         public async Task<JsonResult> ChargeReservation(int reservationId, decimal amount, string customerId)
