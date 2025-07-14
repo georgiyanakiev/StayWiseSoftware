@@ -262,24 +262,7 @@
                                     <i class="fas fa-sign-out-alt mr-1"></i> Check-Out
                                 </a>
                             }
-                        </td>
-                        <td>
-                            <button class="btn btn-danger refund-btn btn-sm"
-                                    data-id="@reservation.ID"
-                                    data-status="@reservation.PaymentStatus"
-                                    @(reservation.PaymentStatus == "Refunded" ? "disabled" : "")>
-                                @(reservation.PaymentStatus == "Refunded" ? "Refunded" : "Refund Payment")
-                            </button>
-                        </td>
-                        <td>
-                            <button class="btn btn-primary charge-btn btn-sm"
-                                    data-id="@reservation.ID"
-                                    data-amount="@reservation.TotalAmount"
-                                    data-customer="@reservation.StripeCustomerId"
-                                    @(reservation.PaymentStatus == "Refunded" ? "disabled" : "")>
-                                Charge Reservation
-                            </button>
-                        </td>
+                        </td>                       
                     </tr>
                 }
             </tbody>
@@ -300,25 +283,6 @@
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     </div>
                 </div>
-            </div>
-        </div>
-        <!-- Add a modal if the user hasn't already entered card details -->
-        <div class="modal fade" id="stripeCardModal" tabindex="-1" role="dialog" aria-labelledby="stripeCardModalLabel" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <form id="stripeCardForm">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title">Enter Card Details</h5>
-                        </div>
-                        <div class="modal-body">
-                            <div id="card-element" class="form-control" style="padding:10px;"></div>
-                            <div id="card-errors" class="text-danger mt-2"></div>
-                        </div>
-                        <div class="modal-footer">
-                            <button type="submit" class="btn btn-success">Save Card</button>
-                        </div>
-                    </div>
-                </form>
             </div>
         </div>
 
