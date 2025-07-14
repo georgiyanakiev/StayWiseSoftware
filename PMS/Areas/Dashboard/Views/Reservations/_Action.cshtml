@@ -1,4 +1,4 @@
-﻿@model PMS.Areas.Dashboard.ViewModels.ReservationActionModel
+﻿﻿@model PMS.Areas.Dashboard.ViewModels.ReservationActionModel
 
 @if (Model != null)
 {
@@ -94,8 +94,10 @@
                 <div class="form-group">
                     <label>Payment Method</label>
                     <select class="form-control" id="PaymentMethod" name="PaymentMethod">
-                        <option value="card" @(Model.PaymentMethod == "card" ? "selected" : string.Empty)>Credit Card</option>
-                        <option value="apple_google_pay" @(Model.PaymentMethod == "apple_google_pay" ? "selected" : string.Empty)>Apple / Google Pay</option>
+                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Credit Card</option>
+                        <option value="PayPal" @(Model.PaymentMethod == "PayPal" ? "selected" : string.Empty)>PayPal</option>
+                        <option value="Bank Transfer" @(Model.PaymentMethod == "Bank Transfer" ? "selected" : string.Empty)>Bank Transfer</option>
+                        <option value="Cash" @(Model.PaymentMethod == "Cash" ? "selected" : string.Empty)>Cash</option>
                     </select>
                 </div>
 
@@ -118,7 +120,11 @@
                 <div class="form-group">
                     <label>Reservation Status</label>
                     <select class="form-control" name="ReservationStatus">
-                        <option value="Confirmed" @(Model.ReservationStatus == "Confirmed" ? "selected" : string.Empty)>Confirmed</option>                       
+                        <option value="Confirmed" @(Model.ReservationStatus == "Confirmed" ? "selected" : string.Empty)>Confirmed</option>
+                        <option value="Canceled" @(Model.ReservationStatus == "Canceled" ? "selected" : string.Empty)>Canceled</option>
+                        <option value="Booking requested" @(Model.ReservationStatus == "Booking requested" ? "selected" : string.Empty)>Booking requested</option>
+                        <option value="Booking expired" @(Model.ReservationStatus == "Booking expired" ? "selected" : string.Empty)>Booking expired</option>
+                        <option value="Booking rejected" @(Model.ReservationStatus == "Booking rejected" ? "selected" : string.Empty)>Booking rejected</option>
                     </select>
                 </div>
             </form>
@@ -149,14 +155,20 @@
 
     function toggleCardField() {
         const method = $('#PaymentMethod').val();
-
-        if (method === 'card') {
+        if (method === 'Credit Card' || method === 'Bank Card') {
             $('#card-element-group').show();
-            initializeStripe(); // Always call this when card selected
+
+            // Initialize and mount only if not already mounted
+            if (!stripe) {
+                initializeStripe();
+            }
         } else {
             $('#card-element-group').hide();
             $('#StripePaymentMethodId').val('');
             $('#card-errors').text('');
+
+            // Optional: destroy or unmount cardElement if you want to reset
+            // But Stripe Elements currently does not provide unmount destroy method easily
         }
     }
 
@@ -234,7 +246,7 @@
 
             const method = $('#PaymentMethod').val();
 
-            if ((method === 'Bank Card') && stripe && cardElement) {
+            if ((method === 'Credit Card' || method === 'Bank Card') && stripe && cardElement) {
                 stripe.createPaymentMethod({
                     type: 'card',
                     card: cardElement,
@@ -259,7 +271,7 @@
         });
 
         $('#reservationModal').on('shown.bs.modal', function () {
-            toggleCardField(); // Ensure card field shows if card is selected on open
+            toggleCardField();
         });
     });
 </script>
