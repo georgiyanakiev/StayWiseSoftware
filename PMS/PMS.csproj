@@ -2223,6 +2223,9 @@
     <Content Include="images\favicon_io\favicon-32x32.png" />
     <Content Include="images\favicon_io\favicon.ico" />
     <Content Include="images\favicon_io\favicon.png" />
+    <Content Include="images\HotelPhotos\beach stay.jpg" />
+    <Content Include="images\HotelPhotos\boutique hotel.jpg" />
+    <Content Include="images\HotelPhotos\Dashboard Reports.jpg" />
     <Content Include="images\HotelPhotos\hotelPhoto1.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto10.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto3.jpg" />
@@ -2233,6 +2236,11 @@
     <Content Include="images\HotelPhotos\hotelphoto8.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto9.jpg" />
     <Content Include="images\HotelPhotos\hotelphotos2.jpg" />
+    <Content Include="images\HotelPhotos\newhotel.jpg" />
+    <Content Include="images\HotelPhotos\poostay.jpg" />
+    <Content Include="images\HotelPhotos\StayWise123213213.jpg" />
+    <Content Include="images\HotelPhotos\staywisehello.jpg" />
+    <Content Include="images\HotelPhotos\staywisesoftware 123213213213121.jpg" />
     <Content Include="images\HotelRooms\hotelroom2.jpeg" />
     <Content Include="images\HotelRooms\hotelroom4.jpg" />
     <Content Include="images\menu-10.jpg" />
