@@ -94,9 +94,7 @@
                 <div class="form-group">
                     <label>Payment Method</label>
                     <select class="form-control" id="PaymentMethod" name="PaymentMethod">
-                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Credit Card</option>
-                        <option value="PayPal" @(Model.PaymentMethod == "PayPal" ? "selected" : string.Empty)>PayPal</option>
-                        <option value="Bank Transfer" @(Model.PaymentMethod == "Bank Transfer" ? "selected" : string.Empty)>Bank Transfer</option>
+                        <option value="Credit Card" @(Model.PaymentMethod == "Credit Card" ? "selected" : string.Empty)>Credit Card</option>                     
                         <option value="Cash" @(Model.PaymentMethod == "Cash" ? "selected" : string.Empty)>Cash</option>
                     </select>
                 </div>
