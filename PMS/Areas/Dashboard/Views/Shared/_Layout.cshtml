@@ -57,16 +57,24 @@
             padding: 2rem 1.5rem;
         }
 
-        .brand-box {
-            
+        .navbar .brand-box {
+            background-color: white;
             color: #012f61 !important;
-            padding: 1rem 2rem;
-            border-radius: 6px;
-            font-size: 1.25rem;
-            font-weight: 600;
+            padding: 1rem 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: background-color 0.3s, box-shadow 0.3s;
             text-decoration: none;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: inline-block;
         }
+
+            .navbar .brand-box:hover {
+                background-color: #f0f4f8;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            }
 
     </style>
 </head>
