@@ -2225,7 +2225,9 @@
     <Content Include="images\favicon_io\favicon.png" />
     <Content Include="images\HotelPhotos\beach stay.jpg" />
     <Content Include="images\HotelPhotos\boutique hotel.jpg" />
+    <Content Include="images\HotelPhotos\Breakfast Included Package.jpg" />
     <Content Include="images\HotelPhotos\Dashboard Reports.jpg" />
+    <Content Include="images\HotelPhotos\Free Bonus Points at New Hotels.jpg" />
     <Content Include="images\HotelPhotos\hotelPhoto1.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto10.jpg" />
     <Content Include="images\HotelPhotos\hotelphoto3.jpg" />
@@ -2862,7 +2864,7 @@
           <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
         </WebProjectProperties>
       </FlavorProperties>
-      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" />
+      <UserProperties areas_4dashboard_4content_4vendor_4bootstrap_4css_4bootstrap_1css_1map__JsonSchema="" areas_4dashboard_4content_4vendor_4bootstrap_4js_4bootstrap_1bundle_1min_1js_1map__JsonSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
