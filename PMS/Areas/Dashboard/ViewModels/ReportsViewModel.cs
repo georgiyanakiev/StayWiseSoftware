@@ -42,6 +42,15 @@ namespace PMS.Areas.Dashboard.ViewModels
         public decimal WeeklyRevenue { get; set; }
         public decimal MonthlyRevenue { get; set; }
         public decimal AnnualRevenue { get; set; }
+
+        public List<decimal> RevenueData { get; set; }
+        public List<string> RevenueLabels { get; set; }
+
+        public List<int> BookingChannelData { get; set; }
+        public List<string> BookingChannelLabels { get; set; }
+
+        public List<int> DemographicData { get; set; }
+        public List<string> DemographicLabels { get; set; }
     }
 
 }

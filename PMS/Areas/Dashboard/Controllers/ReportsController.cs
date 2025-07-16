@@ -3,9 +3,10 @@ using PMS.Data;
 using System.Web;
 using System.Linq;
 using PMS.Entities;
-using System.Web.Mvc;
 using PMS.ViewModels;
+using System.Web.Mvc;
 using System.Data.Entity;
+using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using PMS.Areas.Dashboard.ViewModels;
 
@@ -130,6 +131,23 @@ namespace PMS.Areas.Dashboard.Controllers
 
                 return Json(reports, JsonRequestBehavior.AllowGet);
             }
+        }
+
+        public ActionResult Reports()
+        {
+            var model = new ReportsViewModels
+            {
+                RevenueLabels = new List<string> { "Jan", "Feb", "Mar", "Apr" },
+                RevenueData = new List<decimal> { 1200, 1900, 3000, 2500 },
+
+                BookingChannelLabels = new List<string> { "Website", "OTA", "Phone", "Walk-In" },
+                BookingChannelData = new List<int> { 45, 30, 15, 10 },
+
+                DemographicLabels = new List<string> { "18-30", "31-50", "51+" },
+                DemographicData = new List<int> { 35, 45, 20 }
+            };
+
+            return View(model);
         }
     }
 }

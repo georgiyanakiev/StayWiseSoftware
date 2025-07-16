@@ -1,4 +1,9 @@
 ﻿@model PMS.Areas.Dashboard.ViewModels.ReportsViewModels
+
+@{
+    ViewBag.Title = "Hotel Reports";
+    Layout = "~/Areas/Dashboard/Views/Shared/_Layout.cshtml";  // or your layout path
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,7 +42,7 @@
             background-color: #f1f1f1;
             font-weight: bold;
         }
-     
+
 
         .dashboard-card {
             background: #fff;
@@ -134,7 +139,6 @@
             color: #fff;
             transition: all 0.3s ease-in-out;
         }
-
     </style>
 </head>
 <body>
@@ -333,8 +337,8 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function updateDateTime() {
             const now = new Date();
@@ -375,10 +379,10 @@
         function exportTableToExcel(sheetName = "Sheet1") {
             const tables = document.querySelectorAll("table");
             let html = `
-                    <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                          xmlns:x="urn:schemas-microsoft-com:office:excel"
-                          xmlns="http://www.w3.org/TR/REC-html40">
-                    <head><meta charset="UTF-8"></head><body>`;
+                                                                    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                                                                          xmlns:x="urn:schemas-microsoft-com:office:excel"
+                                                                          xmlns="http://www.w3.org/TR/REC-html40">
+                                                                    <head><meta charset="UTF-8"></head><body>`;
 
             tables.forEach(table => {
                 html += "<table border='1'>" + table.innerHTML + "</table><br/>";
@@ -402,14 +406,32 @@
                 row.style.display = text.toUpperCase().includes(filter) ? "" : "none";
             });
         });
-        const revenueCtx = document.getElementById('revenueTrendChart');
-        new Chart(revenueCtx, {
+
+    </script>
+
+    <canvas id="revenueTrendChart" height="100"></canvas>
+    <canvas id="bookingChannelsChart" height="100"></canvas>
+    <canvas id="guestDemographicsChart" height="100"></canvas>
+    @section Scripts {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+       const revenueData = @Html.Raw(Json.Encode(Model.RevenueData));
+       const revenueLabels = @Html.Raw(Json.Encode(Model.RevenueLabels));
+
+      const bookingChannelData = @Html.Raw(Json.Encode(Model.BookingChannelData));
+      const bookingChannelLabels = @Html.Raw(Json.Encode(Model.BookingChannelLabels));
+
+       const demographicData = @Html.Raw(Json.Encode(Model.DemographicData));
+        const demographicLabels = @Html.Raw(Json.Encode(Model.DemographicLabels));
+
+        // Revenue Line Chart
+        new Chart(document.getElementById('revenueTrendChart'), {
             type: 'line',
             data: {
-                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                labels: revenueLabels,
                 datasets: [{
                     label: 'Revenue (€)',
-                    data: [1200, 1900, 3000, 2500],
+                    data: revenueData,
                     borderColor: '#0d6efd',
                     backgroundColor: 'rgba(13,110,253,0.1)',
                     fill: true
@@ -423,29 +445,31 @@
             }
         });
 
-        const channelsCtx = document.getElementById('bookingChannelsChart');
-        new Chart(channelsCtx, {
+        // Booking Channels Pie Chart
+        new Chart(document.getElementById('bookingChannelsChart'), {
             type: 'pie',
             data: {
-                labels: ['Website', 'OTA', 'Phone', 'Walk-In'],
+                labels: bookingChannelLabels,
                 datasets: [{
-                    data: [45, 30, 15, 10],
+                    data: bookingChannelData,
                     backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545']
                 }]
             }
         });
 
-        const demographicsCtx = document.getElementById('guestDemographicsChart');
-        new Chart(demographicsCtx, {
+        // Guest Demographics Doughnut Chart
+        new Chart(document.getElementById('guestDemographicsChart'), {
             type: 'doughnut',
             data: {
-                labels: ['18-30', '31-50', '51+'],
+                labels: demographicLabels,
                 datasets: [{
-                    data: [35, 45, 20],
+                    data: demographicData,
                     backgroundColor: ['#6610f2', '#6f42c1', '#d63384']
                 }]
             }
         });
-    </script>
+        </script>
+    }
+
 </body>
 </html>
