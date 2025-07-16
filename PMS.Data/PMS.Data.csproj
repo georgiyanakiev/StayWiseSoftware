@@ -282,6 +282,10 @@
     <Compile Include="Migrations\202507132130524_StripeClientSecret.Designer.cs">
       <DependentUpon>202507132130524_StripeClientSecret.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202507162255094_addedRevenueDataBookingChannelDataDemographicData.cs" />
+    <Compile Include="Migrations\202507162255094_addedRevenueDataBookingChannelDataDemographicData.Designer.cs">
+      <DependentUpon>202507162255094_addedRevenueDataBookingChannelDataDemographicData.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="PMSContext.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -326,6 +330,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202507132130524_StripeClientSecret.resx">
       <DependentUpon>202507132130524_StripeClientSecret.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202507162255094_addedRevenueDataBookingChannelDataDemographicData.resx">
+      <DependentUpon>202507162255094_addedRevenueDataBookingChannelDataDemographicData.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
