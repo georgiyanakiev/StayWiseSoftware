@@ -261,10 +261,29 @@
                 }
             </tbody>
         </table>
-
-        <!-- Print Button -->
-        <button class="btn btn-primary btn-print" onclick="window.print()">Print Reports</button>
+        <!-- Export Buttons -->
+        <!-- Export Dropdown Menu -->
+        <div class="d-flex justify-content-center mt-5">
+            <div class="dropdown">
+                <button class="btn btn-success dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-download me-1"></i> Export / Print
+                </button>
+                <ul class="dropdown-menu text-center" aria-labelledby="exportDropdown">
+                    <li>
+                        <a class="dropdown-item" href="#" onclick="exportTableToCSV('hotel-reports.csv')">
+                            <i class="fas fa-file-csv me-2"></i>Export to CSV
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#" onclick="exportTableToExcel('hotel-reports')">
+                            <i class="fas fa-file-excel me-2"></i>Export to Excel
+                        </a>
+                    </li>                 
+                </ul>
+            </div>
+        </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
         function updateDateTime() {
@@ -275,9 +294,56 @@
             updateDateTime();
         });
         setInterval(updateDateTime, 1000);
+
+
+        function download(filename, content) {
+            const link = document.createElement("a");
+            const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+
+        function exportTableToCSV(filename) {
+            const tables = document.querySelectorAll("table");
+            let csv = "";
+            tables.forEach(table => {
+                const rows = table.querySelectorAll("tr");
+                rows.forEach(row => {
+                    const cols = row.querySelectorAll("th, td");
+                    const rowData = [];
+                    cols.forEach(col => {
+                        rowData.push('"' + col.innerText.replace(/"/g, '""') + '"');
+                    });
+                    csv += rowData.join(",") + "\n";
+                });
+                csv += "\n"; // Space between tables
+            });
+            download(filename, csv);
+        }
+
+        function exportTableToExcel(sheetName = "Sheet1") {
+            const tables = document.querySelectorAll("table");
+            let html = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                      xmlns:x="urn:schemas-microsoft-com:office:excel"
+                      xmlns="http://www.w3.org/TR/REC-html40">
+                <head><meta charset="UTF-8"></head><body>`;
+
+            tables.forEach(table => {
+                html += "<table border='1'>" + table.innerHTML + "</table><br/>";
+            });
+
+            html += "</body></html>";
+            const blob = new Blob([html], {
+                type: "application/vnd.ms-excel;charset=utf-8;"
+            });
+
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `${sheetName}.xls`;
+            link.click();
+        }
     </script>
-
 </body>
-
-
 </html>
