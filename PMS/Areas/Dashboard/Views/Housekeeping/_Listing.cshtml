@@ -14,14 +14,11 @@
     </div>
 }
 
-
 @if (Model != null && Model.Housekeepings != null && Model.Housekeepings.Count() > 0)
 {
     <div class="d-flex justify-content-between mb-3">
-        <h2>Housekeeping Records</h2>
         <button class="btn btn-primary" id="printAllBtn" onclick="printAllRecords()">Print All Records</button>
     </div>
-
     <table class="table table-bordered table-hover table-striped text-center">
         <thead class="thead-dark">
             <tr>
@@ -155,6 +152,7 @@
             }
         </tbody>
     </table>
+
     if (Model.Pager.EndPage > 1)
     {
         <nav>
