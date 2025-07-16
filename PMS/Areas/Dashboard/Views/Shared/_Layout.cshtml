@@ -15,25 +15,77 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f8f9fa;
         }
-
-        /* Topbar 1 Styles */
-        .topbar-branding {
-            background-color: #012f61;
-            padding: 1rem 1.5rem;
+        /* ─────────────────────────────
+   Topbar 1: Branding (Opera-style) Heght
+───────────────────────────── */
+        .container-fluid {
+            padding: 0.5rem;
         }
 
-            .topbar-branding .navbar-brand,
-            .topbar-branding .logout-btn {
-                color: #ffffff !important;
-                font-size: 1rem;
-                height: 40px;
+        /* ─────────────────────────────
+   Topbar 1: Branding (Opera-style)
+───────────────────────────── */
+        .topbar-opera-style {
+            background-color: #012f61;
+            height: 90px;
+            display: flex;
+            align-items: flex-start;
+            padding: 0 1.25rem 0 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .topbar-brand-logo {
+            background-color: white;
+            color: #012f61 !important;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            height: 40px;
+            padding: 0.15rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            margin-left: 10rem;
+            margin-top: -2px;
+        }
+
+            .topbar-brand-logo .brand-name {
+                font-size: 1.1rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                color: #012f61;
+                line-height: 1.1;
             }
 
-                .topbar-branding .logout-btn:hover {
-                    text-decoration: underline;
-                }
+            .topbar-brand-logo .brand-subtext {
+                font-size: 0.75rem;
+                font-weight: 500;
+                color: #012f61;
+                opacity: 0.85;
+                line-height: 1;
+            }
 
-        /* Topbar 2 Styles */
+        .user-email {
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .logout-btn {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.3rem;
+            margin-top: 2px;
+            transition: background-color 0.2s;
+        }
+
+            .logout-btn:hover {
+                background-color: rgba(255, 255, 255, 0.15);
+            }
+
+        /* ─────────────────────────────
+   Topbar 2: Navigation Menu
+───────────────────────────── */
         .topbar-nav {
             background-color: #ffffff;
             padding: 0.5rem 1.5rem;
@@ -52,28 +104,21 @@
                     border-radius: 5px;
                 }
 
-        .container-fluid {
-            padding: 2rem;
-        }
-
-        .topbar-branding {
-            background-color: #012f61;
-            padding: 2rem 1.5rem;
-        }
-
+        /* ─────────────────────────────
+   Optional: Brand Box (if used elsewhere)
+───────────────────────────── */
         .navbar .brand-box {
             background-color: white;
             color: #012f61 !important;
             padding: 1rem 2.5rem;
-            height: 40px;
-            border-radius: 0.75rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 0.1rem;
             font-size: 1.1rem;
             letter-spacing: 0.5px;
             text-transform: uppercase;
-            transition: background-color 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             text-decoration: none;
             display: inline-block;
+            transition: background-color 0.3s, box-shadow 0.3s;
         }
 
             .navbar .brand-box:hover {
@@ -81,70 +126,6 @@
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
             }
 
-        /* Opera Cloud-style topbar */
-        .topbar-opera-style {
-            background-color: #012f61; /* Dark branding blue */
-            padding: 0.75rem 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            min-height: 40px;
-        }
-
-        .topbar-brand-text {
-            color: #ffffff !important;
-            font-weight: 600;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            text-decoration: none;
-        }
-
-
-        .user-email {
-            font-size: 0.9rem;
-        }
-
-        .logout-btn {
-            font-size: 0.85rem;
-            padding: 0.35rem 0.75rem;
-            border-radius: 0.3rem;
-            transition: background-color 0.2s;
-        }
-
-            .logout-btn:hover {
-                background-color: rgba(255, 255, 255, 0.15);
-            }
-
-        .topbar-brand-logo {
-                background-color: white;
-                color: #012f61 !important;
-                display: inline-flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: flex-start;
-                height: 60px; /* match topbar height */
-                padding: 0 2rem;
-                border-radius: 0.5rem;
-                text-decoration: none;
-                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-                margin-left: 12rem;
-           }
-
-.topbar-brand-logo .brand-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    line-height: 1.2;
-    color: #012f61;
-}
-
-.topbar-brand-logo .brand-subtext {
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: #012f61;
-    opacity: 0.9;
-    letter-spacing: 1px;
-}
     </style>
 </head>
 <body>
