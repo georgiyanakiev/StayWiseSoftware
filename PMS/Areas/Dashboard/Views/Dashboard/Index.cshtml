@@ -164,6 +164,12 @@
             padding: 20px;
         }
 
+        .dashboard-card {
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
     </style>
 </head>
 <body>
@@ -192,131 +198,195 @@
             <div class="container">
                 <div class="dashboard-section">
                     <div class="row g-4">
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="dashboard-card">
-                                <h5>Today CheckIns</h5>
-                                <p>@Model.TodayCheckIns</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-bed fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Room Status</h5>
+                                        <p class="mb-0">@Model.AvailableRooms Available</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-sign-out-alt fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Departures</h5>
+                                        <p class="mb-0">@Model.TodayCheckOuts</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-door-closed fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">In House</h5>
+                                        <p class="mb-0">@Model.OccupiedRooms</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="dashboard-card">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-sign-in-alt fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Arrivals</h5>
+                                        <p class="mb-0">@Model.TodayCheckIns</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Today CheckOuts</h5>
-                                <p>@Model.TodayCheckOuts</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-user fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Adults</h5>
+                                        <p class="mb-0">@Model.Adults</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Available Rooms</h5>
-                                <p>@Model.AvailableRooms</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-child fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Children</h5>
+                                        <p class="mb-0">@Model.Children</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Children</h5>
-                                <p>@Model.Children</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-broom fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Dirty Rooms</h5>
+                                        <p class="mb-0">@Model.DirtyRooms</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Adults</h5>
-                                <p>@Model.Adults</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-calendar-times fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">No Show Reservations</h5>
+                                        <p class="mb-0">@Model.NoShowReservations</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="dashboard-card">
-                                <h5>Dirty Rooms</h5>
-                                <p>@Model.DirtyRooms</p>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-bed fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Occupied Rooms</h5>
+                                        <p class="mb-0">@Model.OccupiedRooms</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
-
+                        <div class="col-md-4">
+                            <div class="dashboard-card">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-clock fa-2x me-3"></i>
+                                    <div>
+                                        <h5 class="mb-1">Date-Time</h5>
+                                        <p class="mb-0" id="current-date-time"></p> <!-- Initially blank -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                 
                     <div class="row g-4 mt-4">
-                        <div class="col-md-4">
-                            <div class="dashboard-card">
-                                <h5>Date-Time</h5>
-                                <p id="current-date-time"></p> <!-- Initially blank -->
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="dashboard-card">
-                                <h5>Occupied Rooms</h5>
-                                <p>@Model.OccupiedRooms</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="dashboard-card">
-                                <h5>No Show Reservations</h5>
-                                <p>@Model.NoShowReservations</p>
-                            </div>
-                        </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>Message Board</h5>
-                                <p>(Tasks)</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-tasks fa-2x me-3 text-primary"></i>
+                                    <div>
+                                        <h5 class="mb-1">Message Board</h5>
+                                        <p class="mb-0 text-muted">(Tasks)</p>
+                                    </div>
+                                </div>
+
                                 @if (Model.Tasks != null && Model.Tasks.Any())
                                 {
-                                    <ul id="noticeboard" class="noticeboard-list">
+                                    <ul id="noticeboard" class="noticeboard-list list-unstyled">
                                         @foreach (var task in Model.Tasks)
                                         {
-                                            <li class="notice-item">
+                                            <li class="notice-item mb-3 p-2 border rounded bg-light">
                                                 <div class="task-details">
-                                                    <span class="task-name">TaskName: @task.TaskName</span>
-                                                    <span class="task-number">TaskNumber: @task.TaskNumber</span>
-                                                    <span class="task-priority">Priority: @task.Priority</span>
-                                                    <span class="task-assignee">Assignee: @task.Assignee</span>
-                                                    <span class="task-deadline">Deadline: @task.Deadline</span>
-                                                    <strong class="task-status">Status: @task.Status</strong>
+                                                    <div><strong>Task Name:</strong> @task.TaskName</div>
+                                                    <div><strong>Task Number:</strong> @task.TaskNumber</div>
+                                                    <div><strong>Priority:</strong> @task.Priority</div>
+                                                    <div><strong>Assignee:</strong> @task.Assignee</div>
+                                                    <div><strong>Deadline:</strong> @task.Deadline</div>
+                                                    <div><strong>Status:</strong> @task.Status</div>
                                                 </div>
                                             </li>
                                         }
                                     </ul>
-
                                 }
                                 else
                                 {
-                                    <p>No updates available.</p>
+                                    <p class="text-muted">No updates available.</p>
                                 }
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="dashboard-card">
-                                <h5>Housekeepings</h5>
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-broom fa-2x me-3 text-warning"></i>
+                                    <div>
+                                        <h5 class="mb-1">Housekeepings</h5>
+                                    </div>
+                                </div>
+
                                 @if (Model.Housekeepings != null && Model.Housekeepings.Any())
                                 {
-                                    <ul id="housekeeping" class="housekeeping-list">
+                                    <ul id="housekeeping" class="housekeeping-list list-unstyled">
                                         @foreach (var housekeeping in Model.Housekeepings)
                                         {
-                                            <li class="housekeeping-item">
+                                            <li class="housekeeping-item mb-3 p-2 border rounded bg-light">
                                                 <div class="housekeeping-details">
-                                                    <span class="housekeeping-type">Type: @housekeeping.Type</span>
-                                                    <span class="housekeeping-roomno">RoomNo: @housekeeping.RoomNo</span>
-                                                    <span class="housekeeping-priority">Building: @housekeeping.Building</span>
-                                                    <span class="housekeeping-assignee">Assignee: @housekeeping.Assignee</span>
-                                                    <span class="housekeeping-deadline">Section: @housekeeping.Section</span>
-                                                    <span class="housekeeping-status">GuestStatus: @housekeeping.GuestStatus</span>
-                                                    <span class="housekeeping-RoomType">RoomType: @housekeeping.RoomType</span>
-                                                    <span class="housekeeping-Status">Статус: @housekeeping.Status</span>
-                                                    <span class="housekeeping-Layout">Layout: @housekeeping.Layout</span>
-                                                    <span class="housekeeping-Articles">Articles: @housekeeping.Articles</span>
-                                                    <span class="housekeeping-Services">Services: @housekeeping.Services</span>
-                                                    <span class="housekeeping-Notes">Notes: @housekeeping.Notes</span>
+                                                    <div><strong>Type:</strong> @housekeeping.Type</div>
+                                                    <div><strong>Room No:</strong> @housekeeping.RoomNo</div>
+                                                    <div><strong>Building:</strong> @housekeeping.Building</div>
+                                                    <div><strong>Assignee:</strong> @housekeeping.Assignee</div>
+                                                    <div><strong>Section:</strong> @housekeeping.Section</div>
+                                                    <div><strong>Guest Status:</strong> @housekeeping.GuestStatus</div>
+                                                    <div><strong>Room Type:</strong> @housekeeping.RoomType</div>
+                                                    <div><strong>Status:</strong> @housekeeping.Status</div>
+                                                    <div><strong>Layout:</strong> @housekeeping.Layout</div>
+                                                    <div><strong>Articles:</strong> @housekeeping.Articles</div>
+                                                    <div><strong>Services:</strong> @housekeeping.Services</div>
+                                                    <div><strong>Notes:</strong> @housekeeping.Notes</div>
                                                 </div>
                                             </li>
                                         }
                                     </ul>
-
                                 }
                                 else
                                 {
-                                    <p>No updates available.</p>
+                                    <p class="text-muted">No updates available.</p>
                                 }
                             </div>
-                        </div>
-
+                        </div>                    
                     </div>
                 </div>
-            </div>
-            <script>
+                    </div>
+                    <script>
                     // Update DOM elements with data
                     document.getElementById('checkIns').textContent = data.checkIns;
                     document.getElementById('checkOuts').textContent = data.checkOuts;
@@ -361,17 +431,17 @@ document.querySelectorAll('.checkOutButton').forEach(button => {
 
                     // Optional: Update every second for real-time display
                     setInterval(updateDateTime, 1000);
-            </script>
+                    </script>
 
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
-        </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
         <!-- Bootstrap JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
     </div>
