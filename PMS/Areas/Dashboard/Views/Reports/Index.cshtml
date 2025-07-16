@@ -113,71 +113,127 @@
             footer p {
                 margin: 0;
             }
+
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .card h6 {
+            font-weight: 600;
+            font-size: 16px;
+            color: #f8f9fa;
+        }
+
+        .card h4 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .accordion-button.bg-primary:hover {
+            background-color: #0056b3;
+            color: #fff;
+            transition: all 0.3s ease-in-out;
+        }
+
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Hotel Reports</h1>
+    <div class="container py-4">
+        <h1 class="text-center mb-4"> Hotel Reports Dashboard</h1>
 
+        <!-- Summary Cards -->
+        <div class="row text-white g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card bg-primary shadow-sm">
+                    <div class="card-body">
+                        <h6>Today Check-Ins</h6>
+                        <h4>@Model.TodayCheckIns</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success shadow-sm">
+                    <div class="card-body">
+                        <h6>Today Check-Outs</h6>
+                        <h4>@Model.TodayCheckOuts</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning shadow-sm">
+                    <div class="card-body">
+                        <h6>Occupied Rooms</h6>
+                        <h4>@Model.OccupiedRooms</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card my-4 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-chart-line me-2 text-primary"></i>Revenue Trends
+                </h5>
+                <canvas id="revenueTrendChart" height="100"></canvas>
+            </div>
+        </div>
+
+        <div class="card my-4 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-chart-pie me-2 text-success"></i>Booking Channels
+                </h5>
+                <canvas id="bookingChannelsChart" width="200" height="200" style="max-width: 200px; max-height: 200px;"></canvas>
+            </div>
+        </div>
+
+        <div class="card my-4 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title mb-3">
+                    <i class="fas fa-users me-2 text-warning"></i>Guest Demographics
+                </h5>
+                <canvas id="guestDemographicsChart" width="200" height="200" style="max-width: 200px; max-height: 200px;"></canvas>
+            </div>
+        </div>
         <!-- Table Format for Hotel Data -->
-        <table>
-            <thead>
-                <tr>
-                    <th>Category</th>
-                    <th>Value</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Today CheckIns</td>
-                    <td id="checkIns">@Model.TodayCheckIns</td>
-                </tr>
-                <tr>
-                    <td>Today CheckOuts</td>
-                    <td id="checkOuts">@Model.TodayCheckOuts</td>
-                </tr>
-                <tr>
-                    <td>Available Rooms</td>
-                    <td id="availableRooms">@Model.AvailableRooms</td>
-                </tr>
-                <tr>
-                    <td>Dirty Rooms</td>
-                    <td id="dirtyRooms">@Model.DirtyRooms</td>
-                </tr>
-                <tr>
-                    <td>Occupied Rooms</td>
-                    <td id="occupiedRooms">@Model.OccupiedRooms</td>
-                </tr>
-                <tr>
-                    <td>No Show Reservations</td>
-                    <td id="NoShowreservations">@Model.NoShowReservations</td>
-                </tr>
-                <tr>
-                    <td>Weekly Revenue</td>
-                    <td>@Model.WeeklyRevenue.ToString("C")</td>
-                </tr>
-                <tr>
-                    <td>Monthly Revenue</td>
-                    <td>@Model.MonthlyRevenue.ToString("C")</td>
-                </tr>
-                <tr>
-                    <td>Annual Revenue</td>
-                    <td>@Model.AnnualRevenue.ToString("C")</td>
-                </tr>
-                <tr>
-                    <td>Adults</td>
-                    <td id="adults">@Model.Adults</td>
-                </tr>
-                <tr>
-                    <td>Children</td>
-                    <td id="children">@Model.Children</td>
-                </tr>
-                <tr>
-                    <td>Date and Time</td>
-                    <td id="current-date-time"></td>
-                </tr>
-            </tbody>
-        </table>
+        <!-- Report Table (Collapsible + Search) -->
+        <div class="accordion" id="reportAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingReport">
+                    <button class="accordion-button bg-gradient bg-primary text-white shadow-sm fw-semibold rounded"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#collapseReport"
+                            aria-expanded="true">
+                        <i class="fas fa-chart-bar me-2"></i> Hotel Daily Summary
+                    </button>
+                </h2>
+                <div id="collapseReport" class="accordion-collapse collapse show">
+                    <div class="accordion-body">
+                        <input class="form-control mb-3" id="reportSearch" type="text" placeholder="Search report...">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTable">
+                                <tr><td>Available Rooms</td><td>@Model.AvailableRooms</td></tr>
+                                <tr><td>Dirty Rooms</td><td>@Model.DirtyRooms</td></tr>
+                                <tr><td>No Show Reservations</td><td>@Model.NoShowReservations</td></tr>
+                                <tr><td>Weekly Revenue</td><td>@Model.WeeklyRevenue.ToString("C")</td></tr>
+                                <tr><td>Monthly Revenue</td><td>@Model.MonthlyRevenue.ToString("C")</td></tr>
+                                <tr><td>Annual Revenue</td><td>@Model.AnnualRevenue.ToString("C")</td></tr>
+                                <tr><td>Adults</td><td>@Model.Adults</td></tr>
+                                <tr><td>Children</td><td>@Model.Children</td></tr>
+                                <tr><td>Date and Time</td><td id="current-date-time"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Notice Board (Tasks) -->
         <h5 class="mt-4">Notice Board (Tasks)</h5>
         <table>
@@ -263,28 +319,22 @@
         </table>
         <!-- Export Buttons -->
         <!-- Export Dropdown Menu -->
-        <div class="d-flex justify-content-center mt-5">
+        <!-- Sticky Export Dropdown -->
+        <div class="text-end my-4 sticky-top bg-white py-2 shadow-sm">
             <div class="dropdown">
-                <button class="btn btn-success dropdown-toggle" type="button" id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="fas fa-download me-1"></i> Export / Print
+                <button class="btn btn-outline-success dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fas fa-download me-2"></i>Export / Print
                 </button>
-                <ul class="dropdown-menu text-center" aria-labelledby="exportDropdown">
-                    <li>
-                        <a class="dropdown-item" href="#" onclick="exportTableToCSV('hotel-reports.csv')">
-                            <i class="fas fa-file-csv me-2"></i>Export to CSV
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#" onclick="exportTableToExcel('hotel-reports')">
-                            <i class="fas fa-file-excel me-2"></i>Export to Excel
-                        </a>
-                    </li>                 
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="#" onclick="exportTableToCSV('hotel-reports.csv')"><i class="fas fa-file-csv me-2"></i>CSV</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="exportTableToExcel('hotel-reports')"><i class="fas fa-file-excel me-2"></i>Excel</a></li>
+                    <li><a class="dropdown-item" href="#" onclick="window.print()"><i class="fas fa-print me-2"></i>Print</a></li>
                 </ul>
             </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         function updateDateTime() {
             const now = new Date();
@@ -325,10 +375,10 @@
         function exportTableToExcel(sheetName = "Sheet1") {
             const tables = document.querySelectorAll("table");
             let html = `
-                <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                      xmlns:x="urn:schemas-microsoft-com:office:excel"
-                      xmlns="http://www.w3.org/TR/REC-html40">
-                <head><meta charset="UTF-8"></head><body>`;
+                    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                          xmlns:x="urn:schemas-microsoft-com:office:excel"
+                          xmlns="http://www.w3.org/TR/REC-html40">
+                    <head><meta charset="UTF-8"></head><body>`;
 
             tables.forEach(table => {
                 html += "<table border='1'>" + table.innerHTML + "</table><br/>";
@@ -344,6 +394,58 @@
             link.download = `${sheetName}.xls`;
             link.click();
         }
+        document.getElementById("reportSearch").addEventListener("keyup", function () {
+            const filter = this.value.toUpperCase();
+            const rows = document.querySelectorAll("#reportTable tr");
+            rows.forEach(row => {
+                const text = row.textContent || row.innerText;
+                row.style.display = text.toUpperCase().includes(filter) ? "" : "none";
+            });
+        });
+        const revenueCtx = document.getElementById('revenueTrendChart');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr'],
+                datasets: [{
+                    label: 'Revenue (€)',
+                    data: [1200, 1900, 3000, 2500],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13,110,253,0.1)',
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: true }
+                }
+            }
+        });
+
+        const channelsCtx = document.getElementById('bookingChannelsChart');
+        new Chart(channelsCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Website', 'OTA', 'Phone', 'Walk-In'],
+                datasets: [{
+                    data: [45, 30, 15, 10],
+                    backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545']
+                }]
+            }
+        });
+
+        const demographicsCtx = document.getElementById('guestDemographicsChart');
+        new Chart(demographicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['18-30', '31-50', '51+'],
+                datasets: [{
+                    data: [35, 45, 20],
+                    backgroundColor: ['#6610f2', '#6f42c1', '#d63384']
+                }]
+            }
+        });
     </script>
 </body>
 </html>
