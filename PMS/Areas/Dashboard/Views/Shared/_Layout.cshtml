@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -52,6 +53,7 @@
         .container-fluid {
             padding: 2rem;
         }
+
         .topbar-branding {
             background-color: #012f61;
             padding: 2rem 1.5rem;
@@ -75,7 +77,6 @@
                 background-color: #f0f4f8;
                 box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
             }
-
     </style>
 </head>
 <body>
@@ -120,28 +121,12 @@
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Dashboard")"><i class="fas fa-hotel me-1"></i> StayWiseSoftware Cloud Dashboard</a></li>
-                    <!-- Dropdown for Rooms -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="roomsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-door-open me-1"></i> Rooms
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="roomsDropdown">
-                            <li><a class="dropdown-item" href="@Url.Action("Index","AccommodationTypes")"><i class="fas fa-building me-1"></i> Room Types</a></li>
-                            <li><a class="dropdown-item" href="@Url.Action("Index","AccommodationPackages")"><i class="fas fa-box-open me-1"></i> Room Packages</a></li>
-                            <li><a class="dropdown-item" href="@Url.Action("Index","Accommodations")"><i class="fas fa-door-open me-1"></i> Room List</a></li>
-                        </ul>
-                    </li>
-                    <!-- Dropdown for Bookings -->
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="bookingsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-calendar-check me-1"></i> Bookings
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="bookingsDropdown">
-                            <li><a class="dropdown-item" href="@Url.Action("Index","Reservations")"><i class="fas fa-calendar-check me-1"></i> Reservations</a></li>
-                            <li><a class="dropdown-item" href="@Url.Action("Index","ReservationTypes")"><i class="fas fa-tag me-1"></i> Reservation Types</a></li>
-                            <li><a class="dropdown-item" href="@Url.Action("Index","ReservationPackages")"><i class="fas fa-gift me-1"></i> Reservation Packages</a></li>
-                        </ul>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","AccommodationTypes")"><i class="fas fa-building me-1"></i> Room Types</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","AccommodationPackages")"><i class="fas fa-box-open me-1"></i> Packages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Accommodations")"><i class="fas fa-door-open me-1"></i> Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Reservations")"><i class="fas fa-calendar-check me-1"></i> Reservations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","ReservationTypes")"><i class="fas fa-tag me-1"></i> Reservation Types</a></li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","ReservationPackages")"><i class="fas fa-gift me-1"></i> Reservation Packages</a></li>
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Housekeeping")"><i class="fas fa-broom me-1"></i> Housekeeping</a></li>
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Tasks")"><i class="fas fa-tasks me-1"></i> Tasks</a></li>
                     <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Events")"><i class="fas fa-calendar-alt me-1"></i> Events</a></li>
@@ -168,18 +153,12 @@
     <!-- Scripts -->
     <script src="~/Areas/Dashboard/Content/vendor/jquery/jquery.min.js"></script>
     <script src="~/Areas/Dashboard/Content/vendor/bootstrap/js/bootstrap.bundle.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function submitLogoutForm(event) {
             event.preventDefault();
             document.getElementById('logout-spinner').style.display = 'block';
             document.getElementById('logoutForm').submit();
         }
-
-        // Example jQuery usage (will now work)
-        $(document).ready(function () {
-            console.log("jQuery is working!");
-        });
     </script>
 </body>
 </html>
