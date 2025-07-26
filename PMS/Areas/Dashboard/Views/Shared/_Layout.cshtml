@@ -14,24 +14,37 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f8f9fa;
+            overflow-x: hidden;
         }
         /* ─────────────────────────────
-   Topbar 1: Branding (Opera-style) Heght
-───────────────────────────── */
-        .container-fluid {
-            padding: 0.5rem;
-        }
+           Topbar 1: Branding Hotel Logo
+        ───────────────────────────── */
 
         /* ─────────────────────────────
-   Topbar 1: Branding (Opera-style)
-───────────────────────────── */
+               Topbar 1: Branding (Opera-style) Heght
+            ───────────────────────────── */
+        .container-fluid {
+            padding: 0.1rem;
+        }
+
+        .topbar-style,
+        .topbar-opera-style,
+        .topbar-modules-bar {
+            width: 100vw; /* full screen width */
+            min-width: 100vw;
+            position: relative;
+            z-index: 100;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            width: 100%;
+        }
+        /* ─────────────────────────────
+               Topbar 1: Branding (Opera-style)
+            ───────────────────────────── */
         .topbar-opera-style {
-            background-color: #012f61;
-            height: 90px;
-            display: flex;
-            align-items: flex-start;
-            padding: 0 1.25rem 0 1.25rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background-color: #012f62;
         }
 
         .topbar-brand-logo {
@@ -66,6 +79,10 @@
                 line-height: 1;
             }
 
+        .navbar.topbar-opera-style {
+            min-height: 60px;
+        }
+
         .user-email {
             font-size: 0.85rem;
             margin-top: 4px;
@@ -84,15 +101,15 @@
             }
 
         /* ─────────────────────────────
-   Topbar 2: Navigation Menu
-───────────────────────────── */
+               Topbar 2: Navigation Menu
+            ───────────────────────────── */
         .topbar-nav {
             background-color: #ffffff;
             padding: 0.5rem 1.5rem;
             border-bottom: 1px solid #dee2e6;
         }
 
-            /* Base nav-link styling */
+        /* Base nav-link styling */
         .navbar-nav .nav-link {
             color: #012f61 !important;
             background-color: #e8f0fe;
@@ -104,16 +121,16 @@
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
-                /* Hover and focus */
+            /* Hover and focus */
             .navbar-nav .nav-link:hover,
             .navbar-nav .nav-link:focus {
                 background-color: #012f61;
-                color: #ffffff !important;
+                color: #012f61 !important;
                 text-decoration: none;
             }
         /* ─────────────────────────────
-   Optional: Brand Box (if used elsewhere)
-───────────────────────────── */
+               Optional: Brand Box (if used elsewhere)
+            ───────────────────────────── */
         .navbar .brand-box {
             background-color: white;
             color: #012f61 !important;
@@ -139,51 +156,77 @@
             justify-content: center;
             flex-wrap: wrap;
         }
+
+        .hotel-name-banner {
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .hotel-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #012f61;
+            text-transform: uppercase;
+        }
+
+        /*Topbar 2: Modules / Menu Navigation */
+        .topbar-modules-bar {
+            background-color: #ffffff; /* Bright background for contrast */
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1); /* subtle border */
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+            z-index: 1030; /* ensure it stays above content */
+        }
+
+            .topbar-modules-bar .nav-link {
+                color: #333333; /* dark text for contrast */
+                font-weight: 500;
+                transition: color 0.3s ease;
+            }
+
+                .topbar-modules-bar .nav-link:hover,
+                .topbar-modules-bar .nav-link:focus {
+                    color: #007bff; /* Bootstrap primary blue on hover */
+                    background-color: rgba(0, 123, 255, 0.05); /* subtle hover background */
+                }
     </style>
 </head>
 <body>
 
-    <!-- Topbar 1: Branding + Logout -->
-    <nav class="navbar topbar-opera-style">
-        <div class="container-fluid d-flex justify-content-between align-items-center px-4">
-            <!-- Branding Left -->
-            <div class="d-flex align-items-center">
-                <a class="navbar-brand topbar-brand-logo" href="~/Dashboard/Dashboard/Index">
-                    <span class="brand-name">STAYWISESOFTWARE</span>
-                    <span class="brand-subtext">Hospitality</span>
-                </a>
-            </div>
+    <!-- Topbar 1: Branding -->
+    <nav class="navbar topbar-opera-style py-2 px-4 d-flex justify-content-between align-items-center">
+        <!-- Logo / Brand -->
+        <a class="navbar-brand topbar-brand-logo" href="~/Dashboard/Dashboard/Index">
+            <span class="brand-name">STAYWISESOFTWARE</span>
+            <span class="brand-subtext">Hospitality</span>
+        </a>
 
-            <!-- User info & Logout Right -->
-            @if (User.Identity.IsAuthenticated)
+        <!-- User & Logout -->
+        @if (User.Identity.IsAuthenticated)
+        {
+            using (Html.BeginForm("LogOff", "Reservations", FormMethod.Post, new { id = "logoutForm" }))
             {
-                using (Html.BeginForm("LogOff", "Reservations", FormMethod.Post, new { id = "logoutForm" }))
-                {
-                    @Html.AntiForgeryToken()
-                    <div class="d-flex align-items-center">
-                        <span class="me-3 user-email text-white">
-                            <i class="fas fa-user me-1"></i> @User.Identity.Name
-                        </span>
-                        <a class="btn btn-outline-light btn-sm logout-btn" href="javascript:void(0);" onclick="submitLogoutForm(event);">
-                            <i class="fas fa-sign-out-alt me-1"></i> Logout
-                        </a>
-                    </div>
-                }
+                @Html.AntiForgeryToken()
+                <div class="d-flex align-items-center gap-3">
+                    <span class="user-email text-white">
+                        <i class="fas fa-user me-1"></i> @User.Identity.Name
+                    </span>
+
+                </div>
             }
-        </div>
+        }
     </nav>
 
     <!-- Topbar 2: Modules / Menu Navigation -->
     <nav class="navbar navbar-expand-lg navbar-light topbar-modules-bar shadow-sm">
-        <div class="container-fluid px-4">
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#modulesNavbar"
-                    aria-controls="modulesNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
+        <div class="w-100 px-4">
             <div class="collapse navbar-collapse" id="modulesNavbar">
+
                 <ul class="navbar-nav centered-nav mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Dashboard")"><i class="fas fa-hotel me-1"></i> Dashboard</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index","Dashboard")"><i class="fas fa-building me-1"></i> Dashboard</a></li>
 
                     <!-- Rooms Dropdown -->
                     <li class="nav-item dropdown">
@@ -235,7 +278,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="path/to/bootstrap.bundle.min.js"></script>
     <script src="~/Areas/Dashboard/Content/vendor/jquery/jquery.min.js"></script>
     <script src="~/Areas/Dashboard/Content/vendor/bootstrap/js/bootstrap.bundle.js"></script>
     <script>
