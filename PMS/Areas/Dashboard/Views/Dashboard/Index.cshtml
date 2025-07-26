@@ -194,6 +194,15 @@
             -->
             <!-- Dashboard Section -->
             <div class="container">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="user-email text-black">
+                        <h4>Hello, @User.Identity.Name</h4>
+                        Not you?
+                        <a href="javascript:void(0);" class="logout-btn" onclick="submitLogoutForm(event);">
+                            Sign in as different user.
+                        </a>
+                    </div>
+                </div>
                 <div class="dashboard-section">
                     <div class="row g-4">
                         <div class="col-md-3">
@@ -385,26 +394,27 @@
                 </div>
             </div>
             <script>
-                    // Update DOM elements with data
-                    document.getElementById('checkIns').textContent = data.checkIns;
-                    document.getElementById('checkOuts').textContent = data.checkOuts;
-                    document.getElementById('availableRooms').textContent = data.availableRooms;
-                    document.getElementById('readyRooms').textContent = data.readyRooms;
-                    const occupancyRate = ((data.checkIns / data.totalRooms) * 100).toFixed(2);
-                    document.getElementById('occupancy').textContent = `${occupancyRate}%`;
-                    document.getElementById('avgRoomRate').textContent = `$${data.avgRoomRate.toFixed(2)}`;
-                    document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
-                    document.getElementById('noticeboard').textContent = data.noticeboard;
-                         function updateTodayReports() {
+function updateTodayReports() {
     fetch('@Url.Action("GetTodayReports", "Reports")')
         .then(response => response.json())
         .then(data => {
             document.getElementById('checkIns').textContent = data.TodayCheckIns;
             document.getElementById('checkOuts').textContent = data.TodayCheckOuts;
+            document.getElementById('availableRooms').textContent = data.AvailableRooms;
+            document.getElementById('readyRooms').textContent = data.ReadyRooms;
+
+            const occupancyRate = ((data.TodayCheckIns / data.TotalRooms) * 100).toFixed(2);
+            document.getElementById('occupancy').textContent = `${occupancyRate}%`;
+            document.getElementById('avgRoomRate').textContent = `$${data.AvgRoomRate.toFixed(2)}`;
+            document.getElementById('currentDate').textContent = new Date().toLocaleDateString();
+
+            // Update noticeboard only if it's text data
+            if (data.noticeboard) {
+                document.getElementById('noticeboard').textContent = data.noticeboard;
+            }
         })
         .catch(error => console.error('Error fetching reports:', error));
 }
-
 // Example: Call this function when the "Check-Out" button is clicked
 document.querySelectorAll('.checkOutButton').forEach(button => {
     button.addEventListener('click', () => {
@@ -428,7 +438,9 @@ document.querySelectorAll('.checkOutButton').forEach(button => {
                     document.addEventListener("DOMContentLoaded", updateDateTime);
 
                     // Optional: Update every second for real-time display
-                    setInterval(updateDateTime, 1000);
+                setInterval(updateDateTime, 1000);
+
+
             </script>
 
             <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
@@ -440,26 +452,7 @@ document.querySelectorAll('.checkOutButton').forEach(button => {
                 <span class="visually-hidden">Next</span>
             </button>
         </div>
-
     </div>
-    <!-- JavaScript -->
-    <script>
-        // Function to update the current date and time
-        function updateDateTime() {
-            const now = new Date();
-            const formattedDateTime = `${now.toLocaleDateString()} ${now.toLocaleTimeString()}`;
-            document.getElementById("current-date-time").textContent = formattedDateTime;
-        }
-        // Update content on page load
-        document.addEventListener("DOMContentLoaded", () => {
-            updateDateTime();
-
-        });
-
-        // Update date and time every second
-        setInterval(updateDateTime, 1000);
-    </script>
-
     <!-- Footer -->
     <footer style="background: #012f61; border-radius: 10px 10px 0 0; color: white; padding: 20px 0; text-align: center;">
         <div class="container">
